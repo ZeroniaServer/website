@@ -51,8 +51,8 @@
           { "player": "Cag2", "roles": ["Plugin Dev"] },
           { "player": "Mozzie4014", "roles": ["Quality Assurance"] },
           { "player": "Ialo01", "roles": ["Quality Assurance", "Builder"] },
-          { "player": "Hydrintegral", "roles": ["Builder", "Datapack", "Resourcepack"] },
-          { "player": "Snakemaster", "roles": ["Resourcepack"] },
+          { "player": "Hydrintegral", "roles": ["Builder", "Datapack", "Resource Pack"] },
+          { "player": "Sir_Sucho", "roles": ["Resource Pack"] },
           { "player": "SaffronWizard", "roles": ["Builder"] }
         ],
         "translators": [
