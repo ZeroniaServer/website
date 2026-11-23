@@ -6,10 +6,12 @@
   "groups": [
     {
       "role": "Founders",
+      "column": 1,
       "members": [{ "name": "Evtema3" }, { "name": "YZEROgame" }]
     },
     {
       "role": "Developers",
+      "column": 1,
       "members": [
         { "name": "Stuffy" },
         { "name": "dork_orc" },
@@ -26,23 +28,16 @@
       ]
     },
     {
-      "role": "Translators",
+      "role": "Trailer Directors",
+      "column": 1,
       "members": [
-        { "name": "ZeroIceBear", "note": "Chinese" },
-        { "name": "beiyao", "note": "Chinese" },
-        { "name": "tainoji_z", "note": "Japanese" },
-        { "name": "Shirowh_", "note": "Spanish" },
-        { "name": "Armero", "note": "Spanish" },
-        { "name": "Pingoda", "note": "Italian" },
-        { "name": "TheOnlyMann", "note": "Korean" },
-        { "name": "Yatloaf", "note": "German" },
-        { "name": "CapitaineMinus", "note": "French" },
-        { "name": "4953makcim", "note": "Russian" },
-        { "name": "Ostensvig", "note": "Norwegian" }
+        { "name": "BlockyM_" },
+        { "name": "Tomiebeer2" }
       ]
     },
     {
       "role": "Builders",
+      "column": 2,
       "members": [
         { "name": "TheAI" },
         { "name": "TheLastOreo" },
@@ -65,20 +60,32 @@
     },
     {
       "role": "Artists",
+      "column": 3,
       "members": [
         { "name": "marten213" },
         { "name": "Sir_Sucho" }
       ]
     },
     {
-      "role": "Trailer Directors",
+      "role": "Translators",
+      "column": 3,
       "members": [
-        { "name": "BlockyM_" },
-        { "name": "Tomiebeer2" }
+        { "name": "ZeroIceBear", "note": "Chinese" },
+        { "name": "beiyao", "note": "Chinese" },
+        { "name": "tainoji_z", "note": "Japanese" },
+        { "name": "Shirowh_", "note": "Spanish" },
+        { "name": "Armero", "note": "Spanish" },
+        { "name": "Pingoda", "note": "Italian" },
+        { "name": "TheOnlyMann", "note": "Korean" },
+        { "name": "Yatloaf", "note": "German" },
+        { "name": "CapitaineMinus", "note": "French" },
+        { "name": "4953makcim", "note": "Russian" },
+        { "name": "Ostensvig", "note": "Norwegian" }
       ]
     },
     {
       "role": "Discord Moderators",
+      "column": 3,
       "members": [{ "name": "Chronos22" }, { "name": "Kurusa" }]
     }
   ]

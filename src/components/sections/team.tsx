@@ -13,16 +13,11 @@ interface Member {
 
 interface Group {
   role: string;
+  column?: number;
   members: Member[];
 }
 
 export const background = teamData.background as Pool;
-
-const COLUMNS: string[][] = [
-  ["Founders", "Developers", "Trailer Directors"],
-  ["Builders"],
-  ["Translators", "Discord Moderators"],
-];
 
 // stay open by default, on mobile everything else starts collapsed
 const OPEN_BY_DEFAULT = new Set(["Founders", "Developers"]);
@@ -91,12 +86,10 @@ function Card({ group }: { group: Group }) {
 
 export default function Team() {
   const groups = teamData.groups as Group[];
-  const byRole = new Map(groups.map((g) => [g.role, g]));
-  const placed = new Set(COLUMNS.flat());
-  const columns = COLUMNS.map((roles) =>
-    roles.map((role) => byRole.get(role)).filter((g): g is Group => !!g),
+  const columnCount = Math.max(3, ...groups.map((group) => group.column ?? 1));
+  const columns = Array.from({ length: columnCount }, (_, i) =>
+    groups.filter((group) => (group.column ?? 1) === i + 1),
   );
-  columns[0].push(...groups.filter((g) => !placed.has(g.role)));
 
   return (
     <Section id="team" pool={background} title="Team" className="team">
