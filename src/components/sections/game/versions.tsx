@@ -13,6 +13,7 @@ interface VersionEntry {
   version: string;
   mcVersions: string[];
   changelog?: string;
+  pinned?: boolean;
   files: Record<string, string>;
 }
 
@@ -137,13 +138,16 @@ export default function Versions({
   const isLatestForMinecraft = (version: VersionEntry) =>
     version.mcVersions.some((mcVersion) => latestForMinecraft.get(mcVersion) === version.version);
 
-  const archivedCount = versions.filter((v) => !isLatestForMinecraft(v)).length;
+  const isShortlisted = (version: VersionEntry) =>
+    Boolean(version.pinned) || isLatestForMinecraft(version);
+
+  const archivedCount = versions.filter((v) => !isShortlisted(v)).length;
 
   const rows = useMemo(() => {
     const q = query.toLowerCase();
     const out = versions.filter(
       (v) =>
-        (showArchived || isLatestForMinecraft(v)) &&
+        (showArchived || isShortlisted(v)) &&
         (!q ||
           v.version.toLowerCase().includes(q) ||
           v.mcVersions.some((mc) => mc.toLowerCase().includes(q)) ||
@@ -358,7 +362,7 @@ export default function Versions({
             <span className="versions__head versions__head--static">All</span>
           </div>
           {visible.map((v) => {
-            const isLatest = isLatestForMinecraft(v);
+            const isLatest = isShortlisted(v);
             return (
             <div
               key={`${v.version}-${v.mcVersions.join(",")}`}
