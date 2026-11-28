@@ -5,6 +5,13 @@
   ],
   "items": [
     {
+      "title": "Frightmas 2026",
+      "date": "2026-11-27T20:00",
+      "description": "Merry Frightmas, everyone! We’ve taken some time this holiday to fix up the museum, and all of the hazards are fixed! So... no more basement controls. We’ve also boarded up those nasty “shortcut” holes in the wall; hopefully you don't find any new ones. Oh yeah, we also rented out the basement to Santasaurus, so things might look a little different this year. Apparently the elves were busy in Snowy Skirmish 2: Avalanche, so the Copper Golems have moved into the ruins for the holidays and redecorated. They’re also working in the basement, so... try not to get in their way. I’ve got a lot of new holiday tasks for you to get done, and hopefully you do better than the last poor soul who got fired. Apparently they were so overworked they started seeing things... so stay hydrated -- dinonog’s on us! Merry Frightmas!\n\n[Watch the Frightmas Trailer](https://youtu.be/9ccj6D9mVdQ)",
+      "image": "ff_frightmas2026.jpg",
+      "button": { "label": "View Fossil Frights", "href": "/fossil-frights" }
+    },
+    {
       "title": "Fossil Frights now on Realms",
       "date": "2026-11-27T10:00",
       "description": "We’re excited to announce that Fossil Frights is officially on Minecraft Java Realms!! https://www.minecraft.net/article/new-on-java-realms--frankenstein-s-map",
