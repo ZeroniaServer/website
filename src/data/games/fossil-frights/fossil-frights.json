@@ -131,6 +131,31 @@
       "type": "dynamic-map"
     },
     {
+      "type": "seasonal",
+      "title": "Seasonal Updates",
+      "updates": [
+        {
+          "logo": "seasonal/frightmas.png",
+          "description": "Merry Frightmas, everyone! We’ve taken some time this holiday to fix up the museum, and all of the hazards are fixed! So... no more basement controls. We’ve also boarded up those nasty “shortcut” holes in the wall; hopefully you don't find any new ones. Oh yeah, we also rented out the basement to Santasaurus, so things might look a little different this year. Apparently the elves were busy in Snowy Skirmish 2: Avalanche, so the Copper Golems have moved into the ruins for the holidays and redecorated. They’re also working in the basement, so... try not to get in their way. I’ve got a lot of new holiday tasks for you to get done, and hopefully you do better than the last poor soul who got fired. Apparently they were so overworked they started seeing things... so stay hydrated -- dinonog’s on us! Merry Frightmas!",
+          "categories": [
+            {
+              "name": "Dinonog",
+              "icon": "seasonal/dinonog.png",
+              "body": "Dinonog drains during frights. When it runs out, hallucinations start stacking up. Drink Dinonog from the basement bar to clear them."
+            },
+            {
+              "name": "Hallucinations",
+              "icon": "seasonal/jolly_curse.png",
+              "body": "Introducing hallucinations. Dispel them by drinking a glass of dinonog from the bar every couple of minutes!\n\n- [icon:seasonal/avalanche.png] Avalanche\n- [icon:seasonal/darkness.png] Darkness\n- [icon:seasonal/jolly_curse.png] Jolly Curse\n- [icon:seasonal/freezing_floods.png] Freezing Floods\n- [icon:seasonal/snowstorm.png] Snowstorm\n- [icon:seasonal/elf_infestation.png] Elf Infestation\n- [icon:seasonal/chimney_smoke.png] Chimney Smoke"
+            }
+          ],
+          "name": "Frightmas",
+          "id": "frightmas",
+          "downloadSearch": "Frightmas"
+        }
+      ]
+    },
+    {
       "type": "ff-run-breakdown",
       "title": "Run Breakdown"
     },

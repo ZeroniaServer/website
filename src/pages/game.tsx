@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from "react";
+import { Fragment, useEffect, useState } from "react";
 import navData from "../data/navbar/navbar.json";
 import { type Pool } from "../components/navbar";
 import Section, { DEEPSLATE, DEEPSLATE_LIGHT, Seam, fieldStyle } from "../components/sections/section";
@@ -21,6 +21,7 @@ const titleize = (slug: string) =>
 
 export default function GamePage({ slug }: { slug: string }) {
   const game = getGame(slug);
+  const [versionSearch, setVersionSearch] = useState<{ slug: string; query: string } | null>(null);
 
   useEffect(() => {
     document.title = game ? `${markdownToText(game.name)} | Zeronia` : "Zeronia";
@@ -54,17 +55,11 @@ export default function GamePage({ slug }: { slug: string }) {
       </main>
     );
   }
-  const darkSections = new Set(["hero", "how-to-play", "additional-info", "ff-run-breakdown"]) // Dark text sections.
-  const pools = game.sections.map( (s, i) => {
-    if (darkSections.has(s.type)) {
-      console.log(`${s.type} is dark`)
-      return DEEPSLATE
-    }
-    else {
-      console.log(`${s.type} is light`)
-      return DEEPSLATE_LIGHT
-    }
-  }
+  const darkSections = new Set(["hero", "how-to-play", "additional-info", "ff-run-breakdown"]);
+  const pools = game.sections.map((section, i) =>
+    slug === "fossil-frights"
+      ? (i % 2 === 0 ? DEEPSLATE : DEEPSLATE_LIGHT)
+      : (darkSections.has(section.type) ? DEEPSLATE : DEEPSLATE_LIGHT),
   );
   const versionsIndex = game.sections.findIndex((s) => s.type === "versions");
   const versionsId = versionsIndex >= 0 ? `versions-${versionsIndex}` : undefined;
@@ -79,7 +74,11 @@ export default function GamePage({ slug }: { slug: string }) {
         const extra =
           type === "hero"
             ? { versionsId }
-            : type === "faq" || type === "versions" || type === "ff-run-breakdown"
+            : type === "seasonal"
+              ? { versionsId, onVersionSearch: (query: string) => setVersionSearch({ slug, query }) }
+            : type === "versions"
+              ? { title, searchRequest: versionSearch?.slug === slug ? versionSearch : null }
+            : type === "faq" || type === "ff-run-breakdown"
               ? { title }
               : {};
         return (

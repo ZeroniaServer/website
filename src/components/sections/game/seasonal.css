@@ -1,0 +1,32 @@
+.seasonal, .seasonal__update {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.seasonal__update {
+  scroll-margin-top: calc(var(--nav-h, 64px) + 1rem);
+}
+
+.seasonal__logo {
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+}
+
+.seasonal .htp__heading-icon {
+  object-fit: contain;
+}
+
+.seasonal__download {
+  --btn-bg: var(--color-green-dark);
+  --btn-bg-hover: var(--color-green);
+  --btn-bg-active: var(--color-green-dark);
+}
+
+@media (max-width: 40rem) {
+  .seasonal__download {
+    display: none;
+  }
+}

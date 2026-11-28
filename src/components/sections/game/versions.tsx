@@ -71,10 +71,12 @@ export default function Versions({
   title,
   slug,
   versions = [],
+  searchRequest,
 }: {
   title?: string;
   slug?: string;
   versions?: VersionEntry[];
+  searchRequest?: { query: string } | null;
 }) {
   const isMobile = useMediaQuery("(max-width: 40rem)");
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | null>(null);
@@ -85,6 +87,15 @@ export default function Versions({
   const [filterOpen, setFilterOpen] = useState(false);
   const [bundling, setBundling] = useState<Set<string>>(new Set());
   const filterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!searchRequest) return;
+    setQuery(searchRequest.query);
+    setShowArchived(true);
+    setHiddenTypes(new Set());
+    setSort({ key: "version", dir: -1 });
+    setPage(0);
+  }, [searchRequest]);
 
   const fileTypes = useMemo(() => {
     const found = new Set<string>();
@@ -294,6 +305,7 @@ export default function Versions({
           <input
             className="versions__search"
             type="search"
+            aria-label="Search versions"
             placeholder="Search"
             value={query}
             onChange={(e) => {
