@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import JSZip from "jszip";
 import CustomMarkdown from "../../custom-markdown";
 import { frameStyle } from "../frame";
@@ -86,7 +87,31 @@ export default function Versions({
   const [page, setPage] = useState(0);
   const [filterOpen, setFilterOpen] = useState(false);
   const [bundling, setBundling] = useState<Set<string>>(new Set());
+  const [release, setRelease] = useState<{ url: string; title: string; body: string; loading: boolean; error: boolean } | null>(null);
   const filterRef = useRef<HTMLDivElement>(null);
+
+  const openRelease = async (url: string) => {
+    const match = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/tag\/([^/?#]+)/i);
+    if (!match) return;
+    const [, owner, repo, encodedTag] = match;
+    const tag = decodeURIComponent(encodedTag);
+    setRelease({ url, title: tag, body: "", loading: true, error: false });
+    try {
+      const response = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/tags/${encodeURIComponent(tag)}`);
+      if (!response.ok) throw new Error("Release unavailable");
+      const data = await response.json();
+      setRelease((current) => current?.url === url ? { ...current, title: data.name || tag, body: data.body || "No release notes were provided.", loading: false } : current);
+    } catch {
+      setRelease((current) => current?.url === url ? { ...current, loading: false, error: true } : current);
+    }
+  };
+
+  useEffect(() => {
+    if (!release) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setRelease(null); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [release]);
 
   useEffect(() => {
     if (!searchRequest) return;
@@ -383,14 +408,13 @@ export default function Versions({
               <span title={sortedMc(v.mcVersions).join(", ")}>{mcRange(v.mcVersions)}</span>
               <span>
                 {v.changelog ? (
-                  <a
+                  <button
                     className="versions__changelog"
-                    href={v.changelog}
-                    target="_blank"
-                    rel="noreferrer"
+                    type="button"
+                    onClick={() => void openRelease(v.changelog!)}
                   >
                     {v.version}
-                  </a>
+                  </button>
                 ) : (
                   v.version
                 )}
@@ -424,6 +448,14 @@ export default function Versions({
           {visible.length === 0 && <p className="versions__empty">No matching versions</p>}
         </div>
         )}
+        {release && createPortal(<div className="gallery__modal" onClick={() => setRelease(null)}>
+          <section className="versions__release-panel" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="versions-release-title">
+            <button className="gallery__modal-close" type="button" aria-label="Close release notes" onClick={() => setRelease(null)}>×</button>
+            <h2 className="versions__release-title" id="versions-release-title">{release.title}</h2>
+            {release.loading ? <p>Loading release notes…</p> : release.error ? <p>Release notes could not be loaded.</p> : <CustomMarkdown text={release.body} slug={slug} />}
+            <a className="versions__release-link" href={release.url} target="_blank" rel="noreferrer">View release on GitHub</a>
+          </section>
+        </div>, document.body)}
         {visibleTypes.length > 0 && pages > 1 && (
           <div className="versions__pager">
             <button

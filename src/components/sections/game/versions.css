@@ -221,3 +221,51 @@
   font-size: 0.85rem;
   color: var(--color-muted);
 }
+
+.versions__changelog {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.versions__release-panel {
+  position: relative;
+  width: min(46rem, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 1rem;
+  font-family: "Minecraft", monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow:
+    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
+    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
+}
+
+.versions__release-panel > a {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.versions__release-title {
+  margin: 0 2.5rem 1rem 0;
+  font-family: "Minecraft Ten", "Minecraft", monospace;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.versions__release-link {
+  font-family: "Minecraft", monospace;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.versions__release-link:hover {
+  color: var(--color-muted);
+}
