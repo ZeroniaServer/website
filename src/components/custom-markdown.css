@@ -39,3 +39,87 @@
   height: auto;
   vertical-align: middle;
 }
+
+.custom-markdown h1,
+.custom-markdown h2,
+.custom-markdown h3,
+.custom-markdown h4,
+.custom-markdown h5,
+.custom-markdown h6 {
+  margin: 1.1em 0 0.45em;
+  font-family: "Minecraft Ten", "Minecraft", monospace;
+  line-height: 1.25;
+}
+.custom-markdown h1 {
+  font-size: 1.5rem;
+}
+
+.custom-markdown h2 {
+  font-size: 1.25rem;
+}
+
+.custom-markdown h3 {
+  font-size: 1.1rem;
+}
+
+.custom-markdown h4,
+.custom-markdown h5,
+.custom-markdown h6 {
+  font-size: 1rem;
+}
+
+.custom-markdown h1:first-child,
+.custom-markdown h2:first-child,
+.custom-markdown h3:first-child {
+  margin-top: 0;
+}
+
+.custom-markdown ul,
+.custom-markdown ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5em;
+}
+
+.custom-markdown li {
+  padding-left: 0.2em;
+}
+
+.custom-markdown li + li {
+  margin-top: 0.25em;
+}
+
+.custom-markdown blockquote {
+  margin: 0 0 1rem 1.5em;
+  padding-left: 0.8em;
+  border-left: 3px solid var(--color-gray);
+}
+
+.custom-markdown code,
+.custom-markdown pre {
+  font-family: monospace;
+  text-shadow: none;
+}
+
+.custom-markdown :not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.custom-markdown pre {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.35);
+  white-space: pre;
+}
+
+.custom-markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.custom-markdown hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 2px solid var(--color-gray-dark);
+}

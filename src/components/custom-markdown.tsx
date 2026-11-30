@@ -12,7 +12,7 @@ import "./custom-markdown.css";
 // Game icon: [icon: icons/example.png]
 
 const TOKEN_RE =
-  /!\[[^\]]*\]\([^)]+\)|\[(?:head|skull):\s*[^\]]+\]|\[icon:\s*[^\]]+\]|\[[^\]]+\]\([^)]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|\+\+[^+\n]+\+\+|(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)|https?:\/\/[^\s<]+/gi;
+  /`[^`]+`|!\[[^\]]*\]\([^)]+\)|\[(?:head|skull):\s*[^\]]+\]|\[icon:\s*[^\]]+\]|\[[^\]]+\]\([^)]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|\+\+[^+\n]+\+\+|(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)|https?:\/\/[^\s<]+/gi;
 
 const EXTERNAL_RE = /^https?:\/\//i;
 const SAFE_RELATIVE_RE = /^(?:\/(?!\/)|#|\.{0,2}\/|[^/:?#]+(?:\/|$))/;
@@ -106,6 +106,8 @@ function tokenNode(
   const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
   if (link) return linkNode(link[1], link[2], key, slug, true, resolveAsset);
 
+  if (token.startsWith("`")) return <code key={key}>{token.slice(1, -1)}</code>;
+
   if (token.startsWith("**") || token.startsWith("__"))
     return (
       <strong key={key}>
@@ -171,6 +173,59 @@ export function markdownToText(text: string): string {
     .replace(/([*_])([^*_\n]+)\1/g, "$2");
 }
 
+function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver): ReactNode[] {
+  const lines = text.replace(/\r/g, "").split("\n");
+  const blocks: ReactNode[] = [];
+  let i = 0;
+  const inline = (value: string, key: string) => parseInline(value, slug, key, resolveAsset);
+
+  while (i < lines.length) {
+    if (!lines[i].trim()) { i++; continue; }
+    const fence = lines[i].match(/^\s*```\w*\s*$/);
+    if (fence) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i++]);
+      if (i < lines.length) i++;
+      blocks.push(<pre key={`code-${i}`}><code>{code.join("\n")}</code></pre>);
+      continue;
+    }
+    const heading = lines[i].match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (heading) {
+      const Tag = `h${heading[1].length}` as keyof JSX.IntrinsicElements;
+      blocks.push(<Tag key={`heading-${i}`}>{inline(heading[2], `heading-${i}`)}</Tag>);
+      i++;
+      continue;
+    }
+    if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])) { blocks.push(<hr key={`hr-${i++}`} />); continue; }
+    const list = lines[i].match(/^(\s*)([-*+] |\d+\. )(.*)$/);
+    if (list) {
+      const indent = list[1].length;
+      const ordered = /^\d/.test(list[2]);
+      const items: ReactNode[] = [];
+      while (i < lines.length) {
+        const item = lines[i].match(/^(\s*)([-*+] |\d+\. )(.*)$/);
+        if (!item || item[1].length !== indent || /^\d/.test(item[2]) !== ordered) break;
+        items.push(<li key={i}>{inline(item[3], `list-${i}`)}</li>);
+        i++;
+      }
+      const List = ordered ? "ol" : "ul";
+      blocks.push(<List key={`list-${i}`} style={{ marginLeft: `${indent / 2}em` }}>{items}</List>);
+      continue;
+    }
+    if (/^\s{2,}\S/.test(lines[i])) {
+      const quote: string[] = [];
+      while (i < lines.length && /^\s{2,}\S/.test(lines[i])) quote.push(lines[i++].replace(/^\s{2}/, ""));
+      blocks.push(<blockquote key={`quote-${i}`}>{quote.map((line, n) => <p key={n}>{inline(line, `quote-${i}-${n}`)}</p>)}</blockquote>);
+      continue;
+    }
+    const paragraph: string[] = [];
+    while (i < lines.length && lines[i].trim() && !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. )/.test(lines[i])) paragraph.push(lines[i++].trim());
+    blocks.push(<p key={`paragraph-${i}`}>{paragraph.map((line, n) => <Fragment key={n}>{n > 0 && " "}{inline(line, `paragraph-${i}-${n}`)}</Fragment>)}</p>);
+  }
+  return blocks;
+}
+
 export default function CustomMarkdown({
   text,
   slug,
@@ -189,12 +244,7 @@ export default function CustomMarkdown({
 
   return (
     <div className={["custom-markdown", className].filter(Boolean).join(" ")}>
-      {text
-        .split(/\n\s*\n/)
-        .filter(Boolean)
-        .map((paragraph, i) => (
-          <p key={i}>{parseInline(paragraph, slug, `paragraph-${i}`, resolveAsset)}</p>
-        ))}
+      {renderBlocks(text, slug, resolveAsset)}
     </div>
   );
 }
