@@ -10,7 +10,7 @@
         "src": "hero/media.jpg"
       },
       "description": "The Purple is a fresh take on the classic game of tag. Explore alien landscapes, collect unique artifacts, and avoid The Purple infection! In a unique twist, players are never truly eliminated. Spectators can affect the gameplay, and sometimes even rejoin the game. With many maps, settings, advancements, and more, there is always something new to discover.",
-      "version": "26.3",
+      "version": "26.4",
       "download": {
         "color": ""
       },
@@ -217,6 +217,16 @@
       "type": "versions",
       "title": "Versions",
       "versions": [
+        {
+          "version": "1.0.12",
+          "mcVersions": [
+            "26.4"
+          ],
+          "files": {
+            "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.12.zip",
+            "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.12.zip"
+          }
+        },
         {
           "version": "1.0.11",
           "mcVersions": [
