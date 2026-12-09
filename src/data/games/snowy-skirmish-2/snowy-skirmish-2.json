@@ -12,7 +12,7 @@
         "src": "hero/media.jpg"
       },
       "description": "Avalanche is the strategic, combat-focused sequel to Snowy Skirmish. Knock out enemies to collect Avalanche Rockets, blast the mountains behind the enemy base, and trigger the most Avalanches to win.",
-      "version": "26.3",
+      "version": "26.4",
       "download": {
         "color": ""
       },
@@ -213,6 +213,18 @@
       "type": "versions",
       "title": "Versions",
       "versions": [
+        {
+          "version": "1.0.8",
+          "mcVersions": [
+            "26.4"
+          ],
+          "changelog": "https://github.com/ZeroniaServer/Avalanche-Datapack/releases/tag/v1.0.8",
+          "files": {
+            "world": "https://downloads.zeronia.org/maps/avalanche/snowy-skirmish-2-avalanche-v1.0.8.zip",
+            "datapack": "https://downloads.zeronia.org/datapacks/avalanche/snowy-skirmish-2-avalanche-datapack-v1.0.8.zip",
+            "resourcepack": "https://downloads.zeronia.org/resourcepacks/avalanche/snowy-skirmish-2-avalanche-resourcepack-v1.0.8.zip"
+          }
+        },
         {
           "version": "1.0.7",
           "mcVersions": [
