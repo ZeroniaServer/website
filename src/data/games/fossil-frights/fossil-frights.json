@@ -177,6 +177,7 @@
         },
         {
           "version": "1.0.8",
+          "pinned": true,
           "mcVersions": [
             "26.3"
           ],
