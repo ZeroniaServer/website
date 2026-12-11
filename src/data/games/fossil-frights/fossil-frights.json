@@ -171,7 +171,7 @@
           ],
           "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.8%2BFrightmas-26.3",
           "files": {
-            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.8+frightmas-26.3.zip",
+            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.8.1+frightmas-26.3.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/fossil-frights/fossil-frights-resourcepack-v1.0.8+frightmas-26.3.zip"
           }
         },
