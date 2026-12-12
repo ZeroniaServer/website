@@ -252,10 +252,27 @@ const VARIANTS: Record<string, Variant> = {
   },
 };
 
+const tournamentData = import.meta.glob<{ navbarVariant?: string | string[] }>(
+  "../data/games/*/tournaments/*.json",
+  { eager: true, import: "default" },
+);
+
+function tournamentVariant(path: string): string | string[] | undefined {
+  const [game, section, tournament] = path.toLowerCase().split("/").filter(Boolean);
+  if (!game || section !== "tournaments" || !tournament) return undefined;
+  const entry = Object.entries(tournamentData).find(([file]) => {
+    const parts = file.split("/");
+    return parts[parts.length - 3].replace(/-/g, "") === game.replace(/-/g, "")
+      && parts[parts.length - 1].toLowerCase() === `${tournament}.json`;
+  });
+  return entry?.[1].navbarVariant;
+}
+
 function pickVariantName(): string {
   const slug = typeof window !== "undefined" ? currentSlug() : "";
   // a game's own JSON overrides navbar.json's page pool
-  const gameVariant = slug ? getGame(slug)?.navbarVariant : undefined;
+  const pageVariant = typeof window !== "undefined" ? tournamentVariant(window.location.pathname) : undefined;
+  const gameVariant = pageVariant ?? (slug ? getGame(slug)?.navbarVariant : undefined);
   const fromGame = gameVariant
     ? Array.isArray(gameVariant)
       ? gameVariant
