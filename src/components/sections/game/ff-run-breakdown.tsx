@@ -115,6 +115,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
 
   useEffect(() => {
     if (!activeToken || activeToken === token) return;
+    if (!/^\/fossil-frights(?:\/run=[^/]*)?\/?$/.test(window.location.pathname)) return;
     window.history.replaceState(
       null,
       "",

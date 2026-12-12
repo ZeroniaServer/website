@@ -38,6 +38,28 @@ export function getGame(slug: string): GameData | undefined {
   return GAMES[slug];
 }
 
+export interface TournamentData {
+  title: string;
+  logo: string;
+  navbarVariant?: string | string[];
+  start: string;
+  end: string;
+  colors: { dark: string; light: string };
+  teams: string[][];
+  games: { game: number; teams: { team: number | null; score: number | null }[] }[];
+  finale: { teams: (number | null)[]; scores: (number | null)[][] };
+  victory: number | null;
+}
+
+const TOURNAMENTS = import.meta.glob("../data/games/*/tournaments/*.json", {
+  eager: true,
+  import: "default",
+}) as Record<string, TournamentData>;
+
+export function getTournament(slug: string, name: string): TournamentData | undefined {
+  return TOURNAMENTS[`../data/games/${slug}/tournaments/${name}.json`];
+}
+
 export function isKnownSlug(slug: string): boolean {
   return Boolean(GAMES[slug]);
 }

@@ -8,7 +8,7 @@ import {
 import arrowUrl from "../assets/sprites/arrow_down.png";
 import navData from "../data/navbar/navbar.json";
 import { currentSlug, goToPage, scrollToId } from "../lib/router";
-import { getGame } from "../lib/games";
+import { getGame, getTournament } from "../lib/games";
 import "./navbar.css";
 
 type LinkKind = "url" | "scroll" | "page";
@@ -252,26 +252,11 @@ const VARIANTS: Record<string, Variant> = {
   },
 };
 
-const tournamentData = import.meta.glob<{ navbarVariant?: string | string[] }>(
-  "../data/games/*/tournaments/*.json",
-  { eager: true, import: "default" },
-);
-
-function tournamentVariant(path: string): string | string[] | undefined {
-  const [game, section, tournament] = path.toLowerCase().split("/").filter(Boolean);
-  if (!game || section !== "tournaments" || !tournament) return undefined;
-  const entry = Object.entries(tournamentData).find(([file]) => {
-    const parts = file.split("/");
-    return parts[parts.length - 3].replace(/-/g, "") === game.replace(/-/g, "")
-      && parts[parts.length - 1].toLowerCase() === `${tournament}.json`;
-  });
-  return entry?.[1].navbarVariant;
-}
-
 function pickVariantName(): string {
   const slug = typeof window !== "undefined" ? currentSlug() : "";
   // a game's own JSON overrides navbar.json's page pool
-  const pageVariant = typeof window !== "undefined" ? tournamentVariant(window.location.pathname) : undefined;
+  const segments = typeof window !== "undefined" ? window.location.pathname.split("/").filter(Boolean) : [];
+  const pageVariant = segments[1] === "tournaments" ? getTournament(slug, segments[2])?.navbarVariant : undefined;
   const gameVariant = pageVariant ?? (slug ? getGame(slug)?.navbarVariant : undefined);
   const fromGame = gameVariant
     ? Array.isArray(gameVariant)

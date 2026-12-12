@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import data from "../../../data/games/fossil-frights/tournaments/f26.json";
-import logo from "../../../assets/games/fossil-frights/tournament/f26.png";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import unknown from "../../../assets/games/fossil-frights/tournament/unknown.png";
 import versus from "../../../assets/games/fossil-frights/tournament/versus.png";
 import trophy from "../../../assets/games/fossil-frights/tournament/trophy.png";
 import arrow from "../../../assets/sprites/arrow_down.png";
+import { gameAsset, type TournamentData } from "../../../lib/games";
 import { DEEPSLATE, fieldStyle } from "../../../components/sections/section";
 import "../../../components/sections/game/hero.css";
 import "../../../components/sections/game/faq.css";
@@ -12,9 +11,11 @@ import "./tournament.css";
 
 type Side = { team: number | null; score: number | null };
 const isWinner = (side: Side, opponent: Side) => side.score !== -1 && side.score! >= opponent.score!;
-const team = (id: number | null) => id == null ? undefined : data.teams[id - 1];
+const TournamentContext = createContext<TournamentData>(null!);
+const team = (data: TournamentData, id: number | null) => id == null ? undefined : data.teams[id - 1];
 function Heads({ id }: { id: number | null }) {
-  const players = team(id);
+  const data = useContext(TournamentContext);
+  const players = team(data, id);
   return (
     <span className="tournament__heads">
       {(players ?? [null, null]).map((name, i) => name ? (
@@ -30,6 +31,7 @@ function Heads({ id }: { id: number | null }) {
 }
 
 function TeamFilter({ selected, saved, onSelect, onPreview, games }: { selected: number | null; saved: number | null; onSelect: (id: number | null) => void; onPreview: (id: number | null) => void; games: Side[][] }) {
+  const data = useContext(TournamentContext);
   const [open, setOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
 
@@ -57,14 +59,14 @@ function TeamFilter({ selected, saved, onSelect, onPreview, games }: { selected:
     return opponent !== undefined && isWinner(own, opponent);
   }).length;
   const stolen = completed.reduce((total, sides) => total + Math.max(0, sides.find((side) => side.team === selected)?.score ?? 0), 0);
-  const images = (id: number | null) => (team(id) ?? [null, null]).map((name, i) => (
+  const images = (id: number | null) => (team(data, id) ?? [null, null]).map((name, i) => (
     <img key={i} src={name ? `https://minotar.net/helm/${encodeURIComponent(name)}/64` : unknown} alt="" />
   ));
 
   return (
     <div className="tournament__filter" ref={filterRef}>
       <div className="tournament__filter-controls">
-        <button type="button" className="tournament__filter-toggle" aria-expanded={open} aria-label={selected === null ? "Select a team" : `Selected team: ${team(selected)?.join(" and ")}`} onClick={() => setOpen(!open)}>
+        <button type="button" className="tournament__filter-toggle" aria-expanded={open} aria-label={selected === null ? "Select a team" : `Selected team: ${team(data, selected)?.join(" and ")}`} onClick={() => setOpen(!open)}>
           <span className="tournament__filter-heads">{images(selected)}</span>
           {saved === null && <img className="tournament__filter-arrow" src={arrow} alt="" />}
         </button>
@@ -81,6 +83,7 @@ function TeamFilter({ selected, saved, onSelect, onPreview, games }: { selected:
 }
 
 function Countdown() {
+  const data = useContext(TournamentContext);
   const [now, setNow] = useState(Date.now);
 
   useEffect(() => {
@@ -111,6 +114,7 @@ function Countdown() {
 }
 
 function ChampionRays() {
+  const data = useContext(TournamentContext);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -163,7 +167,7 @@ function ChampionRays() {
       motion.removeEventListener("change", updateAnimation);
       document.removeEventListener("visibilitychange", updateAnimation);
     };
-  }, []);
+  }, [data.colors]);
 
   return <canvas ref={canvasRef} className="tournament__rays" aria-hidden="true" />;
 }
@@ -192,7 +196,7 @@ function Match({ sides, label, selected }: { sides: Side[]; label: string; selec
   );
 }
 
-export default function Tournament() {
+export default function Tournament({ data, slug }: { data: TournamentData; slug: string }) {
   const background = useMemo(() => {
     const tile = document.createElement("canvas");
     tile.width = tile.height = 16;
@@ -210,18 +214,19 @@ export default function Tournament() {
       "--tournament-winner-color": data.colors.dark,
       "--tournament-winner-texture": `url(${tile.toDataURL()})`,
     };
-  }, []);
+  }, [data.colors]);
   const [selected, setSelected] = useState<number | null>(null);
   const [preview, setPreview] = useState<number | null>(null);
   const activeTeam = preview ?? selected;
   const finalists = data.finale.teams;
   const finaleGames = data.finale.scores.map((scores, i) => (i === 0 ? finalists : [...finalists].reverse()).map((id, j) => ({ team: id, score: scores[j] })));
-  const champions = team(data.victory);
+  const champions = team(data, data.victory);
   return (
+    <TournamentContext.Provider value={data}>
     <main className="tournament" style={background}>
       <div className="tournament__inner">
         <header className="tournament__header">
-          <h1><img src={logo} alt="Frightmas 2026 tournament" /></h1>
+          <h1><img src={gameAsset(slug, data.logo)} alt={data.title} /></h1>
           <TeamFilter selected={activeTeam} saved={selected} onSelect={setSelected} onPreview={setPreview} games={[...data.games.map((game) => game.teams), ...finaleGames]} />
           <Countdown />
         </header>
@@ -249,5 +254,6 @@ export default function Tournament() {
         </section>
       </div>
     </main>
+    </TournamentContext.Provider>
   );
 }

@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { resolveSlug } from "./games";
-
-export const F26_PATH = "/fossilfrights/tournaments/f26";
+import { getTournament, resolveSlug } from "./games";
 
 // Get the page slug.
 function rawSlug(): string {
@@ -20,32 +18,37 @@ function runPathSuffix(): string {
 }
 
 // Normalize the page URL.
-{
+function normalizePath(): void {
   const canonical = currentSlug();
-  const tournamentPath = window.location.pathname.replace(/\/$/, "") === F26_PATH;
-  const path = tournamentPath ? F26_PATH : canonical ? `/${canonical}${runPathSuffix()}` : "/";
+  const segments = window.location.pathname.toLowerCase().split("/").filter(Boolean);
+  const tournament = segments.length === 3 && segments[1] === "tournaments" && getTournament(canonical, segments[2]);
+  const path = tournament ? `/${canonical}/tournaments/${segments[2]}` : canonical ? `/${canonical}${runPathSuffix()}` : "/";
   if (window.location.pathname !== path)
     window.history.replaceState(null, "", `${path}${window.location.search}${window.location.hash}`);
 }
 
+normalizePath();
+
 export function useRoute(): string {
-  const [slug, setSlug] = useState(currentSlug);
+  const [, setPath] = useState(() => window.location.pathname);
   useEffect(() => {
     const onChange = () => {
-      setSlug(currentSlug());
+      normalizePath();
+      setPath(window.location.pathname);
       window.scrollTo(0, 0);
     };
     window.addEventListener("popstate", onChange);
     return () => window.removeEventListener("popstate", onChange);
   }, []);
-  return slug;
+  return currentSlug();
 }
 
 // Reload for page styling.
 export function goToPage(route: string) {
   const slug = resolveSlug(route.replace(/^\//, ""));
-  if (currentSlug() === slug) return;
-  window.location.href = slug ? `/${slug}` : "/";
+  const path = slug ? `/${slug}` : "/";
+  if (window.location.pathname === path) return;
+  window.location.href = path;
 }
 
 // Save the home section target.
