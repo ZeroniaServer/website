@@ -490,3 +490,75 @@
     font-size: 2rem;
   }
 }
+
+@media (max-width: 1050px) {
+  .tournament__header {
+    height: 230px;
+    margin-bottom: 7rem;
+  }
+
+  .tournament__filter {
+    top: calc(100% + 1rem);
+    bottom: auto;
+    left: 0;
+  }
+
+  .tournament__countdown {
+    right: 50%;
+    bottom: 0.75rem;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    transform: translateX(50%);
+  }
+
+  .tournament__countdown-label {
+    grid-column: 1 / -1;
+    padding: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .tournament__header {
+    height: 200px;
+    margin-bottom: 6.5rem;
+  }
+
+  .tournament__header h1 {
+    width: min(340px, 90%);
+  }
+}
+
+@media (max-width: 1050px) {
+  .tournament__header {
+    background: transparent;
+    margin-bottom: 6rem;
+  }
+
+  .tournament__header::after {
+    display: none;
+  }
+
+  .tournament__countdown {
+    bottom: 1.5rem;
+  }
+
+  .tournament__filter-heads img {
+    width: clamp(30px, 9vw, 48px);
+    height: clamp(30px, 9vw, 48px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tournament__header {
+    margin-bottom: 5.5rem;
+  }
+
+  .tournament__countdown-digits > span {
+    min-width: 2.5rem;
+    height: 3.5rem;
+    font-size: 2.75rem;
+  }
+}
