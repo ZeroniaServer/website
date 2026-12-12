@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import unknown from "../../../assets/games/fossil-frights/tournament/unknown.png";
 import versus from "../../../assets/games/fossil-frights/tournament/versus.png";
 import trophy from "../../../assets/games/fossil-frights/tournament/trophy.png";
@@ -215,22 +215,41 @@ export default function Tournament({ data, slug }: { data: TournamentData; slug:
       "--tournament-winner-texture": `url(${tile.toDataURL()})`,
     };
   }, [data.colors]);
+  const gridRef = useRef<HTMLElement>(null);
+  const previousPositions = useRef<Map<Element, number> | null>(null);
+  const capturePositions = () => {
+    if (!window.matchMedia("(max-width: 1050px)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    previousPositions.current = new Map(
+      Array.from(gridRef.current?.children ?? [], (card) => [card, card.getBoundingClientRect().top]),
+    );
+  };
   const [selected, setSelected] = useState<number | null>(null);
   const [preview, setPreview] = useState<number | null>(null);
   const activeTeam = preview ?? selected;
   const finalists = data.finale.teams;
   const finaleGames = data.finale.scores.map((scores, i) => (i === 0 ? finalists : [...finalists].reverse()).map((id, j) => ({ team: id, score: scores[j] })));
   const champions = team(data, data.victory);
+
+  useLayoutEffect(() => {
+    const positions = previousPositions.current;
+    previousPositions.current = null;
+    if (!positions) return;
+    for (const [card, previousTop] of positions) {
+      const offset = previousTop - card.getBoundingClientRect().top;
+      if (offset) card.animate([{ transform: `translateY(${offset}px)` }, { transform: "translateY(0)" }], { duration: 350, easing: "ease-in-out" });
+    }
+  }, [selected, preview]);
+
   return (
     <TournamentContext.Provider value={data}>
     <main className="tournament" style={background}>
       <div className="tournament__inner">
         <header className="tournament__header">
           <h1><img src={gameAsset(slug, data.logo)} alt={data.title} /></h1>
-          <TeamFilter selected={activeTeam} saved={selected} onSelect={setSelected} onPreview={setPreview} games={[...data.games.map((game) => game.teams), ...finaleGames]} />
+          <TeamFilter selected={activeTeam} saved={selected} onSelect={(id) => { capturePositions(); setSelected(id); }} onPreview={setPreview} games={[...data.games.map((game) => game.teams), ...finaleGames]} />
           <Countdown />
         </header>
-        <section aria-label="Tournament games" className="tournament__grid">
+        <section ref={gridRef} aria-label="Tournament games" className={`tournament__grid${selected !== null ? " tournament__grid--filtered" : ""}`}>
           {data.games.map((game) => <Match key={game.game} sides={game.teams} selected={activeTeam} label={`Game ${game.game}`} />)}
         </section>
         <section className="tournament__final">
