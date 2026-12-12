@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import data from "../../../data/games/fossil-frights/tournaments/f26.json";
 import logo from "../../../assets/games/fossil-frights/tournament/f26.png";
 import unknown from "../../../assets/games/fossil-frights/tournament/unknown.png";
@@ -26,6 +26,64 @@ function Heads({ id }: { id: number | null }) {
   );
 }
 
+function ChampionRays() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const panel = canvas?.parentElement;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !panel || !context) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const trophy = panel.querySelector(".tournament__trophy");
+    let centerX = 0;
+    let centerY = 0;
+    let timer = 0;
+
+    const draw = () => {
+      const angle = motion.matches ? 0 : performance.now() * 2 * Math.PI / 60000;
+      const rays = context.createConicGradient(angle, centerX, centerY);
+      for (let i = 0; i < 12; i++) {
+        const color = i % 2 ? data.colors.light : data.colors.dark;
+        rays.addColorStop(i / 12, color);
+        rays.addColorStop((i + 1) / 12, color);
+      }
+      context.fillStyle = rays;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    };
+
+    const resize = new ResizeObserver(() => {
+      canvas.width = Math.max(1, Math.ceil(panel.clientWidth / 4));
+      canvas.height = Math.max(1, Math.ceil(panel.clientHeight / 4));
+      const panelRect = panel.getBoundingClientRect();
+      const trophyRect = trophy?.getBoundingClientRect();
+      centerX = trophyRect ? (trophyRect.left + trophyRect.width / 2 - panelRect.left) / 4 : canvas.width / 2;
+      centerY = trophyRect ? (trophyRect.top + trophyRect.height / 2 - panelRect.top) / 4 : canvas.height / 2;
+      draw();
+    });
+    const updateAnimation = () => {
+      window.clearInterval(timer);
+      draw();
+      if (!motion.matches && !document.hidden) timer = window.setInterval(draw, 50);
+    };
+
+    resize.observe(panel);
+    if (trophy) resize.observe(trophy);
+    motion.addEventListener("change", updateAnimation);
+    document.addEventListener("visibilitychange", updateAnimation);
+    updateAnimation();
+    return () => {
+      window.clearInterval(timer);
+      resize.disconnect();
+      motion.removeEventListener("change", updateAnimation);
+      document.removeEventListener("visibilitychange", updateAnimation);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="tournament__rays" aria-hidden="true" />;
+}
+
 function Match({ sides, label }: { sides: Side[]; label: string }) {
   const complete = sides.length === 2 && sides.every((side) => Number.isInteger(side.score));
   return (
@@ -39,9 +97,9 @@ function Match({ sides, label }: { sides: Side[]; label: string }) {
             <Heads id={side.team} />
             <span className="tournament__result">
               {complete ? (
-                <><span className="tournament__label">{state === "winner" ? "ᴠɪᴄᴛᴏʀʏ" : state === "loser" ? "ᴅᴇꜰᴇᴀᴛ" : "ᴛɪᴇ"}</span><br />
+                <><span>{state === "winner" ? "ᴠɪᴄᴛᴏʀʏ" : state === "loser" ? "ᴅᴇꜰᴇᴀᴛ" : "ᴛɪᴇ"}</span><br />
                   <span className="tournament__score">${side.score}</span></>
-              ) : <span className="tournament__label">ᴀᴡᴀɪᴛɪɴɢ<br />ʀᴇꜱᴜʟᴛꜱ</span>}
+              ) : <span>ᴀᴡᴀɪᴛɪɴɢ<br />ʀᴇꜱᴜʟᴛꜱ</span>}
             </span>
           </div>
         );
@@ -52,7 +110,24 @@ function Match({ sides, label }: { sides: Side[]; label: string }) {
 }
 
 export default function Tournament() {
-  const background = useMemo(() => fieldStyle(DEEPSLATE), []);
+  const background = useMemo(() => {
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = 16;
+    const context = tile.getContext("2d");
+    if (context) {
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          context.fillStyle = (x + y + 3) % 8 < 4 ? data.colors.dark : data.colors.light;
+          context.fillRect(x, y, 1, 1);
+        }
+      }
+    }
+    return {
+      ...fieldStyle(DEEPSLATE),
+      "--tournament-winner-color": data.colors.dark,
+      "--tournament-winner-texture": `url(${tile.toDataURL()})`,
+    };
+  }, []);
   const finalists = data.finale.teams;
   const champions = team(data.victory);
   return (
@@ -73,13 +148,14 @@ export default function Tournament() {
             ))}
           </div>
           <div className={`tournament__victory${champions ? " tournament__victory--decided" : ""}`}>
+            {champions && <ChampionRays />}
             <h2>Grand Champions</h2>
             <div className="tournament__champions">
               <Heads id={data.victory} />
               <img className="tournament__trophy" src={trophy} alt="" />
             </div>
             <div className="tournament__names">
-              {(champions ?? ["???", "???"]).map((name, i) => <span key={i} aria-label={name}>{name}</span>)}
+              {(champions ?? ["???", "???"]).map((name, i) => <span key={i}>{name}</span>)}
             </div>
           </div>
         </section>

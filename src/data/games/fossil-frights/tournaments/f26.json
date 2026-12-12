@@ -1,4 +1,8 @@
 {
+  "colors": {
+    "dark": "#c4e6ff",
+    "light": "#d5edff"
+  },
   "teams": [
     [
       "Polysquarazoid",
