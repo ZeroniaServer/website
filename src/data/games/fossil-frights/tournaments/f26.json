@@ -1,0 +1,242 @@
+{
+  "teams": [
+    [
+      "Polysquarazoid",
+      "RiverTiger76"
+    ],
+    [
+      "Aradam",
+      "AvatarAA"
+    ],
+    [
+      "DragonRider542",
+      "Cyrinthial"
+    ],
+    [
+      "4321boom4321",
+      "iRobo"
+    ],
+    [
+      "Ialo01",
+      "Michael2_3b"
+    ],
+    [
+      "Evtema3",
+      "lifeofchrome"
+    ]
+  ],
+  "games": [
+    {
+      "game": 1,
+      "teams": [
+        {
+          "team": 1,
+          "score": null
+        },
+        {
+          "team": 2,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 2,
+      "teams": [
+        {
+          "team": 1,
+          "score": null
+        },
+        {
+          "team": 3,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 3,
+      "teams": [
+        {
+          "team": 1,
+          "score": null
+        },
+        {
+          "team": 4,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 4,
+      "teams": [
+        {
+          "team": 1,
+          "score": null
+        },
+        {
+          "team": 5,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 5,
+      "teams": [
+        {
+          "team": 1,
+          "score": null
+        },
+        {
+          "team": 6,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 6,
+      "teams": [
+        {
+          "team": 2,
+          "score": null
+        },
+        {
+          "team": 3,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 7,
+      "teams": [
+        {
+          "team": 2,
+          "score": null
+        },
+        {
+          "team": 4,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 8,
+      "teams": [
+        {
+          "team": 2,
+          "score": null
+        },
+        {
+          "team": 5,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 9,
+      "teams": [
+        {
+          "team": 2,
+          "score": null
+        },
+        {
+          "team": 6,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 10,
+      "teams": [
+        {
+          "team": 3,
+          "score": null
+        },
+        {
+          "team": 4,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 11,
+      "teams": [
+        {
+          "team": 3,
+          "score": null
+        },
+        {
+          "team": 5,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 12,
+      "teams": [
+        {
+          "team": 3,
+          "score": null
+        },
+        {
+          "team": 6,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 13,
+      "teams": [
+        {
+          "team": 4,
+          "score": null
+        },
+        {
+          "team": 5,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 14,
+      "teams": [
+        {
+          "team": 4,
+          "score": null
+        },
+        {
+          "team": 6,
+          "score": null
+        }
+      ]
+    },
+    {
+      "game": 15,
+      "teams": [
+        {
+          "team": 5,
+          "score": null
+        },
+        {
+          "team": 6,
+          "score": null
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "teams": [
+      null,
+      null
+    ],
+    "scores": [
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ]
+  },
+  "victory": null
+}

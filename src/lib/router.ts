@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { resolveSlug } from "./games";
 
+export const F26_PATH = "/fossilfrights/tournaments/f26";
+
 // Get the page slug.
 function rawSlug(): string {
   const segment = window.location.pathname.split("/").filter(Boolean)[0] ?? "";
@@ -20,7 +22,8 @@ function runPathSuffix(): string {
 // Normalize the page URL.
 {
   const canonical = currentSlug();
-  const path = canonical ? `/${canonical}${runPathSuffix()}` : "/";
+  const tournamentPath = window.location.pathname.replace(/\/$/, "") === F26_PATH;
+  const path = tournamentPath ? F26_PATH : canonical ? `/${canonical}${runPathSuffix()}` : "/";
   if (window.location.pathname !== path)
     window.history.replaceState(null, "", `${path}${window.location.search}${window.location.hash}`);
 }

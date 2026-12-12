@@ -1,0 +1,294 @@
+.tournament {
+  --tournament-glass: rgba(0, 0, 0, 0.33);
+  --tournament-grid-width: 1290px;
+
+  min-height: 80vh;
+  padding: calc(64px + 4rem) 1.5rem 5rem;
+  image-rendering: pixelated;
+}
+
+.tournament__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tournament__header {
+  position: relative;
+  height: 120px;
+  max-width: var(--tournament-grid-width);
+  margin: 0 auto 6rem;
+  background: var(--tournament-glass);
+}
+
+.tournament__header::after,
+.tournament__grid .tournament__match::after,
+.tournament__final-games::after,
+.tournament__victory::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  content: "";
+  pointer-events: none;
+}
+
+.tournament__header h1 {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(570px, 90%);
+  margin: 0;
+  transform: translate(-50%, -25%);
+}
+
+.tournament__header img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.tournament__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  max-width: var(--tournament-grid-width);
+  margin: 0 auto;
+}
+
+.tournament__match {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  background: var(--tournament-glass);
+}
+
+.tournament__side {
+  display: flex;
+  flex: 1 1 50%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+}
+
+.tournament__side:nth-child(2) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.tournament__side--winner {
+  color: #1c3945;
+  background: #c4e6ff url("../../../assets/games/fossil-frights/tournament/background.png") repeat;
+  background-size: 64px 64px;
+}
+
+.tournament__side--loser {
+  color: #d0d0d0;
+  background: #55555b;
+}
+
+.tournament__player {
+  text-align: left;
+}
+
+.tournament__player:hover,
+.tournament__player:focus {
+  z-index: 3;
+}
+
+.tournament__side--loser .tournament__heads img {
+  filter: grayscale(1);
+}
+
+.tournament__heads {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.3rem;
+}
+
+.tournament__heads img {
+  display: block;
+  width: clamp(24px, 2.7vw, 48px);
+  height: clamp(24px, 2.7vw, 48px);
+  image-rendering: pixelated;
+}
+
+.tournament__result {
+  min-width: 0;
+  color: inherit;
+  font: 0.6rem/1.15 "Minecraft", monospace;
+}
+
+.tournament__label {
+  font-family: "Minecraft", monospace;
+}
+
+.tournament__side--pending .tournament__result {
+  color: var(--color-muted);
+}
+
+.tournament__versus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.tournament__final {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.tournament__final-games,
+.tournament__victory {
+  position: relative;
+  background: var(--tournament-glass);
+  padding: 1.5rem;
+}
+
+.tournament__final-games {
+  width: min(100%, 460px);
+}
+
+.tournament__final-games .tournament__match {
+  background: transparent;
+}
+
+.tournament__final-games .tournament__match + .tournament__match {
+  border-top: 4px solid #2b2b31;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.tournament__final h2 {
+  margin: 0 0 1rem;
+  font: 1rem "Minecraft Ten", "Minecraft", monospace;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tournament__victory {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 0 1 360px;
+  min-width: min(100%, 300px);
+  text-align: center;
+}
+
+.tournament__victory--decided {
+  background: #c4e6ff url("../../../assets/games/fossil-frights/tournament/background.png") repeat;
+  background-size: 64px 64px;
+  color: #1c3945;
+}
+
+.tournament__victory--decided .tournament__names {
+  color: inherit;
+}
+
+.tournament__victory--decided .tournament__trophy {
+  filter: brightness(0) saturate(100%) invert(19%) sepia(20%) saturate(1273%) hue-rotate(154deg) brightness(94%);
+}
+
+.tournament__champions {
+  position: relative;
+}
+
+.tournament__victory .tournament__heads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 1rem;
+}
+
+.tournament__trophy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+}
+
+.tournament__names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font: 0.7rem "Minecraft", monospace;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+  .tournament {
+    --tournament-grid-width: 540px;
+  }
+
+  .tournament__grid {
+    grid-template-columns: 1fr;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+
+  .tournament__heads img {
+    width: clamp(30px, 9vw, 48px);
+    height: clamp(30px, 9vw, 48px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tournament {
+    padding: calc(64px + 2.5rem) 1rem 4rem;
+  }
+
+  .tournament__header {
+    height: 80px;
+    margin-bottom: 4rem;
+  }
+
+  .tournament__side {
+    gap: 0.25rem;
+    padding: 0.4rem;
+  }
+
+  .tournament__heads {
+    gap: 0.2rem;
+  }
+
+  .tournament__result {
+    font-size: 0.55rem;
+  }
+
+  .tournament__versus {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tournament__final {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .tournament__victory {
+    flex-basis: auto;
+  }
+
+  .tournament__final-games,
+  .tournament__victory {
+    width: min(100%, 540px);
+    padding: 1rem;
+  }
+}
