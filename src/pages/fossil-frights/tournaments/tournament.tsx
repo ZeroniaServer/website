@@ -11,6 +11,7 @@ import "../../../components/sections/game/faq.css";
 import "./tournament.css";
 
 type Side = { team: number | null; score: number | null };
+const isWinner = (side: Side, opponent: Side) => side.score !== -1 && side.score! >= opponent.score!;
 const team = (id: number | null) => id == null ? undefined : data.teams[id - 1];
 function Heads({ id }: { id: number | null }) {
   const players = team(id);
@@ -53,7 +54,7 @@ function TeamFilter({ selected, saved, onSelect, onPreview, games }: { selected:
   const wins = completed.filter((sides) => {
     const own = sides.find((side) => side.team === selected)!;
     const opponent = sides.find((side) => side !== own);
-    return opponent !== undefined && own.score! > opponent.score!;
+    return opponent !== undefined && isWinner(own, opponent);
   }).length;
   const stolen = completed.reduce((total, sides) => total + Math.max(0, sides.find((side) => side.team === selected)?.score ?? 0), 0);
   const images = (id: number | null) => (team(id) ?? [null, null]).map((name, i) => (
@@ -173,14 +174,13 @@ function Match({ sides, label, selected }: { sides: Side[]; label: string; selec
     <article className={`tournament__match${selected !== null && !sides.some((side) => side.team === selected) ? " tournament__match--dimmed" : ""}`} aria-label={label}>
       {sides.map((side, i) => {
         const other = sides[1 - i];
-        const state = complete && side.score! > other.score! ? "winner"
-          : complete && side.score! < other.score! ? "loser" : "pending";
+        const state = complete ? (isWinner(side, other) ? "winner" : "loser") : "pending";
         return (
           <div key={i} className={`tournament__side tournament__side--${state}`}>
             <Heads id={side.team} />
             <span className="tournament__result">
               {complete ? side.score === -1 ? <span>ꜰᴏʀꜰᴇɪᴛ</span> : (
-                <><span>{state === "winner" ? "ᴠɪᴄᴛᴏʀʏ" : state === "loser" ? "ᴅᴇꜰᴇᴀᴛ" : "ᴛɪᴇ"}</span><br />
+                <><span>{side.score === other.score ? "ᴛɪᴇ" : state === "winner" ? "ᴠɪᴄᴛᴏʀʏ" : "ᴅᴇꜰᴇᴀᴛ"}</span><br />
                   <span className="tournament__score">${side.score}</span></>
               ) : <span>ᴀᴡᴀɪᴛɪɴɢ<br />ʀᴇꜱᴜʟᴛꜱ</span>}
             </span>
