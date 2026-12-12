@@ -12,7 +12,7 @@ import "./custom-markdown.css";
 // Game icon: [icon: icons/example.png]
 
 const TOKEN_RE =
-  /`[^`]+`|!\[[^\]]*\]\([^)]+\)|\[(?:head|skull):\s*[^\]]+\]|\[icon:\s*[^\]]+\]|\[[^\]]+\]\([^)]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|\+\+[^+\n]+\+\+|(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)|https?:\/\/[^\s<]+/gi;
+  /`[^`]+`|!\[[^\]]*\]\([^)]+\)|\[(?:head|skull):\s*[^\]]+\]|\[icon:\s*[^\]]+\]|\[[^\]]+\]\([^)]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|\+\+[^+\n]+\+\+|~~[^~\n]+~~|(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)|https?:\/\/[^\s<]+/gi;
 
 const EXTERNAL_RE = /^https?:\/\//i;
 const SAFE_RELATIVE_RE = /^(?:\/(?!\/)|#|\.{0,2}\/|[^/:?#]+(?:\/|$))/;
@@ -108,6 +108,9 @@ function tokenNode(
 
   if (token.startsWith("`")) return <code key={key}>{token.slice(1, -1)}</code>;
 
+  if (token.startsWith("~~"))
+    return <del key={key}>{parseInline(token.slice(2, -2), slug, `${key}-del`, resolveAsset)}</del>;
+
   if (token.startsWith("**") || token.startsWith("__"))
     return (
       <strong key={key}>
@@ -169,7 +172,7 @@ export function markdownToText(text: string): string {
     .replace(/\[(?:head|skull):\s*([^\]]+)\]/gi, "$1")
     .replace(/\[icon:\s*[^\]]+\]/gi, "")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/(\*\*|__|\+\+)(.*?)\1/g, "$2")
+    .replace(/(\*\*|__|\+\+|~~)(.*?)\1/g, "$2")
     .replace(/([*_])([^*_\n]+)\1/g, "$2");
 }
 
@@ -181,6 +184,13 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
 
   while (i < lines.length) {
     if (!lines[i].trim()) { i++; continue; }
+    if (/^ {0,3}>/.test(lines[i])) {
+      const quote: string[] = [];
+      while (i < lines.length && /^ {0,3}>/.test(lines[i]))
+        quote.push(lines[i++].replace(/^ {0,3}> ?/, ""));
+      blocks.push(<blockquote key={`quote-${i}`}>{renderBlocks(quote.join("\n"), slug, resolveAsset)}</blockquote>);
+      continue;
+    }
     const fence = lines[i].match(/^\s*```\w*\s*$/);
     if (fence) {
       const code: string[] = [];
@@ -220,7 +230,7 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
       continue;
     }
     const paragraph: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. )/.test(lines[i])) paragraph.push(lines[i++].trim());
+    while (i < lines.length && lines[i].trim() && !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. | >|>)/.test(lines[i])) paragraph.push(lines[i++].trim());
     blocks.push(<p key={`paragraph-${i}`}>{paragraph.map((line, n) => <Fragment key={n}>{n > 0 && " "}{inline(line, `paragraph-${i}-${n}`)}</Fragment>)}</p>);
   }
   return blocks;

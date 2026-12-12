@@ -92,6 +92,11 @@
   margin: 0 0 1rem 1.5em;
   padding-left: 0.8em;
   border-left: 3px solid var(--color-gray);
+  opacity: 0.75;
+}
+
+.custom-markdown del {
+  opacity: 0.75;
 }
 
 .custom-markdown code,
