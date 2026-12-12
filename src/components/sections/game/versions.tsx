@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import CustomMarkdown from "../../custom-markdown";
 import { frameStyle } from "../frame";
 import { useMediaQuery } from "../../../lib/use-media-query";
+import { useEscape } from "../../../lib/use-escape";
 import sortUpUrl from "../../../assets/sprites/sort_up.png";
 import sortDownUrl from "../../../assets/sprites/sort_down.png";
 import unsortedUrl from "../../../assets/sprites/unsorted.png";
@@ -106,12 +107,7 @@ export default function Versions({
     }
   };
 
-  useEffect(() => {
-    if (!release) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setRelease(null); };
-    document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
-  }, [release]);
+  useEscape(!!release, () => setRelease(null));
 
   useEffect(() => {
     if (!searchRequest) return;

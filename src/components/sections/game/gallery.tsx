@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { gameAsset } from "../../../lib/games";
+import { useEscape } from "../../../lib/use-escape";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import { frameStyle } from "../frame";
 import McmetaImg from "../../mcmeta-img";
@@ -20,12 +21,7 @@ export default function Gallery({
 }) {
   const [active, setActive] = useState<GalleryImage | null>(null);
 
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+  useEscape(!!active, () => setActive(null));
 
   if (images.length === 0) return null;
   return (

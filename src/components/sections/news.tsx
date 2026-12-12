@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { useEscape } from "../../lib/use-escape";
 import { type Pool } from "../navbar";
 import CustomMarkdown, { markdownToText } from "../custom-markdown";
 import newsData from "../../data/news/news.json";
@@ -136,12 +137,7 @@ export default function News() {
     return () => window.clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+  useEscape(!!active, () => setActive(null));
 
   if (!featured) return null;
 
