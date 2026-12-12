@@ -77,6 +77,10 @@ const ASSET_METADATA = import.meta.glob("../assets/games/**/*.png.mcmeta", {
 }) as Record<string, string>;
 
 const METADATA_BY_ASSET = new Map<string, string>();
+const ASSET_PATH_BY_URL = new Map<string, string>();
+for (const [path, url] of Object.entries(ASSETS)) {
+  if (!ASSET_PATH_BY_URL.has(url)) ASSET_PATH_BY_URL.set(url, path);
+}
 for (const [metadataPath, metadata] of Object.entries(ASSET_METADATA)) {
   METADATA_BY_ASSET.set(metadataPath.slice(0, -".mcmeta".length), metadata);
 }
@@ -85,8 +89,8 @@ for (const [metadataPath, metadata] of Object.entries(ASSET_METADATA)) {
 export function gameAsset(slug: string, relPath: string): string {
   if (!relPath) return "";
   const suffix = `/games/${slug}/${relPath}`;
-  for (const [path, url] of Object.entries(ASSETS))
-    if (path.endsWith(suffix)) return url;
+  const url = gameAssetIfExists(slug, relPath);
+  if (url) return url;
   if (import.meta.env.DEV) console.warn(`Missing game asset: ${suffix}`);
   return "";
 }
@@ -94,14 +98,11 @@ export function gameAsset(slug: string, relPath: string): string {
 // Resolve assets without warn if missing.
 export function gameAssetIfExists(slug: string, relPath: string): string {
   if (!relPath) return "";
-  const suffix = `/games/${slug}/${relPath}`;
-  for (const [path, url] of Object.entries(ASSETS))
-    if (path.endsWith(suffix)) return url;
-  return "";
+  return ASSETS[`../assets/games/${slug}/${relPath}`] ?? "";
 }
 
 // Asset metadata
 export function gameAssetMetadata(url: string): string | undefined {
-  const assetPath = Object.entries(ASSETS).find(([, assetUrl]) => assetUrl === url)?.[0];
+  const assetPath = ASSET_PATH_BY_URL.get(url);
   return assetPath ? METADATA_BY_ASSET.get(assetPath) : undefined;
 }
