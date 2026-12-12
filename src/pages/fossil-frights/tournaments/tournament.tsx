@@ -55,7 +55,7 @@ function TeamFilter({ selected, saved, onSelect, onPreview, games }: { selected:
     const opponent = sides.find((side) => side !== own);
     return opponent !== undefined && own.score! > opponent.score!;
   }).length;
-  const stolen = completed.reduce((total, sides) => total + (sides.find((side) => side.team === selected)?.score ?? 0), 0);
+  const stolen = completed.reduce((total, sides) => total + Math.max(0, sides.find((side) => side.team === selected)?.score ?? 0), 0);
   const images = (id: number | null) => (team(id) ?? [null, null]).map((name, i) => (
     <img key={i} src={name ? `https://minotar.net/helm/${encodeURIComponent(name)}/64` : unknown} alt="" />
   ));
@@ -179,7 +179,7 @@ function Match({ sides, label, selected }: { sides: Side[]; label: string; selec
           <div key={i} className={`tournament__side tournament__side--${state}`}>
             <Heads id={side.team} />
             <span className="tournament__result">
-              {complete ? (
+              {complete ? side.score === -1 ? <span>ꜰᴏʀꜰᴇɪᴛ</span> : (
                 <><span>{state === "winner" ? "ᴠɪᴄᴛᴏʀʏ" : state === "loser" ? "ᴅᴇꜰᴇᴀᴛ" : "ᴛɪᴇ"}</span><br />
                   <span className="tournament__score">${side.score}</span></>
               ) : <span>ᴀᴡᴀɪᴛɪɴɢ<br />ʀᴇꜱᴜʟᴛꜱ</span>}
