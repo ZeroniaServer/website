@@ -11,11 +11,29 @@ import "./custom-markdown.css";
 // Head/skull: [head: Player] or [skull: Player]
 // Game icon: [icon: icons/example.png]
 
-const TOKEN_RE =
-  /`[^`]+`|!\[[^\]]*\]\([^)]+\)|\[(?:head|skull):\s*[^\]]+\]|\[icon:\s*[^\]]+\]|\[[^\]]+\]\([^)]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|\+\+[^+\n]+\+\+|~~[^~\n]+~~|(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)|https?:\/\/[^\s<]+/gi;
+const TOKEN_RE = new RegExp([
+  /`[^`]+`/.source, // Code
+  /!\[[^\]]*\]\([^)]+\)/.source, // Image
+  /\[(?:head|skull):\s*[^\]]+\]/.source, // Head
+  /\[icon:\s*[^\]]+\]/.source, // Icon
+  /\[[^\]]+\]\([^)]+\)/.source, // Link
+  /\*\*[^*\n]+\*\*|__[^_\n]+__/.source, // Bold
+  /\+\+[^+\n]+\+\+/.source, // Underline
+  /~~[^~\n]+~~/.source, // Strikethrough
+  /(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)/.source, // Italic
+  /https?:\/\/[^\s<]+/.source, // URL
+].join("|"), "gi");
 
 const EXTERNAL_RE = /^https?:\/\//i;
 const SAFE_RELATIVE_RE = /^(?:\/(?!\/)|#|\.{0,2}\/|[^/:?#]+(?:\/|$))/;
+const FORMAT_MARKERS: Record<string, "del" | "strong" | "u" | "em"> = {
+  "~~": "del",
+  "**": "strong",
+  "__": "strong",
+  "++": "u",
+  "*": "em",
+  "_": "em",
+};
 
 function safeTarget(value: string): string | null {
   const target = value.trim();
@@ -108,29 +126,10 @@ function tokenNode(
 
   if (token.startsWith("`")) return <code key={key}>{token.slice(1, -1)}</code>;
 
-  if (token.startsWith("~~"))
-    return <del key={key}>{parseInline(token.slice(2, -2), slug, `${key}-del`, resolveAsset)}</del>;
-
-  if (token.startsWith("**") || token.startsWith("__"))
-    return (
-      <strong key={key}>
-        {parseInline(token.slice(2, -2), slug, `${key}-strong`, resolveAsset)}
-      </strong>
-    );
-
-  if (token.startsWith("++"))
-    return (
-      <u key={key}>
-        {parseInline(token.slice(2, -2), slug, `${key}-underline`, resolveAsset)}
-      </u>
-    );
-
-  if (token.startsWith("*") || token.startsWith("_"))
-    return (
-      <em key={key}>
-        {parseInline(token.slice(1, -1), slug, `${key}-em`, resolveAsset)}
-      </em>
-    );
+  const marker = FORMAT_MARKERS[token.slice(0, 2)] ? token.slice(0, 2) : token[0];
+  const Tag = FORMAT_MARKERS[marker];
+  if (Tag)
+    return <Tag key={key}>{parseInline(token.slice(marker.length, -marker.length), slug, `${key}-${Tag}`, resolveAsset)}</Tag>;
 
   if (EXTERNAL_RE.test(token)) {
     const [href, punctuation] = trimUrlPunctuation(token);
@@ -230,7 +229,7 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
       continue;
     }
     const paragraph: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. | >|>)/.test(lines[i])) paragraph.push(lines[i++].trim());
+    while (i < lines.length && lines[i].trim() && !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. )/.test(lines[i]) && !/^ {0,3}>/.test(lines[i])) paragraph.push(lines[i++].trim());
     blocks.push(<p key={`paragraph-${i}`}>{paragraph.map((line, n) => <Fragment key={n}>{n > 0 && " "}{inline(line, `paragraph-${i}-${n}`)}</Fragment>)}</p>);
   }
   return blocks;
