@@ -4,8 +4,10 @@ import logo from "../../../assets/games/fossil-frights/tournament/f26.png";
 import unknown from "../../../assets/games/fossil-frights/tournament/unknown.png";
 import versus from "../../../assets/games/fossil-frights/tournament/versus.png";
 import trophy from "../../../assets/games/fossil-frights/tournament/trophy.png";
+import arrow from "../../../assets/sprites/arrow_down.png";
 import { DEEPSLATE, fieldStyle } from "../../../components/sections/section";
 import "../../../components/sections/game/hero.css";
+import "../../../components/sections/game/faq.css";
 import "./tournament.css";
 
 type Side = { team: number | null; score: number | null };
@@ -23,6 +25,57 @@ function Heads({ id }: { id: number | null }) {
         <img className="tournament__unknown" key={i} src={unknown} alt="Unknown player" />
       ))}
     </span>
+  );
+}
+
+function TeamFilter({ selected, saved, onSelect, onPreview, games }: { selected: number | null; saved: number | null; onSelect: (id: number | null) => void; onPreview: (id: number | null) => void; games: Side[][] }) {
+  const [open, setOpen] = useState(false);
+  const filterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: PointerEvent) => {
+      if (!filterRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", escape);
+      onPreview(null);
+    };
+  }, [open, onPreview]);
+
+  const completed = selected === null ? [] : games.filter((sides) => sides.length === 2 && sides.every((side) => Number.isInteger(side.score)) && sides.some((side) => side.team === selected));
+  const wins = completed.filter((sides) => {
+    const own = sides.find((side) => side.team === selected)!;
+    const opponent = sides.find((side) => side !== own);
+    return opponent !== undefined && own.score! > opponent.score!;
+  }).length;
+  const stolen = completed.reduce((total, sides) => total + (sides.find((side) => side.team === selected)?.score ?? 0), 0);
+  const images = (id: number | null) => (team(id) ?? [null, null]).map((name, i) => (
+    <img key={i} src={name ? `https://minotar.net/helm/${encodeURIComponent(name)}/64` : unknown} alt="" />
+  ));
+
+  return (
+    <div className="tournament__filter" ref={filterRef}>
+      <div className="tournament__filter-controls">
+        <button type="button" className="tournament__filter-toggle" aria-expanded={open} aria-label={selected === null ? "Select a team" : `Selected team: ${team(selected)?.join(" and ")}`} onClick={() => setOpen(!open)}>
+          <span className="tournament__filter-heads">{images(selected)}</span>
+          {saved === null && <img className="tournament__filter-arrow" src={arrow} alt="" />}
+        </button>
+        {saved !== null && <button type="button" className="tournament__filter-clear" aria-label="Clear team selection" onClick={() => { onSelect(null); onPreview(null); setOpen(false); }}><img src={versus} alt="" /></button>}
+      </div>
+      <div className="tournament__filter-stats">
+        {selected === null ? <span>ɴᴏ ᴛᴇᴀᴍ ꜱᴇʟᴇᴄᴛᴇᴅ</span> : <><span>{wins}/{completed.length} ᴠɪᴄᴛᴏʀɪᴇꜱ</span><span>${stolen.toLocaleString("en-US")} ꜱᴛᴏʟᴇɴ</span></>}
+      </div>
+      {open && <div className="faq__filter-menu tournament__filter-menu" onMouseLeave={() => onPreview(null)}>
+        {data.teams.map((players, i) => <button type="button" className="tournament__filter-option" key={i} onMouseEnter={() => onPreview(i + 1)} onFocus={() => onPreview(i + 1)} onBlur={() => onPreview(null)} onClick={() => { onSelect(i + 1); onPreview(null); setOpen(false); }} aria-label={players.join(" and ")}><span className="tournament__filter-heads">{images(i + 1)}</span></button>)}
+      </div>}
+    </div>
   );
 }
 
@@ -114,10 +167,10 @@ function ChampionRays() {
   return <canvas ref={canvasRef} className="tournament__rays" aria-hidden="true" />;
 }
 
-function Match({ sides, label }: { sides: Side[]; label: string }) {
+function Match({ sides, label, selected }: { sides: Side[]; label: string; selected: number | null }) {
   const complete = sides.length === 2 && sides.every((side) => Number.isInteger(side.score));
   return (
-    <article className="tournament__match" aria-label={label}>
+    <article className={`tournament__match${selected !== null && !sides.some((side) => side.team === selected) ? " tournament__match--dimmed" : ""}`} aria-label={label}>
       {sides.map((side, i) => {
         const other = sides[1 - i];
         const state = complete && side.score! > other.score! ? "winner"
@@ -158,27 +211,31 @@ export default function Tournament() {
       "--tournament-winner-texture": `url(${tile.toDataURL()})`,
     };
   }, []);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [preview, setPreview] = useState<number | null>(null);
+  const activeTeam = preview ?? selected;
   const finalists = data.finale.teams;
+  const finaleGames = data.finale.scores.map((scores, i) => (i === 0 ? finalists : [...finalists].reverse()).map((id, j) => ({ team: id, score: scores[j] })));
   const champions = team(data.victory);
   return (
     <main className="tournament" style={background}>
       <div className="tournament__inner">
         <header className="tournament__header">
           <h1><img src={logo} alt="Frightmas 2026 tournament" /></h1>
+          <TeamFilter selected={activeTeam} saved={selected} onSelect={setSelected} onPreview={setPreview} games={[...data.games.map((game) => game.teams), ...finaleGames]} />
           <Countdown />
         </header>
         <section aria-label="Tournament games" className="tournament__grid">
-          {data.games.map((game) => <Match key={game.game} sides={game.teams} label={`Game ${game.game}`} />)}
+          {data.games.map((game) => <Match key={game.game} sides={game.teams} selected={activeTeam} label={`Game ${game.game}`} />)}
         </section>
         <section className="tournament__final">
-          <div className="tournament__final-games">
+          <div className={`tournament__final-games${activeTeam !== null && !finalists.some((id) => id === activeTeam) ? " tournament__match--dimmed" : ""}`}>
             <h2>Championship Match</h2>
-            {data.finale.scores.map((scores, i) => (
-              <Match key={i} label={`Finale game ${i + 1}`}
-                sides={(i === 0 ? finalists : [...finalists].reverse()).map((id, j) => ({ team: id, score: scores[j] }))} />
+            {finaleGames.map((sides, i) => (
+              <Match key={i} label={`Finale game ${i + 1}`} selected={null} sides={sides} />
             ))}
           </div>
-          <div className={`tournament__victory${champions ? " tournament__victory--decided" : ""}`}>
+          <div className={`tournament__victory${champions ? " tournament__victory--decided" : ""}${activeTeam !== null && data.victory !== activeTeam ? " tournament__match--dimmed" : ""}`}>
             {champions && <ChampionRays />}
             <h2>Grand Champions</h2>
             <div className="tournament__champions">
