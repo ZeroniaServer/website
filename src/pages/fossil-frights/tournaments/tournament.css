@@ -37,7 +37,7 @@
   z-index: 2;
   top: 50%;
   left: 50%;
-  width: min(570px, 90%);
+  width: min(570px, calc(100% - 440px));
   margin: 0;
   transform: translate(-50%, -25%);
 }
@@ -47,6 +47,48 @@
   width: 100%;
   height: auto;
   image-rendering: pixelated;
+}
+
+.tournament__countdown {
+  position: absolute;
+  top: calc(50% - 1.75rem);
+  right: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font: 0.65rem "Minecraft", monospace;
+  color: var(--color-muted);
+}
+
+.tournament__countdown-label {
+  padding-top: 0.25rem;
+}
+
+.tournament__countdown-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.tournament__countdown-digits {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.tournament__countdown-digits > span {
+  display: grid;
+  min-width: 2.5rem;
+  height: 3.5rem;
+  padding: 0 0.15rem;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--color-text);
+  font: 2.75rem/1 "Minecraft Ten", "Minecraft", monospace;
+}
+
+.tournament__countdown-digits > span > span {
+  transform: translateY(0.12em);
 }
 
 .tournament__grid {
@@ -244,6 +286,24 @@
     --tournament-grid-width: 540px;
   }
 
+  .tournament__header {
+    height: 190px;
+    margin-bottom: 3rem;
+  }
+
+  .tournament__header h1 {
+    top: 0.5rem;
+    width: min(420px, 90%);
+    transform: translateX(-50%);
+  }
+
+  .tournament__countdown {
+    top: auto;
+    right: 50%;
+    bottom: 0.75rem;
+    transform: translateX(50%);
+  }
+
   .tournament__grid {
     grid-template-columns: 1fr;
     margin: 0 auto;
@@ -262,8 +322,8 @@
   }
 
   .tournament__header {
-    height: 80px;
-    margin-bottom: 4rem;
+    height: 170px;
+    margin-bottom: 3rem;
   }
 
   .tournament__side {

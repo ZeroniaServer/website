@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import data from "../../../data/games/fossil-frights/tournaments/f26.json";
 import logo from "../../../assets/games/fossil-frights/tournament/f26.png";
 import unknown from "../../../assets/games/fossil-frights/tournament/unknown.png";
@@ -23,6 +23,36 @@ function Heads({ id }: { id: number | null }) {
         <img className="tournament__unknown" key={i} src={unknown} alt="Unknown player" />
       ))}
     </span>
+  );
+}
+
+function Countdown() {
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const start = Date.parse(data.start);
+  const end = Date.parse(data.end);
+  const beforeStart = now < start;
+  const hours = Math.floor(Math.max(0, (beforeStart ? start : end) - now) / 3600000);
+  const days = Math.floor(hours / 24);
+  const hourDigits = String(hours % 24).padStart(2, "0");
+
+  return (
+    <div className="tournament__countdown" aria-label={`${beforeStart ? "Starts" : "Ends"} in ${days} days and ${hours % 24} hours`}>
+      <span className="tournament__countdown-label">{beforeStart ? "ꜱᴛᴀʀᴛꜱ ɪɴ" : "ᴇɴᴅꜱ ɪɴ"}…</span>
+      <div className="tournament__countdown-group">
+        <span className="tournament__countdown-digits"><span><span>{days}</span></span></span>
+        <span>ᴅᴀʏꜱ</span>
+      </div>
+      <div className="tournament__countdown-group">
+        <span className="tournament__countdown-digits">{[...hourDigits].map((digit, i) => <span key={i}><span>{digit}</span></span>)}</span>
+        <span>ʜᴏᴜʀꜱ</span>
+      </div>
+    </div>
   );
 }
 
@@ -135,6 +165,7 @@ export default function Tournament() {
       <div className="tournament__inner">
         <header className="tournament__header">
           <h1><img src={logo} alt="Frightmas 2026 tournament" /></h1>
+          <Countdown />
         </header>
         <section aria-label="Tournament games" className="tournament__grid">
           {data.games.map((game) => <Match key={game.game} sides={game.teams} label={`Game ${game.game}`} />)}
