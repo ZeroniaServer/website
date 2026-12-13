@@ -1,14 +1,4 @@
 {
-  "background": [
-    {
-      "color": "#313137",
-      "weight": 55
-    },
-    {
-      "color": "#2b2b31",
-      "weight": 45
-    }
-  ],
   "games": [
     {
       "name": "Rocket Riders",

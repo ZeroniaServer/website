@@ -4,24 +4,24 @@ import CustomMarkdown from "../custom-markdown";
 import "./section.css";
 
 export const CELL = 8;
-const FIELD = 48;
+const FIELD = 128;
 
-export function fieldStyle(pool: Pool) {
+export function fieldStyle(pool: Pool, seed = 7) {
   return {
     backgroundColor: pool[0].color,
-    backgroundImage: fieldTexture(pool, FIELD, 7, CELL),
+    backgroundImage: fieldTexture(pool, FIELD, seed, CELL),
     backgroundSize: `${FIELD * CELL}px ${FIELD * CELL}px`,
   };
 }
 
 export const DEEPSLATE: Pool = [
   { color: "#313137", weight: 55 },
-  { color: "#2b2b31", weight: 45 },
+  { color: "#2d2d33", weight: 45 },
 ];
 
 export const DEEPSLATE_LIGHT: Pool = [
   { color: "#3e3e45", weight: 55 },
-  { color: "#38383f", weight: 45 },
+  { color: "#3a3a41", weight: 45 },
 ];
 
 interface SectionProps {
@@ -34,7 +34,10 @@ interface SectionProps {
 }
 
 export default function Section({ id, pool, title, slug, className, children }: SectionProps) {
-  const style = useMemo(() => fieldStyle(pool), [pool]);
+  const style = useMemo(() => {
+    const seed = [...id].reduce((value, char) => Math.imul(value ^ char.charCodeAt(0), 16777619), 7);
+    return fieldStyle(pool, seed);
+  }, [id, pool]);
   return (
     <section id={id} className={["section", className].filter(Boolean).join(" ")} style={style}>
       <div className="section__inner">

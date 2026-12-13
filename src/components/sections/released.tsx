@@ -1,11 +1,10 @@
 import { findAsset } from "../../lib/assets";
 import { activationHandlers } from "../../lib/activation";
 import { useEffect, useRef, useState } from "react";
-import { type Pool } from "../navbar";
 import { goToPage } from "../../lib/router";
 import releasedData from "../../data/released/released.json";
 import CustomMarkdown, { markdownToText } from "../custom-markdown";
-import Section from "./section";
+import Section, { DEEPSLATE } from "./section";
 import "./released.css";
 
 interface Media {
@@ -23,7 +22,7 @@ interface Game {
   media: Media;
 }
 
-export const background = releasedData.background as Pool;
+export const background = DEEPSLATE;
 
 const ASSETS = import.meta.glob("../../assets/released/*", {
   eager: true,

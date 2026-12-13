@@ -1,11 +1,10 @@
-import { type Pool } from "../navbar";
 import iconUrl from "../../assets/logo/icon.png";
 import aboutData from "../../data/about/about.json";
 import CustomMarkdown from "../custom-markdown";
-import Section from "./section";
+import Section, { DEEPSLATE } from "./section";
 import "./about.css";
 
-export const background = aboutData.background as Pool;
+export const background = DEEPSLATE;
 
 export default function About() {
   const body = aboutData.body as string[];

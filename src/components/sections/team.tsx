@@ -1,10 +1,9 @@
 import { activationHandlers } from "../../lib/activation";
 import { useState } from "react";
-import { type Pool } from "../navbar";
 import teamData from "../../data/team/team.json";
 import CustomMarkdown from "../custom-markdown";
 import PlayerHead from "../ui/player-head";
-import Section from "./section";
+import Section, { DEEPSLATE_LIGHT } from "./section";
 import arrowUrl from "../../assets/sprites/arrow_down.png";
 import "./team.css";
 
@@ -19,7 +18,7 @@ interface Group {
   members: Member[];
 }
 
-export const background = teamData.background as Pool;
+export const background = DEEPSLATE_LIGHT;
 
 // stay open by default, on mobile everything else starts collapsed
 const OPEN_BY_DEFAULT = new Set(["Founders", "Developers"]);

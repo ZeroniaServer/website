@@ -4,10 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Modal from "../ui/modal";
 import { Button, ButtonLink } from "../ui/button";
 import { youtubeId } from "../../lib/youtube";
-import { type Pool } from "../navbar";
 import CustomMarkdown, { markdownToText } from "../custom-markdown";
 import newsData from "../../data/news/news.json";
-import Section from "./section";
+import Section, { DEEPSLATE_LIGHT } from "./section";
 import "./news.css";
 
 interface NewsItem {
@@ -20,7 +19,7 @@ interface NewsItem {
   button?: { label: string; href: string };
 }
 
-export const background = newsData.background as Pool;
+export const background = DEEPSLATE_LIGHT;
 
 const INITIAL = 3;
 const STEP = 9;
