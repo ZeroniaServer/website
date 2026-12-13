@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { gameAsset } from "../lib/games";
-import McmetaImg from "./mcmeta-img";
+import McmetaImg from "./ui/mcmeta-img";
 import PlayerHead from "./ui/player-head";
 import "./custom-markdown.css";
 

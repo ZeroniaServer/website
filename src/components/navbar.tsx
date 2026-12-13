@@ -11,7 +11,6 @@ import navData from "../data/navbar/navbar.json";
 import { currentSlug, goToPage, scrollToId } from "../lib/router";
 import { getGame, getTournament } from "../lib/games";
 import { type Pool, POOLS, WAVE_SHADES, noise, pick, fieldTexture } from "../lib/pixel-texture";
-export { type Pool, POOLS, WAVE_SHADES, noise, pick } from "../lib/pixel-texture";
 import { Button } from "./ui/button";
 import "./navbar.css";
 

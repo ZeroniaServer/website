@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { gameAsset } from "../../../lib/games";
-import McmetaImg from "../../mcmeta-img";
+import McmetaImg from "../../ui/mcmeta-img";
 import PlayerHead from "../../ui/player-head";
 import Checkbox from "../../ui/checkbox";
 import DropdownMenu from "../../ui/dropdown-menu";

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
-import McmetaImg from "../../mcmeta-img";
+import McmetaImg from "../../ui/mcmeta-img";
 import "./how-to-play.css";
 
 interface Category {

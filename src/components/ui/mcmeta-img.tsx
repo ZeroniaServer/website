@@ -5,7 +5,7 @@ import {
   type CanvasHTMLAttributes,
   type ImgHTMLAttributes,
 } from "react";
-import { gameAssetMetadata } from "../lib/games";
+import { gameAssetMetadata } from "../../lib/games";
 import "./mcmeta-img.css";
 
 interface McmetaFrame {

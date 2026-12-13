@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
 import navData from "../data/navbar/navbar.json";
-import { type Pool } from "../components/navbar";
 import Section, { DEEPSLATE, DEEPSLATE_LIGHT, Seam, fieldStyle } from "../components/sections/section";
 import { SECTIONS } from "../components/sections/game/registry";
 import Missing from "../components/sections/game/missing";

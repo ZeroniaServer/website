@@ -2,7 +2,7 @@ import { useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import Modal from "../../ui/modal";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
-import McmetaImg from "../../mcmeta-img";
+import McmetaImg from "../../ui/mcmeta-img";
 import "./gallery.css";
 
 interface GalleryImage {

@@ -1,7 +1,7 @@
 import { Button } from "../../ui/button";
 import { gameAsset } from "../../../lib/games";
 import CustomMarkdown from "../../custom-markdown";
-import McmetaImg from "../../mcmeta-img";
+import McmetaImg from "../../ui/mcmeta-img";
 import "./how-to-play.css";
 import "./seasonal.css";
 

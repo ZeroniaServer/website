@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
-import McmetaImg from "../../mcmeta-img";
+import McmetaImg from "../../ui/mcmeta-img";
 import PlayerHead from "../../ui/player-head";
 import { Button, ButtonLink, DisabledButton } from "../../ui/button";
 import { buttonStyle } from "../../../lib/button-style";
