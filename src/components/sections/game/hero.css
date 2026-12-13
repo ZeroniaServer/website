@@ -7,7 +7,6 @@
 .hero__media {
   position: relative;
   line-height: 0;
-  /* Sets the reference height for the positioned logo. */
   aspect-ratio: 16 / 9;
 }
 
@@ -22,7 +21,6 @@ video.hero__bg {
   cursor: pointer;
 }
 
-/* Keep each logo inside the same box without changing its shape. */
 .hero__logo {
   position: absolute;
   top: 0;
@@ -136,7 +134,6 @@ video.hero__bg {
   transition: filter 0.15s ease;
 }
 
-/* Dim the other heads when one is hovered or focused. */
 .hero__credits:hover .hero__credit > img,
 .hero__credits:hover .hero__globe-btn img,
 .hero__credits:hover .hero__more-btn img,

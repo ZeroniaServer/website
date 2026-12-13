@@ -12,7 +12,6 @@
   min-width: 0;
 }
 
-/* Match panel heights using their aspect ratios. */
 .dmap__panel--map {
   flex: 0.639 1 0;
 }
@@ -30,7 +29,6 @@
   background: var(--surface-overlay);
 }
 
-/* only the top-left 46x72 corner of the source png has real content */
 .dmap__crop {
   position: absolute;
   top: 0;
@@ -129,7 +127,6 @@
   color: var(--color-text);
 }
 
-/* hidden on mobile, not worth the space there */
 @media (max-width: 40rem) {
   .game__section--dynamic-map {
     display: none;

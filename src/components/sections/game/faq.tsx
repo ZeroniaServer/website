@@ -126,7 +126,6 @@ export default function Faq({
     setPage(0);
   };
 
-  // auto open if search is one result
   const autoOpened = useRef<string | null>(null);
   useEffect(() => {
     const q = query.toLowerCase();

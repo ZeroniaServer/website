@@ -1,8 +1,7 @@
-// bbox = hover zone in native px, image = screenshot filename
 export interface MapRoom {
   file: string;
   name: string;
-  bbox: [x0: number, y0: number, x1: number, y1: number];
+  bbox: [x0: number, y0: number, x1: number, y1: number]; // Native map pixels
   image: string;
 }
 
@@ -12,11 +11,10 @@ export interface MapFloor {
   rooms: MapRoom[];
 }
 
-// real content is just the top-left corner of the 128x128 png
+// Map content: top-left 46×72 pixels of the 128×128 image
 export const MAP_NATIVE_WIDTH = 46;
 export const MAP_NATIVE_HEIGHT = 72;
 
-// Cycle order for the floor arrows.
 export const MUSEUM_MAP_FLOORS: MapFloor[] = [
   {
     file: "museum_map_floor_1.png",
@@ -74,7 +72,6 @@ export const MUSEUM_MAP_FLOORS: MapFloor[] = [
   },
 ];
 
-// Paths under assets/games/<slug>/, ready to hand to gameAsset().
 export const ALL_MUSEUM_MAP_ASSETS: string[] = [
   ...MUSEUM_MAP_FLOORS.map((f) => `museum_map/${f.file}`),
   ...MUSEUM_MAP_FLOORS.flatMap((f) => f.rooms.map((r) => `museum_map/${r.file}`)),

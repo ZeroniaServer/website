@@ -1,5 +1,5 @@
 .navbar {
-  --nav-h: 64px; /* bar height divided by ROWS for grid cells */
+  --nav-h: 64px;
 
   position: fixed;
   top: 0;
@@ -19,10 +19,9 @@
   align-items: stretch;
   justify-content: space-between;
   height: var(--nav-h);
-  overflow: hidden; /* clip the grid's final partial column */
+  overflow: hidden;
 }
 
-/* procedural pixel grid with dimensions set in JS */
 .navbar__grid {
   position: absolute;
   inset: 0;
@@ -98,20 +97,17 @@
   transition: transform 0.15s ease;
 }
 
-/* grass/jungle: slide the label onto the dug ground under the grass cap */
 .navbar--grass .navbar__btn--dug,
 .navbar--jungle .navbar__btn--dug {
   transform: translateY(0.5rem);
 }
 
-/* toggled from JS once the dig exposes stone under the label: engrave it in */
 .navbar__btn--dug {
   color: rgba(0, 0, 0, 0.55);
   mix-blend-mode: multiply;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* jungle's dug ground is dark mud, so the engraved-dark-text trick can't work */
 .navbar--jungle .navbar__btn--dug {
   color: var(--color-text);
   mix-blend-mode: normal;
@@ -125,19 +121,16 @@
   filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.5));
 }
 
-/* brightness(0) recolours the white arrow png to match the engraved label */
 .navbar__btn--dug .navbar__caret {
   filter: brightness(0) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18));
   opacity: 0.55;
 }
 
-/* jungle keeps the label white, so the caret stays its normal white too */
 .navbar--jungle .navbar__btn--dug .navbar__caret {
   filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.5));
   opacity: 1;
 }
 
-/* light-surface variants (e.g. snow): dark idle labels for legibility */
 .navbar--darktext .navbar__btn {
   color: rgba(0, 0, 0, 0.6);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
@@ -160,7 +153,6 @@
   max-height: 60vh;
 }
 
-/* animated water for wave variants, behind the dropdown content */
 .navbar__waves {
   position: absolute;
   inset: 0;
@@ -211,7 +203,6 @@
   padding: 0.2rem 0.2rem 0.5rem;
 }
 
-/* extends the shared .mc-button style */
 .navbar__menu-item {
   justify-content: flex-start;
   white-space: nowrap;
@@ -246,13 +237,11 @@
     min-width: 0;
   }
 
-  /* only show Released on mobile */
   .navbar__column:not([data-header="Released"]) {
     display: none;
   }
 }
 
-/* too narrow for the wordmark next to the links - drop to the icon mark */
 @media (max-width: 26rem) {
   .navbar__brand {
     display: none;

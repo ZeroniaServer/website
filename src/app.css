@@ -16,7 +16,7 @@
   --input-inset: inset -2px -2px 0 rgba(255, 255, 255, 0.1);
   --text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
 
-  /* --- Gray button palette (Minecraft-style bevel) --- */
+  /* Button palette */
   --color-gray: #6f6f73;
   --color-gray-hover: #818185;
   --color-gray-dark: #4a4a4d;
@@ -101,7 +101,7 @@ input[type="checkbox"]:focus {
   outline: none;
 }
 
-/* --- Default site button --- */
+/* Buttons */
 .mc-button {
   position: relative;
   display: inline-flex;
@@ -206,7 +206,7 @@ input[type="checkbox"]:focus {
   --btn-bg-active: var(--color-green-shadow);
 }
 
-/* --- Media and content frames --- */
+/* Content frames */
 .pixel-frame {
   position: relative;
   border: var(--frame-border);

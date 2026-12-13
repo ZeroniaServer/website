@@ -13,7 +13,6 @@ export interface GameData {
   sections: GameSection[];
 }
 
-// Game data
 const MODULES = import.meta.glob("../data/games/*/*.json", {
   eager: true,
   import: "default",
@@ -86,7 +85,6 @@ for (const [metadataPath, metadata] of Object.entries(ASSET_METADATA)) {
   METADATA_BY_ASSET.set(metadataPath.slice(0, -".mcmeta".length), metadata);
 }
 
-// Game asset
 export function gameAsset(slug: string, relPath: string): string {
   if (!relPath) return "";
   const suffix = `/games/${slug}/${relPath}`;
@@ -96,13 +94,11 @@ export function gameAsset(slug: string, relPath: string): string {
   return "";
 }
 
-// Resolve assets without warn if missing.
 export function gameAssetIfExists(slug: string, relPath: string): string {
   if (!relPath) return "";
   return ASSETS[`../assets/games/${slug}/${relPath}`] ?? "";
 }
 
-// Asset metadata
 export function gameAssetMetadata(url: string): string | undefined {
   const assetPath = ASSET_PATH_BY_URL.get(url);
   return assetPath ? METADATA_BY_ASSET.get(assetPath) : undefined;

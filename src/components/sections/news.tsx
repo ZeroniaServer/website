@@ -11,7 +11,7 @@ import "./news.css";
 
 interface NewsItem {
   title: string;
-  /** EST publish date/time: YYYY-MM-DD or YYYY-MM-DDTHH:mm[:ss]. */
+  // Eastern time: YYYY-MM-DD or YYYY-MM-DDTHH:mm[:ss]
   date: string;
   description: string;
   image: string;

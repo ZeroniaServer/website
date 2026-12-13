@@ -34,36 +34,35 @@ export interface DropdownSection {
 const buttons = navData.buttons as NavButton[];
 const dropdown = navData.dropdown as DropdownSection[];
 
-// per-page variant pools, one picked at random on load
 const PAGES = ((navData as { pages?: Record<string, string[]> }).pages ??
   {}) as Record<string, string[]>;
 
-const SCROLL_THRESHOLD = 24; // px scrolled before the bar drops a shadow
+const SCROLL_THRESHOLD = 24;
 
 export const ROWS = 8;
 
 
 interface WaveConfig {
-  shades: string[]; // surface to deep
-  peakRows: number; // water height at the hovered centre
-  edgeRows: number; // water height at the hovered edges
-  amp: number; // surface wobble amplitude, in rows
-  speed: number; // animation speed
-  freq: number; // radians per column (smaller = longer wavelength)
+  shades: string[]; // Surface to deep
+  peakRows: number; // Height at hover center
+  edgeRows: number; // Height at hover edges
+  amp: number; // Wobble, in rows
+  speed: number;
+  freq: number; // Radians per column
 }
 
 interface Variant {
-  logo: string; // png filename in src/assets/logo
-  darkText?: boolean; // dark idle labels (for light surfaces)
-  body: Pool; // dropdown strip's non-dug half
-  dug: Pool; // dropdown fill + strip's dug half
-  surface: (row: number, rs: number, rl: number) => string; // idle cell colour
-  dig?: (row: number, rs: number, rl: number) => string; // hovered colour (dug rows)
-  digSequence?: number[][]; // rows flipped per step, in animation order
-  wave?: WaveConfig; // if set, hover runs a tide animation instead of a dig
-  rowStep: number; // ms between dig steps
-  jitter: number; // ms random spread within a step
-  textDelay: number; // ms before the label engraves
+  logo: string; // Filename in src/assets/logo
+  darkText?: boolean; // Dark labels on light surfaces
+  body: Pool; // Dropdown strip
+  dug: Pool; // Hovered ground and dropdown fill
+  surface: (row: number, rs: number, rl: number) => string; // Idle cell color
+  dig?: (row: number, rs: number, rl: number) => string; // Hovered cell color
+  digSequence?: number[][]; // Rows revealed per step
+  wave?: WaveConfig; // Wave animation instead of digging
+  rowStep: number; // Milliseconds between steps
+  jitter: number; // Milliseconds of random delay
+  textDelay: number; // Milliseconds before label changes
 }
 
 const VARIANTS: Record<string, Variant> = {
@@ -85,7 +84,7 @@ const VARIANTS: Record<string, Variant> = {
           ? pick(POOLS.stone, rs)
           : pick(POOLS.dirt, rs)
         : pick(POOLS.stone, rs),
-    digSequence: [[7], [6], [5], [4], [3], [2]], // bottom up
+    digSequence: [[7], [6], [5], [4], [3], [2]],
     rowStep: 40,
     jitter: 70,
     textDelay: 160,
@@ -108,7 +107,7 @@ const VARIANTS: Record<string, Variant> = {
           ? pick(POOLS.nightMud, rs)
           : pick(POOLS.jungleDirt, rs)
         : pick(POOLS.nightMud, rs),
-    digSequence: [[7], [6], [5], [4], [3], [2]], // bottom up
+    digSequence: [[7], [6], [5], [4], [3], [2]],
     rowStep: 40,
     jitter: 70,
     textDelay: 160,
@@ -118,14 +117,14 @@ const VARIANTS: Record<string, Variant> = {
     darkText: true,
     body: POOLS.snow,
     dug: POOLS.ice,
-    surface: (_row, rs) => pick(POOLS.snow, rs), // uniform snow
+    surface: (_row, rs) => pick(POOLS.snow, rs),
     dig: (row, rs, rl) =>
       row === 1 || row === 6
         ? rl < 0.5
           ? pick(POOLS.ice, rs)
           : pick(POOLS.snow, rs)
         : pick(POOLS.ice, rs),
-    digSequence: [[3, 4], [2, 5], [1, 6]], // centre out, 1px edges
+    digSequence: [[3, 4], [2, 5], [1, 6]],
     rowStep: 45,
     jitter: 60,
     textDelay: 80,
@@ -134,15 +133,15 @@ const VARIANTS: Record<string, Variant> = {
     logo: "logo_sand.png",
     darkText: true,
     body: POOLS.sand,
-    dug: POOLS.sand, // dropdown is sand (animated waves are a follow-up)
-    surface: (_row, rs) => pick(POOLS.sand, rs), // 2 shades of sand
+    dug: POOLS.sand,
+    surface: (_row, rs) => pick(POOLS.sand, rs),
     wave: {
       shades: WAVE_SHADES,
-      peakRows: 7, // taller hover swell
+      peakRows: 7,
       edgeRows: 2,
       amp: 0.9,
       speed: 0.004,
-      freq: 0.22, // long, smooth wavelength
+      freq: 0.22,
     },
     rowStep: 0,
     jitter: 0,
@@ -169,7 +168,6 @@ const VARIANTS: Record<string, Variant> = {
 
 function pickVariantName(): string {
   const slug = typeof window !== "undefined" ? currentSlug() : "";
-  // a game's own JSON overrides navbar.json's page pool
   const segments = typeof window !== "undefined" ? window.location.pathname.split("/").filter(Boolean) : [];
   const pageVariant = segments[1] === "tournaments" ? getTournament(slug, segments[2])?.navbarVariant : undefined;
   const gameVariant = pageVariant ?? (slug ? getGame(slug)?.navbarVariant : undefined);
@@ -184,7 +182,7 @@ function pickVariantName(): string {
   return name in VARIANTS ? name : "grass";
 }
 
-// Chosen once on load and shared with the footer so they always match.
+// Shared navbar and footer variant
 export const VARIANT_NAME = pickVariantName();
 
 const LOGOS = import.meta.glob("../assets/logo/*.png", {
@@ -195,12 +193,11 @@ const LOGOS = import.meta.glob("../assets/logo/*.png", {
 
 const resolveLogo = (name: string) => findAsset(LOGOS, name);
 
-export const TEX = 32; // texture tile size, in cells
+export const TEX = 32;
 export function makeTexture(pool: Pool, scale = 1): string {
   return fieldTexture(pool, TEX, 5, scale);
 }
 
-// idle surface as a ROWS-tall texture, used for the footer's top strip
 export function surfaceTexture(name: string, scale = 1): string {
   const v = VARIANTS[name] ?? VARIANTS.grass;
   const canvas = document.createElement("canvas");
@@ -221,12 +218,10 @@ interface Grid {
   cell: number;
   normal: string[];
   hover: string[];
-  // dropdown top strip: half body/dug, plus a full-dug row for the open button
   strip: string[];
   stripDug: string[];
 }
 
-// scroll = home section, page = game route, url = external
 export function follow(item: NavLink) {
   switch (item.link) {
     case "scroll":
@@ -258,12 +253,12 @@ export default function Navbar() {
   const lastRange = useRef<[number, number] | null>(null);
   const activeBtn = useRef<HTMLElement | null>(null);
   const waveRAF = useRef(0);
-  const waveTarget = useRef<[number, number] | null>(null); // button to aim at, or null = recede
-  const waveOpen = useRef(false); // target is the dropdown button
-  const waveLevel = useRef<number[]>([]); // per-column water level, eased in place
+  const waveTarget = useRef<[number, number] | null>(null);
+  const waveOpen = useRef(false);
+  const waveLevel = useRef<number[]>([]);
   const waveStart = useRef(0);
   const gridDataRef = useRef<Grid | null>(null);
-  gridDataRef.current = grid; // keep the loop reading the latest grid across resizes
+  gridDataRef.current = grid;
 
   const wordmark = resolveLogo(variant.logo);
   const brandIcon = resolveLogo("icon.png");
@@ -279,7 +274,6 @@ export default function Navbar() {
 
   useEffect(() => () => cancelAnimationFrame(waveRAF.current), []);
 
-  // Size the grid to the bar and rebuild it on resize.
   useLayoutEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
@@ -333,8 +327,8 @@ export default function Navbar() {
     return [c0, c1];
   };
 
-  // dig variants: grass, snow
 
+  // Dig animation
   const resetRange = (g: HTMLElement) => {
     if (!grid || !lastRange.current) return;
     const [c0, c1] = lastRange.current;
@@ -412,16 +406,14 @@ export default function Navbar() {
     }
   };
 
-  // wave variant (sand): animated tide in the hovered column
 
-  // shared wobble so the bar and dropdown read as one tide
+  // Wave animation
   const wobbleAt = (w: WaveConfig, col: number, t: number) =>
     w.amp * Math.sin(col * w.freq + t * w.speed) +
     0.5 * w.amp * Math.sin(col * w.freq * 2 - t * w.speed * 1.7);
 
-  const FALLOFF = 18; // wide bell so it reaches neighbouring columns
+  const FALLOFF = 18;
 
-  // ease water levels toward the target, or recede when null
   const aimWave = (range: [number, number] | null, isDropdown: boolean) => {
     if (!variant.wave || !grid) return;
     waveTarget.current = range;
@@ -445,7 +437,6 @@ export default function Navbar() {
     const last = w.shades.length - 1;
     const cols = grid.cols;
 
-    // eased toward the target, 1 at its centre
     let level = waveLevel.current;
     if (level.length !== cols) {
       level = new Array(cols).fill(0);
@@ -460,14 +451,13 @@ export default function Navbar() {
         const d = Math.abs(col - tmid) / (thalf + FALLOFF);
         if (d < 1) target = 0.5 + 0.5 * Math.cos(Math.PI * d);
       }
-      level[col] += (target - level[col]) * 0.15; // rise/fall in place
+      level[col] += (target - level[col]) * 0.15;
       if (level[col] > maxLevel) maxLevel = level[col];
     }
 
     const breathe = 0.8 + 0.2 * Math.sin(t * 0.0013);
     const peakLift = w.peakRows * breathe;
 
-    // dropdown sizing (only while the dropdown is the target)
     const canvas = wavesRef.current;
     const panel = panelRef.current;
     const ctx = waveOpen.current ? (canvas?.getContext("2d") ?? null) : null;
@@ -475,7 +465,7 @@ export default function Navbar() {
     let sandTop = ROWS;
     if (ctx && canvas && panel) {
       prows = Math.max(1, Math.round(panel.getBoundingClientRect().height / grid.cell));
-      sandTop = Math.round(prows * 0.1); // water covers ~90%, sand on top
+      sandTop = Math.round(prows * 0.1);
       if (canvas.width !== cols || canvas.height !== prows) {
         canvas.width = cols;
         canvas.height = prows;
@@ -485,7 +475,6 @@ export default function Navbar() {
       canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    // sand on top, water below, lifted per column
     const surface = (col: number) => {
       const hf = level[col];
       return sandTop * (1 - hf) - peakLift * hf + wobbleAt(w, col, t);
@@ -501,7 +490,6 @@ export default function Navbar() {
       }
     }
 
-    // dropdown surface, same shape as the bar above
     if (ctx) {
       for (let col = 0; col < cols; col++) {
         const s = surface(col);
@@ -531,12 +519,12 @@ export default function Navbar() {
     if (tgt || maxLevel > 0.01) {
       waveRAF.current = requestAnimationFrame(waveFrame);
     } else {
-      waveRAF.current = 0; // fully receded, stop the loop
+      waveRAF.current = 0;
     }
   };
 
   const onEnter = (e: PointerEvent<HTMLElement>, isDropdown: boolean) => {
-    // touch fires a synthetic hover before click, so only real mouse opens here
+    // Ignore synthetic touch hover
     if (e.pointerType === "mouse") setOpen(isDropdown);
     const btn = e.currentTarget;
     if (variant.wave) {

@@ -110,7 +110,6 @@
   }
 }
 
-/* A "+" made of two bars that rotates 45deg into an "x" when open. */
 .faq__toggle {
   position: relative;
   width: 0.85rem;

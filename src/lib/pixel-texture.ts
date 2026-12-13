@@ -54,7 +54,6 @@ export const POOLS: Record<string, Pool> = {
   ],
 };
 
-// sand tide shades, light to deep
 export const WAVE_SHADES = ["#bfe6ff", "#86c6ef", "#479bd8", "#2f72b0"];
 
 export function pick(pool: Pool, r: number): string {
@@ -63,7 +62,6 @@ export function pick(pool: Pool, r: number): string {
   return pool[pool.length - 1].color;
 }
 
-// value noise in [0,1), neighbouring cells blend instead of flickering per-pixel
 const NOISE_X = 4;
 const NOISE_Y = 1.4;
 function hash2(x: number, y: number, seed: number): number {

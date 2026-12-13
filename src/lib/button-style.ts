@@ -9,7 +9,6 @@ export function shade(hex: string, amt: number): string {
   return `#${hx(ch(0))}${hx(ch(2))}${hx(ch(4))}`;
 }
 
-// Tints an .mc-button with a custom hex from JSON.
 export function buttonStyle(color?: string): CSSProperties | undefined {
   if (!color) return undefined;
   return {

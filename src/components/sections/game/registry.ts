@@ -10,7 +10,6 @@ import DynamicMap from "./dynamic-map";
 import Seasonal from "./seasonal";
 import FfRunBreakdown from "./ff-run-breakdown";
 
-// Game section components by type.
 export const SECTIONS: Record<string, ComponentType<any>> = {
   seasonal: Seasonal,
   hero: Hero,

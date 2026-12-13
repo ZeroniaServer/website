@@ -20,7 +20,6 @@ interface Group {
 
 export const background = DEEPSLATE_LIGHT;
 
-// stay open by default, on mobile everything else starts collapsed
 const OPEN_BY_DEFAULT = new Set(["Founders", "Developers"]);
 
 function Card({ group }: { group: Group }) {

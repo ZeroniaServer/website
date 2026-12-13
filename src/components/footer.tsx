@@ -25,7 +25,6 @@ interface Social {
   url: string;
 }
 
-// links + columns are shared with the nav
 const buttons = navData.buttons as NavButton[];
 const dropdown = navData.dropdown as DropdownSection[];
 const socials = footerData.socials as Social[];
@@ -33,11 +32,10 @@ const socials = footerData.socials as Social[];
 const BODY_POOL: Record<string, Pool> = {
   grass: POOLS.stone,
   snow: POOLS.ice,
-  sand: POOLS.sand, // sand bed with water drawn over it
+  sand: POOLS.sand,
   jungle: POOLS.nightMud,
   purple: POOLS.purple_dark,
 };
-// 1-cell seam between the two materials: a 50/50 mix (sand stays full sand).
 const SEAM: Record<string, [Pool, Pool]> = {
   grass: [POOLS.dirt, POOLS.stone],
   snow: [POOLS.ice, POOLS.snow],
@@ -47,14 +45,12 @@ const SEAM: Record<string, [Pool, Pool]> = {
 };
 const IS_WATER = VARIANT_NAME === "sand";
 const DARK_TEXT = VARIANT_NAME === "snow";
-const CELL = 8; // px per texture pixel, matching the navbar grid
+const CELL = 8;
 
-// Water in the sand body, matching the navbar tide (fills up to ~95%).
 const W_AMP = 0.9;
 const W_FREQ = 0.22;
 const W_SPEED = 0.004;
 
-// Social icon pngs from src/assets/socials by filename.
 const ICONS = import.meta.glob("../assets/socials/*.png", {
   eager: true,
   query: "?url",
@@ -74,7 +70,6 @@ export default function Footer() {
   const bodyRef = useRef<HTMLDivElement>(null);
   const waterRef = useRef<HTMLCanvasElement>(null);
 
-  // sand variant only, same banded tide as the navbar
   useEffect(() => {
     if (!IS_WATER) return;
     const body = bodyRef.current;
@@ -94,7 +89,7 @@ export default function Footer() {
         canvas.height = rows;
       }
       ctx.clearRect(0, 0, cols, rows);
-      const sandTop = rows * 0.05; // water fills ~95%, sand showing on top
+      const sandTop = rows * 0.05;
       for (let col = 0; col < cols; col++) {
         const wob =
           W_AMP * Math.sin(col * W_FREQ + t * W_SPEED) +

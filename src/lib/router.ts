@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getTournament, resolveSlug } from "./games";
 
-// Get the page slug.
 function rawSlug(): string {
   const segment = window.location.pathname.split("/").filter(Boolean)[0] ?? "";
   return decodeURIComponent(segment);
@@ -11,13 +10,11 @@ export function currentSlug(): string {
   return resolveSlug(rawSlug());
 }
 
-// Preserve run suffixes.
 function runPathSuffix(): string {
   const [, run] = window.location.pathname.split("/").filter(Boolean);
   return run?.startsWith("run=") ? `/${run}` : "";
 }
 
-// Normalize the page URL.
 function normalizePath(): void {
   const canonical = currentSlug();
   const segments = window.location.pathname.toLowerCase().split("/").filter(Boolean);
@@ -43,7 +40,6 @@ export function useRoute(): string {
   return currentSlug();
 }
 
-// Reload for page styling.
 export function goToPage(route: string) {
   const slug = resolveSlug(route.replace(/^\//, ""));
   const path = slug ? `/${slug}` : "/";
@@ -51,7 +47,6 @@ export function goToPage(route: string) {
   window.location.href = path;
 }
 
-// Save the home section target.
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (el) {

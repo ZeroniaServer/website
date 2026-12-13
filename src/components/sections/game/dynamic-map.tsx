@@ -14,7 +14,7 @@ import "./dynamic-map.css";
 
 const PIN_MS = 2000;
 
-// smallest box wins, some rooms nest inside others
+// Nested rooms: smallest matching box
 const roomAt = (rooms: MapRoom[], x: number, y: number): MapRoom | null => {
   let best: MapRoom | null = null;
   let bestArea = Infinity;
@@ -46,7 +46,6 @@ export default function DynamicMap({ slug }: { slug: string }) {
   const floor = MUSEUM_MAP_FLOORS[floorIndex];
   const asset = (relPath: string) => gameAsset(slug, relPath);
 
-  // preload everything up front so hover is instant (skip on mobile, hidden there anyway)
   useEffect(() => {
     if (isMobile) return;
     let cancelled = false;
@@ -66,7 +65,6 @@ export default function DynamicMap({ slug }: { slug: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug, isMobile]);
 
-  // show the hover hint once, only while the section is on screen
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;

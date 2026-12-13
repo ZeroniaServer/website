@@ -13,7 +13,6 @@ interface Category {
 const idFor = (name: string, i: number) =>
   `htp-${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`;
 
-// choose the dominant icon colour for the bar
 function dominantColor(img: HTMLImageElement): string | null {
   const size = Math.min(img.naturalWidth || 16, 64);
   if (!size) return null;
@@ -27,7 +26,7 @@ function dominantColor(img: HTMLImageElement): string | null {
   const { data } = ctx.getImageData(0, 0, size, size);
   const counts = new Map<string, number>();
   for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] < 200) continue; // skip transparent pixels
+    if (data[i + 3] < 200) continue;
     const key = `${data[i]},${data[i + 1]},${data[i + 2]}`;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
@@ -58,7 +57,6 @@ export default function HowToPlay({
   const suppressObserver = useRef(false);
   const suppressTimer = useRef<number | undefined>(undefined);
 
-  // keep the current category highlighted
   useEffect(() => {
     const blocks = bodyRef.current?.querySelectorAll(".htp__category");
     if (!blocks?.length) return;
@@ -86,7 +84,6 @@ export default function HowToPlay({
 
   useEffect(() => () => window.clearTimeout(suppressTimer.current), []);
 
-  // choose thumb colour based on dominant item colour
   useEffect(() => {
     let cancelled = false;
     categories.forEach((c, i) => {
