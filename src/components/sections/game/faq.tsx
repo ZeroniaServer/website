@@ -53,26 +53,12 @@ function FaqTags({ slug, faq }: { slug: string; faq: FaqEntry }) {
 }
 
 function AnswerPanel({ open, text, slug }: { open: boolean; text: string; slug: string }) {
-  const innerRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    const measure = () => setHeight(open && innerRef.current ? innerRef.current.scrollHeight : 0);
-    measure();
-    if (!open) return;
-    const observer = new ResizeObserver(measure);
-    if (innerRef.current) observer.observe(innerRef.current);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [open, text]);
-
   return (
-    <div className="faq__answer-wrap" style={{ height }}>
-      <div className="faq__answer" ref={innerRef}>
-        <CustomMarkdown text={text} slug={slug} />
+    <div className={`faq__answer-wrap${open ? " faq__answer-wrap--open" : ""}`}>
+      <div className="faq__answer-inner">
+        <div className="faq__answer">
+          <CustomMarkdown text={text} slug={slug} />
+        </div>
       </div>
     </div>
   );

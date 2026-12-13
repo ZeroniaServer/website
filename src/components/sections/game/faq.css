@@ -148,9 +148,24 @@
 }
 
 .faq__answer-wrap {
-  height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.faq__answer-wrap--open {
+  grid-template-rows: 1fr;
+}
+
+.faq__answer-inner {
+  min-height: 0;
   overflow: hidden;
-  transition: height 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__answer-wrap {
+    transition: none;
+  }
 }
 
 .faq__answer {
