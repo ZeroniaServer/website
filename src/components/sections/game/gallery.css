@@ -6,7 +6,7 @@
 
 .gallery__item {
   margin: 0;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--surface-overlay);
   transition: scale 50ms ease-in;
   box-shadow: 3px 3px .5rem #000000;
 }
@@ -34,33 +34,9 @@
 
 .gallery__caption {
   padding: 0.5rem 0.7rem;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--color-muted);
-}
-
-.gallery__modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(6px);
-}
-
-.gallery__modal-panel {
-  position: relative;
-  width: min(56rem, 100%);
-  max-height: 90vh;
-  overflow: auto;
-  padding: 1rem;
-  background: var(--color-surface);
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
 }
 
 .gallery__modal-panel > img,
@@ -72,33 +48,7 @@
 
 .gallery__modal-caption {
   margin: 1rem 0 0;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--color-text);
-}
-
-.gallery__modal-close {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  font-family: "Minecraft", monospace;
-  font-size: 1.2rem;
-  line-height: 1;
-  color: var(--color-text);
-  background: var(--color-gray);
-  border: none;
-  cursor: pointer;
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
-}
-
-.gallery__modal-close:hover {
-  background: var(--color-gray-hover);
 }

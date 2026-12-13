@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { gameAsset } from "../lib/games";
 import McmetaImg from "./mcmeta-img";
+import PlayerHead from "./ui/player-head";
 import "./custom-markdown.css";
 
 // Bold: **text** or __text__
@@ -11,28 +12,31 @@ import "./custom-markdown.css";
 // Head/skull: [head: Player] or [skull: Player]
 // Game icon: [icon: icons/example.png]
 
-const TOKEN_RE = new RegExp([
-  /`[^`]+`/.source, // Code
-  /!\[[^\]]*\]\([^)]+\)/.source, // Image
-  /\[(?:head|skull):\s*[^\]]+\]/.source, // Head
-  /\[icon:\s*[^\]]+\]/.source, // Icon
-  /\[[^\]]+\]\([^)]+\)/.source, // Link
-  /\*\*[^*\n]+\*\*|__[^_\n]+__/.source, // Bold
-  /\+\+[^+\n]+\+\+/.source, // Underline
-  /~~[^~\n]+~~/.source, // Strikethrough
-  /(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)/.source, // Italic
-  /https?:\/\/[^\s<]+/.source, // URL
-].join("|"), "gi");
+const TOKEN_RE = new RegExp(
+  [
+    /`[^`]+`/.source, // Code
+    /!\[[^\]]*\]\([^)]+\)/.source, // Image
+    /\[(?:head|skull):\s*[^\]]+\]/.source, // Head
+    /\[icon:\s*[^\]]+\]/.source, // Icon
+    /\[[^\]]+\]\([^)]+\)/.source, // Link
+    /\*\*[^*\n]+\*\*|__[^_\n]+__/.source, // Bold
+    /\+\+[^+\n]+\+\+/.source, // Underline
+    /~~[^~\n]+~~/.source, // Strikethrough
+    /(?<!\w)\*[^*\n]+\*(?!\w)|(?<!\w)_[^_\n]+_(?!\w)/.source, // Italic
+    /https?:\/\/[^\s<]+/.source, // URL
+  ].join("|"),
+  "gi",
+);
 
 const EXTERNAL_RE = /^https?:\/\//i;
 const SAFE_RELATIVE_RE = /^(?:\/(?!\/)|#|\.{0,2}\/|[^/:?#]+(?:\/|$))/;
 const FORMAT_MARKERS: Record<string, "del" | "strong" | "u" | "em"> = {
   "~~": "del",
   "**": "strong",
-  "__": "strong",
+  __: "strong",
   "++": "u",
   "*": "em",
-  "_": "em",
+  _: "em",
 };
 
 function safeTarget(value: string): string | null {
@@ -92,7 +96,13 @@ function tokenNode(
   if (image) {
     const src = imageSource(image[2], slug, resolveAsset);
     return src ? (
-      <McmetaImg key={key} className="custom-markdown__image" src={src} alt={image[1]} loading="lazy" />
+      <McmetaImg
+        key={key}
+        className="custom-markdown__image"
+        src={src}
+        alt={image[1]}
+        loading="lazy"
+      />
     ) : (
       token
     );
@@ -102,10 +112,11 @@ function tokenNode(
   if (head) {
     const player = head[1].trim();
     return (
-      <img
+      <PlayerHead
         key={key}
         className="custom-markdown__head"
-        src={`https://minotar.net/helm/${encodeURIComponent(player)}/32`}
+        name={player}
+        resolution={32}
         alt={player}
         title={player}
         width={24}
@@ -129,7 +140,16 @@ function tokenNode(
   const marker = FORMAT_MARKERS[token.slice(0, 2)] ? token.slice(0, 2) : token[0];
   const Tag = FORMAT_MARKERS[marker];
   if (Tag)
-    return <Tag key={key}>{parseInline(token.slice(marker.length, -marker.length), slug, `${key}-${Tag}`, resolveAsset)}</Tag>;
+    return (
+      <Tag key={key} className="custom-markdown__format">
+        {parseInline(
+          token.slice(marker.length, -marker.length),
+          slug,
+          `${key}-${Tag}`,
+          resolveAsset,
+        )}
+      </Tag>
+    );
 
   if (EXTERNAL_RE.test(token)) {
     const [href, punctuation] = trimUrlPunctuation(token);
@@ -182,12 +202,19 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
   const inline = (value: string, key: string) => parseInline(value, slug, key, resolveAsset);
 
   while (i < lines.length) {
-    if (!lines[i].trim()) { i++; continue; }
+    if (!lines[i].trim()) {
+      i++;
+      continue;
+    }
     if (/^ {0,3}>/.test(lines[i])) {
       const quote: string[] = [];
       while (i < lines.length && /^ {0,3}>/.test(lines[i]))
         quote.push(lines[i++].replace(/^ {0,3}> ?/, ""));
-      blocks.push(<blockquote key={`quote-${i}`}>{renderBlocks(quote.join("\n"), slug, resolveAsset)}</blockquote>);
+      blocks.push(
+        <blockquote key={`quote-${i}`}>
+          {renderBlocks(quote.join("\n"), slug, resolveAsset)}
+        </blockquote>,
+      );
       continue;
     }
     const fence = lines[i].match(/^\s*```\w*\s*$/);
@@ -196,7 +223,11 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
       i++;
       while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i++]);
       if (i < lines.length) i++;
-      blocks.push(<pre key={`code-${i}`}><code>{code.join("\n")}</code></pre>);
+      blocks.push(
+        <pre key={`code-${i}`}>
+          <code>{code.join("\n")}</code>
+        </pre>,
+      );
       continue;
     }
     const heading = lines[i].match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
@@ -206,7 +237,10 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
       i++;
       continue;
     }
-    if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])) { blocks.push(<hr key={`hr-${i++}`} />); continue; }
+    if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])) {
+      blocks.push(<hr key={`hr-${i++}`} />);
+      continue;
+    }
     const list = lines[i].match(/^(\s*)([-*+] |\d+\. )(.*)$/);
     if (list) {
       const indent = list[1].length;
@@ -219,18 +253,44 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
         i++;
       }
       const List = ordered ? "ol" : "ul";
-      blocks.push(<List key={`list-${i}`} style={{ marginLeft: `${indent / 2}em` }}>{items}</List>);
+      blocks.push(
+        <List key={`list-${i}`} style={indent ? { marginLeft: `${1.5 + indent / 2}em` } : undefined}>
+          {items}
+        </List>,
+      );
       continue;
     }
     if (/^\s{2,}\S/.test(lines[i])) {
       const quote: string[] = [];
-      while (i < lines.length && /^\s{2,}\S/.test(lines[i])) quote.push(lines[i++].replace(/^\s{2}/, ""));
-      blocks.push(<blockquote key={`quote-${i}`}>{quote.map((line, n) => <p key={n}>{inline(line, `quote-${i}-${n}`)}</p>)}</blockquote>);
+      while (i < lines.length && /^\s{2,}\S/.test(lines[i]))
+        quote.push(lines[i++].replace(/^\s{2}/, ""));
+      blocks.push(
+        <blockquote key={`quote-${i}`}>
+          {quote.map((line, n) => (
+            <p key={n}>{inline(line, `quote-${i}-${n}`)}</p>
+          ))}
+        </blockquote>,
+      );
       continue;
     }
     const paragraph: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. )/.test(lines[i]) && !/^ {0,3}>/.test(lines[i])) paragraph.push(lines[i++].trim());
-    blocks.push(<p key={`paragraph-${i}`}>{paragraph.map((line, n) => <Fragment key={n}>{n > 0 && " "}{inline(line, `paragraph-${i}-${n}`)}</Fragment>)}</p>);
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^\s*(?:#{1,6}\s|```|[-*+] |\d+\. )/.test(lines[i]) &&
+      !/^ {0,3}>/.test(lines[i])
+    )
+      paragraph.push(lines[i++].trim());
+    blocks.push(
+      <p key={`paragraph-${i}`}>
+        {paragraph.map((line, n) => (
+          <Fragment key={n}>
+            {n > 0 && " "}
+            {inline(line, `paragraph-${i}-${n}`)}
+          </Fragment>
+        ))}
+      </p>,
+    );
   }
   return blocks;
 }

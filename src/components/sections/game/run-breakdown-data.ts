@@ -19,7 +19,7 @@ type RunFormatMapping = {
   assetFolder?: string;
 };
 
-const mappingFiles = import.meta.glob("./run-breakdown-maps/*.json", { eager: true, import: "default" }) as Record<string, RunFormatMapping>;
+const mappingFiles = import.meta.glob("../../../data/games/fossil-frights/run-breakdown-maps/*.json", { eager: true, import: "default" }) as Record<string, RunFormatMapping>;
 const FORMAT_MAPPINGS = Object.fromEntries(
   Object.entries(mappingFiles).map(([path, mapping]) => [path.split("/").pop()!.replace(/\.json$/, ""), mapping]),
 );

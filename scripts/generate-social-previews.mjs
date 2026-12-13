@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { setMeta } from "./social-meta.mjs";
 
 const site = "https://zeronia.org";
 const description = "Zeronia creates free Minecraft maps for friends, communities, and Realms.";
@@ -12,22 +13,23 @@ const games = [
   ["fossil-frights", "Fossil Frights", "fossil-frights.png", "ff"],
 ];
 
-function setMeta(html, key, value, attribute = "property") {
-  return html.replace(new RegExp(`(<meta ${attribute}="${key}" content=")[^"]*(")`), `$1${value}$2`);
-}
-
 function gamePage(slug, name, image) {
   const title = `${name} | Zeronia`;
   const url = `${site}/${slug}`;
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
-  html = html.replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`);
+  html = setMeta(html, "description", description, "name");
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   for (const [key, value, attribute] of [
-    ["og:title", title], ["og:description", description], ["og:type", "article"],
-    ["og:url", url], ["og:image", `${site}/og/${image}`],
-    ["twitter:title", title, "name"], ["twitter:description", description, "name"],
+    ["og:title", title],
+    ["og:description", description],
+    ["og:type", "article"],
+    ["og:url", url],
+    ["og:image", `${site}/og/${image}`],
+    ["twitter:title", title, "name"],
+    ["twitter:description", description, "name"],
     ["twitter:image", `${site}/og/${image}`, "name"],
-  ]) html = setMeta(html, key, value, attribute);
+  ])
+    html = setMeta(html, key, value, attribute);
   return html;
 }
 

@@ -1,5 +1,5 @@
 .navbar {
-  --nav-h: 64px; /* bar height; navbar.tsx divides this by ROWS into grid cells */
+  --nav-h: 64px; /* bar height divided by ROWS for grid cells */
 
   position: fixed;
   top: 0;
@@ -22,7 +22,7 @@
   overflow: hidden; /* clip the grid's final partial column */
 }
 
-/* procedural pixel grid; columns/rows sized inline from JS */
+/* procedural pixel grid with dimensions set in JS */
 .navbar__grid {
   position: absolute;
   inset: 0;
@@ -94,7 +94,7 @@
   border-radius: var(--radius);
   padding: 0 1.25rem;
   cursor: pointer;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
   transition: transform 0.15s ease;
 }
 
@@ -115,7 +115,7 @@
 .navbar--jungle .navbar__btn--dug {
   color: var(--color-text);
   mix-blend-mode: normal;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
 }
 
 .navbar__caret {

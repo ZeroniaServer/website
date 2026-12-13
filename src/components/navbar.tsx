@@ -1,3 +1,4 @@
+import { findAsset } from "../lib/assets";
 import {
   type PointerEvent,
   useEffect,
@@ -9,6 +10,9 @@ import arrowUrl from "../assets/sprites/arrow_down.png";
 import navData from "../data/navbar/navbar.json";
 import { currentSlug, goToPage, scrollToId } from "../lib/router";
 import { getGame, getTournament } from "../lib/games";
+import { type Pool, POOLS, WAVE_SHADES, noise, pick, fieldTexture } from "../lib/pixel-texture";
+export { type Pool, POOLS, WAVE_SHADES, noise, pick } from "../lib/pixel-texture";
+import { Button } from "./ui/button";
 import "./navbar.css";
 
 type LinkKind = "url" | "scroll" | "page";
@@ -39,94 +43,6 @@ const SCROLL_THRESHOLD = 24; // px scrolled before the bar drops a shadow
 
 export const ROWS = 8;
 
-export type Pool = { color: string; weight: number }[];
-
-export const POOLS: Record<string, Pool> = {
-  grass: [
-    { color: "#48a72c", weight: 34 },
-    { color: "#57c136", weight: 33 },
-    { color: "#6bce4dff", weight: 33 },
-
-  ],
-  dirt: [
-    { color: "#704f31ff", weight: 75 },
-    { color: "#6b4a2c", weight: 15 },
-    { color: "#815a36ff", weight: 10 },
-  ],
-  stone: [
-    { color: "#8c8c8c", weight: 70 },
-    { color: "#888888ff", weight: 30 },
-  ],
-  snow: [
-    { color: "#e9f1fc", weight: 84 },
-    { color: "#dee7f7ff", weight: 16 },
-  ],
-  ice: [
-    { color: "#a6cdf2", weight: 80 },
-    { color: "#b4d6f4ff", weight: 10 },
-    { color: "#c1ddf9ff", weight: 10 },
-  ],
-  sand: [
-    { color: "#edcb80ff", weight: 30 },
-    { color: "#e1c37dff", weight: 70 },
-  ],
-  jungleDirt: [
-    { color: "#b06a35ff", weight: 75 },
-    { color: "#a46230ff", weight: 15 },
-    { color: "#985a2cff", weight: 10 },
-  ],
-  nightMud: [
-    { color: "#291f14ff", weight: 70 },
-    { color: "#241a0eff", weight: 30 },
-  ],
-  water: [
-    { color: "#3f8fd0", weight: 60 },
-    { color: "#2f72b0", weight: 25 },
-    { color: "#5aa6e0", weight: 15 },
-  ],
-  purple: [
-    { color: "#b252de", weight: 60 },
-    { color: "#a23fd0", weight: 25 },
-    { color: "#a850d1", weight: 15 },
-  ],
-  purple_dark: [
-    { color: "#863ea7", weight: 60 },
-    { color: "#6e2d8b", weight: 25 },
-    { color: "#693283", weight: 15 },
-  ],
-};
-
-// sand tide shades, light to deep
-export const WAVE_SHADES = ["#bfe6ff", "#86c6ef", "#479bd8", "#2f72b0"];
-
-export function pick(pool: Pool, r: number): string {
-  let t = r * pool.reduce((s, c) => s + c.weight, 0);
-  for (const c of pool) if ((t -= c.weight) < 0) return c.color;
-  return pool[pool.length - 1].color;
-}
-
-// value noise in [0,1), neighbouring cells blend instead of flickering per-pixel
-const NOISE_X = 4;
-const NOISE_Y = 1.4;
-function hash2(x: number, y: number, seed: number): number {
-  let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 2147483647)) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-export function noise(col: number, row: number, seed: number): number {
-  const x = col / NOISE_X;
-  const y = row / NOISE_Y;
-  const x0 = Math.floor(x);
-  const y0 = Math.floor(y);
-  const fx = (x - x0) * (x - x0) * (3 - 2 * (x - x0));
-  const fy = (y - y0) * (y - y0) * (3 - 2 * (y - y0));
-  const a = hash2(x0, y0, seed);
-  const b = hash2(x0 + 1, y0, seed);
-  const c = hash2(x0, y0 + 1, seed);
-  const d = hash2(x0 + 1, y0 + 1, seed);
-  const top = a + (b - a) * fx;
-  return top + (c + (d - c) * fx - top) * fy;
-}
 
 interface WaveConfig {
   shades: string[]; // surface to deep
@@ -278,23 +194,11 @@ const LOGOS = import.meta.glob("../assets/logo/*.png", {
   import: "default",
 }) as Record<string, string>;
 
-function resolveLogo(name: string): string {
-  const hit = Object.entries(LOGOS).find(([path]) => path.endsWith(`/${name}`));
-  return hit ? hit[1] : "";
-}
+const resolveLogo = (name: string) => findAsset(LOGOS, name);
 
 export const TEX = 32; // texture tile size, in cells
-export function makeTexture(p: Pool): string {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = TEX;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
-  for (let y = 0; y < TEX; y++)
-    for (let x = 0; x < TEX; x++) {
-      ctx.fillStyle = pick(p, noise(x, y, 5));
-      ctx.fillRect(x, y, 1, 1);
-    }
-  return `url(${canvas.toDataURL()})`;
+export function makeTexture(pool: Pool): string {
+  return fieldTexture(pool, TEX, 5);
 }
 
 // idle surface as a ROWS-tall texture, used for the footer's top strip
@@ -376,7 +280,7 @@ export default function Navbar() {
 
   useEffect(() => () => cancelAnimationFrame(waveRAF.current), []);
 
-  // Build the grid sized to the bar; rebuild on resize.
+  // Size the grid to the bar and rebuild it on resize.
   useLayoutEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
@@ -518,7 +422,7 @@ export default function Navbar() {
 
   const FALLOFF = 18; // wide bell so it reaches neighbouring columns
 
-  // eases each column's water level toward the target; null recedes
+  // ease water levels toward the target, or recede when null
   const aimWave = (range: [number, number] | null, isDropdown: boolean) => {
     if (!variant.wave || !grid) return;
     waveTarget.current = range;
@@ -771,13 +675,13 @@ export default function Navbar() {
                 <span className="navbar__col-header">{section.header}</span>
               )}
               {section.items.map((sub) => (
-                <button
-                  className="mc-button navbar__menu-item"
+                <Button
+                  className="navbar__menu-item"
                   key={sub.name}
                   onClick={() => follow(sub)}
                 >
                   {sub.name}
-                </button>
+                </Button>
               ))}
             </div>
           ))}

@@ -36,14 +36,14 @@
   padding: 0.6rem;
   border-radius: var(--radius);
   cursor: pointer;
-  /* pixel bevel; background colour is set per-social inline */
+  /* pixel bevel with per-social background colours */
   box-shadow:
     inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
     inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
   transition: box-shadow 0.1s ease;
 }
 
-/* hover darkens the button; press inverts the bevel + darkens more */
+/* hover darkens the button, press inverts the bevel and darkens it further */
 .footer__social:hover {
   box-shadow:
     inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
@@ -117,7 +117,7 @@
 }
 
 .footer__link {
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   text-align: left;
@@ -126,7 +126,7 @@
   border: none;
   padding: 0.15rem 0;
   cursor: pointer;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
 }
 
 .footer__link:hover {
@@ -138,13 +138,13 @@
   z-index: 1;
   margin: 2.25rem auto 0;
   text-align: center;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.8rem;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--color-text);
   opacity: 0.85;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
 }
 
 .footer__legal p {

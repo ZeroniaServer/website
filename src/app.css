@@ -8,6 +8,9 @@
   --color-surface: #202028;
   --color-text: #ffffff;
   --color-muted: #b8b8c0;
+  --font-body: "Minecraft", monospace;
+  --surface-overlay: rgba(0, 0, 0, 0.35);
+  --text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
 
   /* --- Gray button palette (Minecraft-style bevel) --- */
   --color-gray: #6f6f73;
@@ -94,7 +97,7 @@ input[type="checkbox"]:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   color: var(--color-text);

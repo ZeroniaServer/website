@@ -1,0 +1,28 @@
+.markdown-preview > .section .section__inner {
+  padding-top: calc(var(--nav-h, 64px) + 2.5rem);
+}
+.markdown-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.markdown-preview__grid > * {
+  min-width: 0;
+}
+.markdown-preview textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40rem;
+  padding: 1rem;
+  resize: vertical;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-gray);
+  font: 0.9rem/1.6 monospace;
+}
+@media (max-width: 700px) {
+  .markdown-preview__grid { grid-template-columns: 1fr; }
+  .markdown-preview textarea { min-height: 24rem; }
+}

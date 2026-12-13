@@ -1,10 +1,14 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import JSZip from "jszip";
 import CustomMarkdown from "../../custom-markdown";
+import FilterMenu from "../../ui/filter-menu";
+import Checkbox from "../../ui/checkbox";
+import { Button, ButtonLink, DisabledButton } from "../../ui/button";
+import SearchInput from "../../ui/search-input";
+import Modal from "../../ui/modal";
+import Pagination from "../../ui/pagination";
 import { frameStyle } from "../frame";
 import { useMediaQuery } from "../../../lib/use-media-query";
-import { useEscape } from "../../../lib/use-escape";
 import sortUpUrl from "../../../assets/sprites/sort_up.png";
 import sortDownUrl from "../../../assets/sprites/sort_down.png";
 import unsortedUrl from "../../../assets/sprites/unsorted.png";
@@ -30,8 +34,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 const typeLabel = (t: string) => TYPE_LABELS[t] ?? t.charAt(0).toUpperCase() + t.slice(1);
 
-const compareVersions = (a: string, b: string) =>
-  a.localeCompare(b, undefined, { numeric: true });
+const compareVersions = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
 
 function sortedMc(list: string[]) {
   return [...list].sort(compareVersions);
@@ -86,10 +89,14 @@ export default function Versions({
   const [showArchived, setShowArchived] = useState(false);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
-  const [filterOpen, setFilterOpen] = useState(false);
   const [bundling, setBundling] = useState<Set<string>>(new Set());
-  const [release, setRelease] = useState<{ url: string; title: string; body: string; loading: boolean; error: boolean } | null>(null);
-  const filterRef = useRef<HTMLDivElement>(null);
+  const [release, setRelease] = useState<{
+    url: string;
+    title: string;
+    body: string;
+    loading: boolean;
+    error: boolean;
+  } | null>(null);
 
   const openRelease = async (url: string) => {
     const match = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/tag\/([^/?#]+)/i);
@@ -98,16 +105,27 @@ export default function Versions({
     const tag = decodeURIComponent(encodedTag);
     setRelease({ url, title: tag, body: "", loading: true, error: false });
     try {
-      const response = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/tags/${encodeURIComponent(tag)}`);
+      const response = await fetch(
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/tags/${encodeURIComponent(tag)}`,
+      );
       if (!response.ok) throw new Error("Release unavailable");
       const data = await response.json();
-      setRelease((current) => current?.url === url ? { ...current, title: data.name || tag, body: data.body || "No release notes were provided.", loading: false } : current);
+      setRelease((current) =>
+        current?.url === url
+          ? {
+              ...current,
+              title: data.name || tag,
+              body: data.body || "No release notes were provided.",
+              loading: false,
+            }
+          : current,
+      );
     } catch {
-      setRelease((current) => current?.url === url ? { ...current, loading: false, error: true } : current);
+      setRelease((current) =>
+        current?.url === url ? { ...current, loading: false, error: true } : current,
+      );
     }
   };
-
-  useEscape(!!release, () => setRelease(null));
 
   useEffect(() => {
     if (!searchRequest) return;
@@ -132,15 +150,6 @@ export default function Versions({
   }, [versions]);
 
   const visibleTypes = fileTypes.filter((t) => !hiddenTypes.has(t));
-
-  useEffect(() => {
-    if (!filterOpen) return;
-    const close = (e: MouseEvent) => {
-      if (!filterRef.current?.contains(e.target as Node)) setFilterOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [filterOpen]);
 
   const latestVersion = useMemo(
     () =>
@@ -253,20 +262,20 @@ export default function Versions({
 
   const dlButton = (url: string | undefined, label = "Download", isLatest = true) =>
     url ? (
-      <a
-        className={`mc-button versions__dl ${isLatest ? "versions__dl--available" : "versions__dl--archived"}`}
+      <ButtonLink
+        className={`versions__dl ${isLatest ? "versions__dl--available" : "versions__dl--archived"}`}
         href={url}
         target="_blank"
         rel="noreferrer"
       >
         {dlIcon}
         {label}
-      </a>
+      </ButtonLink>
     ) : (
-      <span className="mc-button versions__dl mc-button--disabled">
+      <DisabledButton className="versions__dl">
         {dlIcon}
         {label}
-      </span>
+      </DisabledButton>
     );
 
   const heading = (
@@ -284,28 +293,25 @@ export default function Versions({
     );
 
   if (isMobile) {
-    const latest =
-      versions.find((v) => v.version === latestVersion) ?? versions[0];
+    const latest = versions.find((v) => v.version === latestVersion) ?? versions[0];
     return (
       <>
         {heading}
         <div className="versions versions--mobile">
-          <p className="versions__mobile-label">
-            Download Latest Release ({latest.version})
-          </p>
+          <p className="versions__mobile-label">Download Latest Release ({latest.version})</p>
           {fileTypes
             .filter((t) => latest.files?.[t])
             .map((t) => (
-              <a
+              <ButtonLink
                 key={t}
-                className="mc-button versions__dl versions__dl--available"
+                className="versions__dl versions__dl--available"
                 href={latest.files[t]}
                 target="_blank"
                 rel="noreferrer"
               >
                 <img className="versions__dl-icon" src={downloadUrl} alt="" />
                 {typeLabel(t)}
-              </a>
+              </ButtonLink>
             ))}
           <p className="versions__mobile-note">For all releases, please view on desktop.</p>
         </div>
@@ -323,9 +329,8 @@ export default function Versions({
       {heading}
       <div className="versions">
         <div className="versions__controls">
-          <input
+          <SearchInput
             className="versions__search"
-            type="search"
             aria-label="Search versions"
             placeholder="Search"
             value={query}
@@ -334,42 +339,36 @@ export default function Versions({
               setPage(0);
             }}
           />
-          <div className="versions__filter" ref={filterRef}>
-            <button
-              className="versions__filter-toggle"
-              onClick={() => setFilterOpen((o) => !o)}
-            >
-              {hiddenTypes.size === 0
+          <FilterMenu
+            classPrefix="versions"
+            label={
+              hiddenTypes.size === 0
                 ? "All types"
-                : `${visibleTypes.length}/${fileTypes.length} types`}
-            </button>
-            {filterOpen && (
-              <div className="versions__filter-menu">
-                {fileTypes.map((t) => (
-                  <label key={t} className="versions__filter-option">
-                    <input
-                      type="checkbox"
-                      checked={!hiddenTypes.has(t)}
-                      onChange={() => toggleType(t)}
-                    />
-                    {typeLabel(t)}
-                  </label>
-                ))}
-              </div>
-            )}
-          </div>
+                : `${visibleTypes.length}/${fileTypes.length} types`
+            }
+          >
+            {fileTypes.map((t) => (
+              <Checkbox
+                key={t}
+                className="ui-filter__option versions__filter-option"
+                checked={!hiddenTypes.has(t)}
+                onChange={() => toggleType(t)}
+              >
+                {typeLabel(t)}
+              </Checkbox>
+            ))}
+          </FilterMenu>
           {archivedCount > 0 && (
-            <label className="versions__filter-option versions__archive-option">
-              <input
-                type="checkbox"
-                checked={showArchived}
-                onChange={(event) => {
-                  setShowArchived(event.target.checked);
-                  setPage(0);
-                }}
-              />
+            <Checkbox
+              className="ui-filter__option versions__filter-option versions__archive-option"
+              checked={showArchived}
+              onChange={(event) => {
+                setShowArchived(event.target.checked);
+                setPage(0);
+              }}
+            >
               Show Archives
-            </label>
+            </Checkbox>
           )}
         </div>
         {visibleTypes.length === 0 ? (
@@ -377,101 +376,105 @@ export default function Versions({
             Please select a file type to show the available versions
           </p>
         ) : (
-        <div className="versions__table pixel-frame" style={gridStyle}>
-          <div className="versions__row versions__row--head">
-            <button className="versions__head" onClick={() => toggleSort("mcVersion")}>
-              Minecraft Version
-              {sortArrow("mcVersion")}
-            </button>
-            <button className="versions__head" onClick={() => toggleSort("version")}>
-              Minigame Version
-              {sortArrow("version")}
-            </button>
-            {visibleTypes.map((t) => (
-              <span key={t} className="versions__head versions__head--static">
-                {typeLabel(t)}
-              </span>
-            ))}
-            <span className="versions__head versions__head--static">All</span>
-          </div>
-          {visible.map((v) => {
-            const isLatest = isShortlisted(v);
-            return (
-            <div
-              key={`${v.version}-${v.mcVersions.join(",")}`}
-              className={`versions__row${isLatest ? "" : " versions__row--archived"}`}
-            >
-              <span title={sortedMc(v.mcVersions).join(", ")}>{mcRange(v.mcVersions)}</span>
-              <span>
-                {v.changelog ? (
-                  <button
-                    className="versions__changelog"
-                    type="button"
-                    onClick={() => void openRelease(v.changelog!)}
-                  >
-                    {v.version}
-                  </button>
-                ) : (
-                  v.version
-                )}
-              </span>
+          <div className="versions__table pixel-frame" style={gridStyle}>
+            <div className="versions__row versions__row--head">
+              <button className="versions__head" onClick={() => toggleSort("mcVersion")}>
+                Minecraft Version
+                {sortArrow("mcVersion")}
+              </button>
+              <button className="versions__head" onClick={() => toggleSort("version")}>
+                Minigame Version
+                {sortArrow("version")}
+              </button>
               {visibleTypes.map((t) => (
-                <span key={t} className="versions__cell">
-                  {dlButton(v.files?.[t], "Download", isLatest)}
+                <span key={t} className="versions__head versions__head--static">
+                  {typeLabel(t)}
                 </span>
               ))}
-              <span className="versions__action">
-                {availableUrls(v).length > 0 ? (
-                  <button
-                    className={`mc-button versions__dl ${isLatest ? "versions__dl--available" : "versions__dl--archived"}${
-                      bundling.has(v.version) ? " mc-button--disabled" : ""
-                    }`}
-                    onClick={() => downloadBundle(v)}
-                  >
-                    {dlIcon}
-                    {bundling.has(v.version) ? "…" : ".zip"}
-                  </button>
-                ) : (
-                  <span className="mc-button versions__dl mc-button--disabled">
-                    {dlIcon}
-                    .zip
-                  </span>
-                )}
-              </span>
+              <span className="versions__head versions__head--static">All</span>
             </div>
-            );
-          })}
-          {visible.length === 0 && <p className="versions__empty">No matching versions</p>}
-        </div>
-        )}
-        {release && createPortal(<div className="gallery__modal" onClick={() => setRelease(null)}>
-          <section className="versions__release-panel" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="versions-release-title">
-            <button className="gallery__modal-close" type="button" aria-label="Close release notes" onClick={() => setRelease(null)}>×</button>
-            <h2 className="versions__release-title" id="versions-release-title">{release.title}</h2>
-            {release.loading ? <p>Loading release notes…</p> : release.error ? <p>Release notes could not be loaded.</p> : <CustomMarkdown text={release.body} slug={slug} />}
-            <a className="versions__release-link" href={release.url} target="_blank" rel="noreferrer">View release on GitHub</a>
-          </section>
-        </div>, document.body)}
-        {visibleTypes.length > 0 && pages > 1 && (
-          <div className="versions__pager">
-            <button
-              className="mc-button"
-              disabled={current === 0}
-              onClick={() => setPage(current - 1)}
-            >
-              Prev
-            </button>
-            <span>
-              {current + 1} / {pages}
-            </span>
-            <button
-              className="mc-button"
-              disabled={current >= pages - 1}
-              onClick={() => setPage(current + 1)}
-            >
-              Next
-            </button>
+            {visible.map((v) => {
+              const isLatest = isShortlisted(v);
+              return (
+                <div
+                  key={`${v.version}-${v.mcVersions.join(",")}`}
+                  className={`versions__row${isLatest ? "" : " versions__row--archived"}`}
+                >
+                  <span title={sortedMc(v.mcVersions).join(", ")}>{mcRange(v.mcVersions)}</span>
+                  <span>
+                    {v.changelog ? (
+                      <button
+                        className="versions__changelog"
+                        type="button"
+                        onClick={() => void openRelease(v.changelog!)}
+                      >
+                        {v.version}
+                      </button>
+                    ) : (
+                      v.version
+                    )}
+                  </span>
+                  {visibleTypes.map((t) => (
+                    <span key={t} className="versions__cell">
+                      {dlButton(v.files?.[t], "Download", isLatest)}
+                    </span>
+                  ))}
+                  <span className="versions__action">
+                    {availableUrls(v).length > 0 ? (
+                      <Button
+                        className={`versions__dl ${isLatest ? "versions__dl--available" : "versions__dl--archived"}${
+                          bundling.has(v.version) ? " mc-button--disabled" : ""
+                        }`}
+                        onClick={() => downloadBundle(v)}
+                      >
+                        {dlIcon}
+                        {bundling.has(v.version) ? "…" : ".zip"}
+                      </Button>
+                    ) : (
+                      <DisabledButton className="versions__dl">
+                        {dlIcon}
+                        .zip
+                      </DisabledButton>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+            {visible.length === 0 && <p className="versions__empty">No matching versions</p>}
           </div>
+        )}
+        <Modal
+          open={!!release}
+          panelClassName="versions__release-panel"
+          labelledBy="versions-release-title"
+          closeLabel="Close release notes"
+          onClose={() => setRelease(null)}
+        >
+          {release && (
+            <>
+              <h2 className="versions__release-title" id="versions-release-title">
+                {release.title}
+              </h2>
+              {release.loading ? (
+                <p>Loading release notes…</p>
+              ) : release.error ? (
+                <p>Release notes could not be loaded.</p>
+              ) : (
+                <CustomMarkdown text={release.body} slug={slug} />
+              )}
+              <a
+                className="versions__release-link"
+                href={release.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View release on GitHub
+              </a>
+            </>
+          )}
+        </Modal>
+        {visibleTypes.length > 0 && (
+          <Pagination className="versions__pager" page={current} pages={pages} onChange={setPage} />
         )}
       </div>
     </>

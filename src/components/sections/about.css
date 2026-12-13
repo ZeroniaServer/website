@@ -18,11 +18,11 @@
 .about__paragraph {
   margin: 0 0 1rem;
   max-width: 48rem;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
   color: #fff;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
 }
 
 .about__paragraph:last-child {

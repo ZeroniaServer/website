@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { youtubeId } from "../../../lib/youtube";
 import { frameStyle } from "../frame";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import "./trailer.css";
@@ -7,13 +8,6 @@ interface TrailerVideo {
   title?: string;
   url?: string;
   html?: string;
-}
-
-function youtubeId(url: string): string {
-  const m = url.match(
-    /(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/,
-  );
-  return m ? m[1] : "";
 }
 
 function TrailerFrame({

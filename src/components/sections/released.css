@@ -67,7 +67,7 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.5;
   color: #fff;

@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import McmetaImg from "../../mcmeta-img";
+import PlayerHead from "../../ui/player-head";
+import { Button, ButtonLink, DisabledButton } from "../../ui/button";
 import { buttonStyle, frameStyle } from "../frame";
 import arrowUrl from "../../../assets/sprites/arrow_down.png";
 import globeUrl from "../../../assets/sprites/globe.png";
@@ -41,9 +43,6 @@ interface HeroProps {
   versionsId?: string;
 }
 
-const headUrl = (name: string) =>
-  `https://minotar.net/helm/${encodeURIComponent(name)}/96`;
-
 export default function Hero({
   slug,
   gameName,
@@ -71,7 +70,7 @@ export default function Hero({
 
   const renderCredit = (c: Credit) => (
     <li key={c.player} className="hero__credit" tabIndex={0}>
-      <img src={headUrl(c.player)} alt={c.player} loading="lazy" width={40} height={40} />
+      <PlayerHead name={c.player} resolution={96} alt={c.player} loading="lazy" width={40} height={40} />
       <span className="hero__credit-tip pixel-frame">
         <strong>{c.player}</strong>
         <CustomMarkdown text={c.roles.join(", ")} slug={slug} inline />
@@ -170,19 +169,19 @@ export default function Hero({
         </p>
       )}
       <div className="hero__buttons">
-        <button
-          className="mc-button hero__download"
+        <Button
+          className="hero__download"
           style={buttonStyle(download?.color)}
           onClick={scrollToVersions}
         >
           <img className="hero__download-icon" src={arrowUrl} alt="" />
           Download
-        </button>
+        </Button>
         {servers.map((s) =>
           s.url ? (
-            <a
+            <ButtonLink
               key={s.name}
-              className={`mc-button${s.name.trim().toLowerCase() === "cubekrowd" ? " hero__server-button--cubekrowd" : ""}`}
+              className={`${s.name.trim().toLowerCase() === "cubekrowd" ? " hero__server-button--cubekrowd" : ""}`}
               style={buttonStyle(s.color)}
               href={s.url}
               target="_blank"
@@ -193,11 +192,11 @@ export default function Hero({
               ) : (
                 <CustomMarkdown text={s.name} slug={slug} inline />
               )}
-            </a>
+            </ButtonLink>
           ) : (
-            <span
+            <DisabledButton
               key={s.name}
-              className={`mc-button mc-button--disabled${s.name.trim().toLowerCase() === "cubekrowd" ? " hero__server-button--cubekrowd" : ""}`}
+              className={`${s.name.trim().toLowerCase() === "cubekrowd" ? " hero__server-button--cubekrowd" : ""}`}
               style={buttonStyle(s.color)}
             >
               {s.name.trim().toLowerCase() === "cubekrowd" ? (
@@ -205,7 +204,7 @@ export default function Hero({
               ) : (
                 <CustomMarkdown text={s.name} slug={slug} inline />
               )}
-            </span>
+            </DisabledButton>
           ),
         )}
       </div>
