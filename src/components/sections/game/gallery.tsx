@@ -2,7 +2,6 @@ import { useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import Modal from "../../ui/modal";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
-import { frameStyle } from "../frame";
 import McmetaImg from "../../mcmeta-img";
 import "./gallery.css";
 
@@ -20,7 +19,7 @@ export default function Gallery({ slug, images = [] }: { slug: string; images?: 
       {images.map((img, i) => {
         const url = img.src ? gameAsset(slug, img.src) : "";
         return (
-          <figure key={i} className="gallery__item pixel-frame" style={frameStyle()}>
+          <figure key={i} className="gallery__item pixel-frame">
             <button
               className="gallery__media"
               onClick={() => url && setActive(img)}

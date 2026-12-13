@@ -19,6 +19,7 @@
 
 .dmap__panel--photo {
   flex: 1.778 1 0;
+  container-type: inline-size;
 }
 
 .dmap__frame {
@@ -42,6 +43,10 @@
 
 .dmap__frame--photo {
   aspect-ratio: 16 / 9;
+}
+
+.dmap__frame--photo.pixel-frame {
+  border: clamp(2px, 0.78125cqw, 8px) solid #e09443;
 }
 
 .dmap__photo {

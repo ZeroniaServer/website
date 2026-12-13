@@ -50,7 +50,7 @@
   max-width: 22rem;
   aspect-ratio: 16 / 9;
   background: rgba(0, 0, 0, 0.4);
-  border: var(--pixel) solid #fff;
+  border: var(--frame-border);
 }
 
 .trailer__thumb-inner {

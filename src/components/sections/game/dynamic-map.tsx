@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import { useMediaQuery } from "../../../lib/use-media-query";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
-import { frameStyle } from "../frame";
 import arrowUrl from "../../../assets/sprites/arrow_down.png";
 import {
   ALL_MUSEUM_MAP_ASSETS,
@@ -159,7 +158,7 @@ export default function DynamicMap({ slug }: { slug: string }) {
             <img src={arrowUrl} alt="" />
           </button>
         </div>
-        <div className="dmap__frame dmap__frame--photo pixel-frame" style={frameStyle()}>
+        <div className="dmap__frame dmap__frame--photo pixel-frame">
           <img
             className={`dmap__photo${previewSharp ? "" : " dmap__photo--loading"}`}
             src={previewSrc}

@@ -5,7 +5,6 @@ import DropdownMenu from "../../ui/dropdown-menu";
 import Checkbox from "../../ui/checkbox";
 import SearchInput from "../../ui/search-input";
 import Pagination from "../../ui/pagination";
-import { frameStyle } from "../frame";
 import { gameAssetIfExists } from "../../../lib/games";
 import { toSmallCaps } from "../../../lib/text";
 import pinnedIcon from "../../../assets/sprites/pinned.png";
@@ -191,7 +190,7 @@ export default function Faq({
       </div>
       <div className="faq__list">
         {visible.map((f) => (
-          <div key={f.question} className="faq__item pixel-frame" style={frameStyle()}>
+          <div key={f.question} className="faq__item pixel-frame">
             <div
               className="faq__question"
               role="button"

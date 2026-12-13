@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { youtubeId } from "../../../lib/youtube";
-import { frameStyle } from "../frame";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import "./trailer.css";
 
@@ -27,7 +26,7 @@ function TrailerFrame({
           <CustomMarkdown text={video.title} slug={slug} inline />
         </figcaption>
       )}
-      <div className="trailer__frame pixel-frame" style={frameStyle()}>
+      <div className="trailer__frame pixel-frame">
         {video.html ? (
           <div className="trailer__embed" dangerouslySetInnerHTML={{ __html: video.html }} />
         ) : id ? (

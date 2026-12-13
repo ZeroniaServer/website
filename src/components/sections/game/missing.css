@@ -6,5 +6,5 @@
   text-align: center;
   color: var(--color-muted);
   background: var(--surface-overlay);
-  border: var(--pixel) dashed var(--color-gray-dark);
+  border: var(--frame-width) dashed var(--color-gray-dark);
 }

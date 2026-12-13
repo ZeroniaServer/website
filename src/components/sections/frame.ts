@@ -9,14 +9,6 @@ export function shade(hex: string, amt: number): string {
   return `#${hx(ch(0))}${hx(ch(2))}${hx(ch(4))}`;
 }
 
-// Pair with the global .pixel-frame class for square pixel corners.
-export function frameStyle(color = "#ffffff"): CSSProperties {
-  return {
-    "--frame-light": shade(color, 0.4),
-    "--frame-dark": shade(color, -0.4),
-  } as CSSProperties;
-}
-
 // Tints an .mc-button with a custom hex from JSON.
 export function buttonStyle(color?: string): CSSProperties | undefined {
   if (!color) return undefined;

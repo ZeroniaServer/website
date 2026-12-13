@@ -4,7 +4,7 @@ import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import McmetaImg from "../../mcmeta-img";
 import PlayerHead from "../../ui/player-head";
 import { Button, ButtonLink, DisabledButton } from "../../ui/button";
-import { buttonStyle, frameStyle } from "../frame";
+import { buttonStyle } from "../frame";
 import arrowUrl from "../../../assets/sprites/arrow_down.png";
 import globeUrl from "../../../assets/sprites/globe.png";
 import hamburgerUrl from "../../../assets/sprites/hamburger.png";
@@ -48,7 +48,6 @@ export default function Hero({
   gameName,
   media,
   logo,
-  color,
   description,
   version,
   download,
@@ -92,7 +91,7 @@ export default function Hero({
   return (
     <div className="hero">
       {mediaSrc && (
-        <div className="hero__media pixel-frame" style={frameStyle(color)}>
+        <div className="hero__media pixel-frame">
           {media?.type === "video" ? (
             <video
               ref={videoRef}

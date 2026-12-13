@@ -43,7 +43,7 @@
 .gallery__modal-panel > canvas {
   display: block;
   width: 100%;
-  border: var(--pixel) solid #50505a;
+  border: var(--frame-border);
 }
 
 .gallery__modal-caption {

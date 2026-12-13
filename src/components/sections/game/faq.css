@@ -174,3 +174,7 @@
   opacity: 0.45;
   cursor: default;
 }
+.faq__item.pixel-frame {
+  border: var(--frame-border-light);
+}
+

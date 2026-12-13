@@ -190,3 +190,7 @@
 .versions__release-link:hover {
   color: var(--color-muted);
 }
+.versions__table.pixel-frame {
+  border: var(--frame-border-light);
+}
+

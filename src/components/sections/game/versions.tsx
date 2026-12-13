@@ -7,7 +7,6 @@ import { Button, ButtonLink, DisabledButton } from "../../ui/button";
 import SearchInput from "../../ui/search-input";
 import Modal from "../../ui/modal";
 import Pagination from "../../ui/pagination";
-import { frameStyle } from "../frame";
 import { useMediaQuery } from "../../../lib/use-media-query";
 import sortUpUrl from "../../../assets/sprites/sort_up.png";
 import sortDownUrl from "../../../assets/sprites/sort_down.png";
@@ -320,7 +319,6 @@ export default function Versions({
   }
 
   const gridStyle = {
-    ...frameStyle(),
     "--versions-cols": `1.1fr 0.9fr repeat(${visibleTypes.length}, 1.1fr) 5rem`,
   } as CSSProperties;
 

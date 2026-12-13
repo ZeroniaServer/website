@@ -6,7 +6,6 @@ import { goToPage } from "../../lib/router";
 import releasedData from "../../data/released/released.json";
 import CustomMarkdown, { markdownToText } from "../custom-markdown";
 import Section from "./section";
-import { frameStyle } from "./frame";
 import "./released.css";
 
 interface Media {
@@ -59,7 +58,6 @@ export default function Released() {
             key={game.name}
             role="link"
             tabIndex={0}
-            style={frameStyle(game.color)}
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
             {...activationHandlers(() => goToPage(game.route), "link")}
