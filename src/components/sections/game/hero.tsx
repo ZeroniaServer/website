@@ -4,7 +4,7 @@ import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import McmetaImg from "../../mcmeta-img";
 import PlayerHead from "../../ui/player-head";
 import { Button, ButtonLink, DisabledButton } from "../../ui/button";
-import { buttonStyle } from "../frame";
+import { buttonStyle } from "../../../lib/button-style";
 import arrowUrl from "../../../assets/sprites/arrow_down.png";
 import globeUrl from "../../../assets/sprites/globe.png";
 import hamburgerUrl from "../../../assets/sprites/hamburger.png";

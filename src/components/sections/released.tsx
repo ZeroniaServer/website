@@ -49,7 +49,7 @@ export default function Released() {
   }, [active]);
 
   return (
-    <Section id="released" pool={background} title="Games" className="released">
+    <Section id="released" pool={background} title="Games" className="released" ore={releasedData.ore}>
       <div className="released__list" onMouseLeave={() => setActive(null)}>
         {games.map((game, i) => (
           <div

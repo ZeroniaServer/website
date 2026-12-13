@@ -1,5 +1,6 @@
 {
   "name": "The Purple",
+  "ore": "purple_lapis",
   "aliases": ["purple"],
   "navbarVariant": "purple",
   "sections": [

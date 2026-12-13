@@ -9,7 +9,7 @@ export const background = DEEPSLATE;
 export default function About() {
   const body = aboutData.body as string[];
   return (
-    <Section id="about" pool={background} className="about">
+    <Section id="about" pool={background} className="about" ore={aboutData.ore}>
       <div className="about__header">
         <img className="about__icon" src={iconUrl} alt="" aria-hidden="true" />
         <h2 className="section__title about__title">

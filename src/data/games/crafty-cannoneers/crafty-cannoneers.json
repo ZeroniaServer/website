@@ -1,5 +1,6 @@
 {
   "name": "Crafty Cannoneers",
+  "ore": "gold",
   "aliases": [
     "cc"
   ],

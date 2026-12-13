@@ -14,7 +14,7 @@ import {
 } from "./navbar";
 import { type Pool, POOLS, WAVE_SHADES, seamTexture } from "../lib/pixel-texture";
 import { ButtonLink } from "./ui/button";
-import { buttonStyle } from "./sections/frame";
+import { buttonStyle } from "../lib/button-style";
 import "./footer.css";
 
 interface Social {

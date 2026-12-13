@@ -1,5 +1,6 @@
 import { type ReactNode, useMemo } from "react";
 import { type Pool, fieldTexture, seamTexture } from "../../lib/pixel-texture";
+import { useOreBackground } from "../../lib/use-ore-background";
 import CustomMarkdown from "../custom-markdown";
 import "./section.css";
 
@@ -30,16 +31,18 @@ interface SectionProps {
   title?: string;
   slug?: string;
   className?: string;
+  ore?: string | null;
   children: ReactNode;
 }
 
-export default function Section({ id, pool, title, slug, className, children }: SectionProps) {
-  const style = useMemo(() => {
+export default function Section({ id, pool, title, slug, className, ore = "diamond", children }: SectionProps) {
+  const { sectionRef, backgroundStyle } = useOreBackground(ore, pool === DEEPSLATE || pool === DEEPSLATE_LIGHT);
+  const field = useMemo(() => {
     const seed = [...id].reduce((value, char) => Math.imul(value ^ char.charCodeAt(0), 16777619), 7);
     return fieldStyle(pool, seed);
   }, [id, pool]);
   return (
-    <section id={id} className={["section", className].filter(Boolean).join(" ")} style={style}>
+    <section ref={sectionRef} id={id} className={["section", className].filter(Boolean).join(" ")} style={backgroundStyle(field)}>
       <div className="section__inner">
         {title && (
           <h2 className="section__title">

@@ -1,6 +1,9 @@
 .section {
   position: relative;
-  background-repeat: repeat;
+  background-repeat: var(--section-texture-repeat);
+  background-image: var(--section-texture);
+  background-size: var(--section-texture-size);
+  background-position: var(--section-texture-position);
   image-rendering: pixelated;
   scroll-margin-top: var(--nav-h, 64px);
   color: var(--color-text);

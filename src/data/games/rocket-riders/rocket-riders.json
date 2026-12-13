@@ -1,5 +1,6 @@
 {
   "name": "Rocket Riders",
+  "ore": "redstone",
   "aliases": [
     "rr"
   ],

@@ -82,7 +82,7 @@ export default function Team() {
   );
 
   return (
-    <Section id="team" pool={background} title="Team" className="team">
+    <Section id="team" pool={background} title="Team" className="team" ore={teamData.ore}>
       <div className="team__grid">
         {columns.map((column, i) => (
           <div className="team__column" key={i}>

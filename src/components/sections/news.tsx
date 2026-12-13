@@ -141,7 +141,7 @@ export default function News() {
   const hasMore = rest.length > visible;
 
   return (
-    <Section id="news" pool={background} className="news">
+    <Section id="news" pool={background} className="news" ore={newsData.ore}>
       <article className="news__featured">
         {youtubeId(featured.youtube) ? (
           <NewsMedia item={featured} featured />

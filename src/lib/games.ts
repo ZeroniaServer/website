@@ -7,6 +7,7 @@ export interface GameSection {
 
 export interface GameData {
   name: string;
+  ore?: string | null;
   aliases?: string[];
   navbarVariant?: string | string[];
   sections: GameSection[];

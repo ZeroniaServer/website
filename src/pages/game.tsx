@@ -88,6 +88,7 @@ export default function GamePage({ slug }: { slug: string }) {
             <Section
               id={`${type}-${i}`}
               pool={pools[i]}
+              ore={game.ore}
               title={ownsHeader ? undefined : title}
               slug={slug}
               className={`game__section game__section--${type}`}
