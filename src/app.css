@@ -11,6 +11,7 @@
   --color-muted: #b8b8c0;
   --font-body: "Minecraft", monospace;
   --surface-overlay: rgba(0, 0, 0, 0.35);
+  --input-inset: inset -2px -2px 0 rgba(255, 255, 255, 0.1);
   --text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
 
   /* --- Gray button palette (Minecraft-style bevel) --- */
@@ -77,20 +78,24 @@ input[type="checkbox"] {
   margin: 0;
   appearance: none;
   -webkit-appearance: none;
-  background: var(--color-gray-dark);
-  border: 2px solid var(--color-gray);
-  border-radius: 0;
+  background: var(--color-surface);
+  border: 2px solid var(--color-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--input-inset);
   cursor: pointer;
 }
 
 input[type="checkbox"]:checked {
   background: var(--color-green);
-  border-color: var(--color-gray);
 }
 
+input[type="checkbox"]:hover,
 input[type="checkbox"]:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
+  border-color: var(--color-text);
+}
+
+input[type="checkbox"]:focus {
+  outline: none;
 }
 
 /* --- Default site button --- */
