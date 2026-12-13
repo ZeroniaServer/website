@@ -354,61 +354,36 @@
   pointer-events: none;
 }
 
-.ff-run-breakdown__history {
+.ff-run-history__filter {
   position: relative;
   z-index: 30;
 }
 
-.ff-run-breakdown__history summary {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .45rem .65rem;
-  color: #fff;
-  cursor: pointer;
-  list-style: none;
-  background: #4a4a50;
-  border: 2px solid #85858b;
-  box-shadow: 2px 2px 0 #1b1b1f;
-  font-family: var(--font-body);
-}
-
-.ff-run-breakdown__history summary::-webkit-details-marker {
-  display: none;
-}
-
-.ff-run-breakdown__history summary img {
-  width: .65rem;
-  image-rendering: pixelated;
-}
-
-.ff-run-breakdown__history[open] summary img {
-  transform: rotate(180deg);
-}
-
-.ff-run-breakdown__history > div {
-  position: absolute;
-  z-index: 31;
-  top: 2.35rem;
-  right: 0;
+.ui-filter > .ff-run-history__filter-menu {
   width: 17rem;
+  border-top: 2px solid var(--color-bg);
   max-height: calc(6 * 2.4rem + .7rem);
   overflow-y: auto;
   overflow-x: hidden;
-  padding: .35rem;
-  background: #25252a;
-  border: 2px solid #747478;
-  box-shadow: 3px 3px 0 #171719;
 }
 
-.ff-run-breakdown__history > div.is-hatted {
-  max-height: calc(6 * 2.4rem + 1.55rem);
-  padding-top: 1.2rem;
+.ff-run-history__filter-toggle[aria-expanded="true"] {
+  z-index: 6;
 }
 
-.ff-run-breakdown__history button {
+.ff-run-history__list.is-hatted {
+  padding-top: .85rem;
+}
+
+.ff-run-history__row {
   display: flex;
-  width: 100%;
+  align-items: center;
+}
+
+.ff-run-history__select {
+  display: flex;
+  flex: 1;
+  min-width: 0;
   min-height: 2.4rem;
   gap: .35rem;
   align-items: center;
@@ -421,18 +396,21 @@
   cursor: pointer;
 }
 
-.ff-run-breakdown__history button:hover {
-  background: #4b4b52;
+.ff-run-history__row:hover,
+.ff-run-history__row:focus-within {
+  background: var(--surface-overlay);
 }
 
-.ff-run-breakdown__history b {
-  margin-left: auto;
-  padding: .05rem .35rem;
-  color: #fff;
+.ff-run-history__remove {
+  padding: .25rem .5rem;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
   font-size: 1.15rem;
+  cursor: pointer;
 }
 
-.ff-run-breakdown__history b:hover {
+.ff-run-history__remove:hover {
   color: #ff6868;
 }
 
@@ -868,7 +846,7 @@
     font-size: 1.25rem;
   }
 
-  .ff-run-breakdown__history {
+  .ff-run-history__filter {
     display: none;
   }
 

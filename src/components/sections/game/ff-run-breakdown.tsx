@@ -4,14 +4,13 @@ import {
   type ReactNode,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { gameAsset } from "../../../lib/games";
 import McmetaImg from "../../mcmeta-img";
 import PlayerHead from "../../ui/player-head";
 import Checkbox from "../../ui/checkbox";
-import arrowUrl from "../../../assets/sprites/arrow_down.png";
+import DropdownMenu from "../../ui/dropdown-menu";
 import trophyUrl from "../../../assets/games/fossil-frights/run_breakdown/trophy.png";
 import {
   formatTicks,
@@ -191,7 +190,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
   const [tip, setTip] = useState<Tip | null>(null);
   const [verticalView, setVerticalView] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0, width: 0 });
-  const historyRef = useRef<HTMLDetailsElement>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const orderedHistory = useMemo(
     () => [...history].sort((a, b) => b.cachedAt - a.cachedAt),
     [history],
@@ -221,15 +220,6 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
     setHistory(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
-
-  useEffect(() => {
-    const close = (event: globalThis.PointerEvent) => {
-      if (historyRef.current && !historyRef.current.contains(event.target as Node))
-        historyRef.current.open = false;
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, []);
 
   useEffect(() => {
     if (!run || !initialToken || activeToken !== initialToken) return;
@@ -355,7 +345,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
       `/fossil-frights/run=${encodeURIComponent(next)}${window.location.search}${window.location.hash}`,
     );
     setToken(next);
-    if (historyRef.current) historyRef.current.open = false;
+    setHistoryOpen(false);
   };
   const removeRun = (event: MouseEvent, value: string) => {
     event.preventDefault();
@@ -381,16 +371,13 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
             <span>{run.username}</span>
           </div>
           {history.length > 0 && (
-            <details ref={historyRef} className="ff-run-breakdown__history">
-              <summary>
-                Previous Runs
-                <img src={arrowUrl} alt="" />
-              </summary>
-              <div className={hasFrightmasHistory ? "is-hatted" : ""}>
+            <DropdownMenu classPrefix="ff-run-history" label="Previous Runs" open={historyOpen} onOpenChange={setHistoryOpen}>
+              <div className={`ff-run-history__list${hasFrightmasHistory ? " is-hatted" : ""}`}>
                 {orderedHistory.map((entry) => {
                   const item = parseRun(entry.token);
                   return (
-                    <button key={entry.token} onClick={() => chooseRun(entry.token)}>
+                    <div className="ff-run-history__row" key={entry.token}>
+                    <button type="button" className="ff-run-history__select" onClick={() => chooseRun(entry.token)}>
                       <PlayerAvatar
                         username={item.username}
                         size="1.5rem"
@@ -401,12 +388,13 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                         {item.result?.name ?? "In progress"} ·{" "}
                         {formatTicks(item.result?.ticks ?? 0)}
                       </span>
-                      <b onClick={(event) => removeRun(event, entry.token)}>×</b>
                     </button>
+                    <button type="button" className="ff-run-history__remove" aria-label={`Remove ${item.username}'s run`} onClick={(event) => removeRun(event, entry.token)}>×</button>
+                    </div>
                   );
                 })}
               </div>
-            </details>
+            </DropdownMenu>
           )}
         </div>
         <div className="ff-run-breakdown__scroll">
