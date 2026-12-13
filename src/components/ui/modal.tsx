@@ -65,12 +65,7 @@ export default function Modal({
   if (open) contentRef.current = children;
 
   useEffect(() => {
-    if (open) {
-      setPresent(true);
-      return;
-    }
-    const timeout = window.setTimeout(() => setPresent(false), 150);
-    return () => window.clearTimeout(timeout);
+    if (open) setPresent(true);
   }, [open]);
 
   useEscape(open, onClose);
@@ -86,7 +81,13 @@ export default function Modal({
   }, [displayed]);
   if (!displayed) return null;
   return createPortal(
-    <div className={`modal modal--${variant} ${open ? "modal--entering" : "modal--leaving"}`} onClick={open ? onClose : undefined}>
+    <div
+      className={`modal modal--${variant} ${open ? "modal--entering" : "modal--leaving"}`}
+      onClick={open ? onClose : undefined}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && event.animationName === "modal-leave" && !open) setPresent(false);
+      }}
+    >
       <ModalPanel {...props} variant={variant} onClose={onClose}>
         {contentRef.current}
       </ModalPanel>
