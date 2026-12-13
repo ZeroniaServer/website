@@ -129,7 +129,7 @@ strong.custom-markdown__format {
 .custom-markdown code,
 .custom-markdown pre {
   font-family: monospace;
-  font-size: 1em;
+  font-size: 0.85em;
   text-shadow: none;
 }
 
@@ -147,6 +147,7 @@ strong.custom-markdown__format {
 }
 
 .custom-markdown pre code {
+  font-size: 1em;
   padding: 0;
   background: none;
 }
