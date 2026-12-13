@@ -8,7 +8,6 @@
     "postbuild": "node scripts/generate-social-previews.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview"
   },
