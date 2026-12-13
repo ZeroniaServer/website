@@ -60,14 +60,10 @@ video.hero__bg {
 }
 
 .hero__version-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.5rem;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 1.75rem;
   line-height: 1;
-  color: var(--color-muted);
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-gray);
 }
 
 .hero__desc {
