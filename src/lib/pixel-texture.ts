@@ -84,6 +84,43 @@ export function noise(col: number, row: number, seed: number): number {
   return top + (c + (d - c) * fx - top) * fy;
 }
 
+export function waveOffset(column: number, time: number, amplitude: number, frequency: number, speed: number) {
+  const drift = noise(column * 0.7, time * 0.0002, 83) - 0.5;
+  const tide = 0.8 * Math.sin(time * speed * 0.3);
+  return amplitude * (
+    tide +
+    Math.sin(column * frequency) * (1.05 + 0.2 * Math.sin(time * speed * 0.65)) +
+    0.5 * Math.sin(column * frequency * 1.63) * (0.8 + 0.2 * Math.cos(time * speed * 0.43)) +
+    0.7 * drift
+  );
+}
+
+export function paintWaterColumn(
+  context: CanvasRenderingContext2D,
+  column: number,
+  rows: number,
+  surface: number,
+  shades: string[],
+  foam: boolean,
+) {
+  let previous = Math.max(0, Math.ceil(surface));
+  const last = shades.length - 1;
+  for (let index = 0; index <= last; index++) {
+    const end = index === last ? rows : Math.ceil(surface + index + 1);
+    const next = Math.min(rows, Math.max(previous, end));
+    if (next > previous) {
+      context.fillStyle = shades[index];
+      context.fillRect(column, previous, 1, next - previous);
+    }
+    previous = next;
+  }
+  const foamRow = Math.round(surface);
+  if (foam && foamRow >= 0 && foamRow < rows) {
+    context.fillStyle = shades[0];
+    context.fillRect(column, foamRow, 1, 1);
+  }
+}
+
 export function seamTexture(
   a: Pool,
   b: Pool,

@@ -10,7 +10,7 @@ import arrowUrl from "../assets/sprites/arrow_down.png";
 import navData from "../data/navbar/navbar.json";
 import { currentSlug, goToPage, scrollToId } from "../lib/router";
 import { getGame, getTournament } from "../lib/games";
-import { type Pool, POOLS, WAVE_SHADES, noise, pick, fieldTexture } from "../lib/pixel-texture";
+import { type Pool, POOLS, WAVE_SHADES, noise, pick, fieldTexture, paintWaterColumn, waveOffset } from "../lib/pixel-texture";
 import { Button } from "./ui/button";
 import "./navbar.css";
 
@@ -45,7 +45,6 @@ export const ROWS = 8;
 interface WaveConfig {
   shades: string[]; // Surface to deep
   peakRows: number; // Height at hover center
-  edgeRows: number; // Height at hover edges
   amp: number; // Wobble, in rows
   speed: number;
   freq: number; // Radians per column
@@ -138,7 +137,6 @@ const VARIANTS: Record<string, Variant> = {
     wave: {
       shades: WAVE_SHADES,
       peakRows: 7,
-      edgeRows: 2,
       amp: 0.9,
       speed: 0.004,
       freq: 0.22,
@@ -257,6 +255,8 @@ export default function Navbar() {
   const waveOpen = useRef(false);
   const waveLevel = useRef<number[]>([]);
   const waveStart = useRef(0);
+  const waveLastFrame = useRef(0);
+  const wavePaint = useRef<{ grid: Grid; colors: Int8Array } | null>(null);
   const gridDataRef = useRef<Grid | null>(null);
   gridDataRef.current = grid;
 
@@ -408,10 +408,6 @@ export default function Navbar() {
 
 
   // Wave animation
-  const wobbleAt = (w: WaveConfig, col: number, t: number) =>
-    w.amp * Math.sin(col * w.freq + t * w.speed) +
-    0.5 * w.amp * Math.sin(col * w.freq * 2 - t * w.speed * 1.7);
-
   const FALLOFF = 18;
 
   const aimWave = (range: [number, number] | null, isDropdown: boolean) => {
@@ -420,6 +416,7 @@ export default function Navbar() {
     waveOpen.current = isDropdown && !!range;
     if (!waveRAF.current) {
       waveStart.current = performance.now();
+      waveLastFrame.current = waveStart.current;
       waveRAF.current = requestAnimationFrame(waveFrame);
     }
   };
@@ -433,6 +430,8 @@ export default function Navbar() {
       return;
     }
     const t = now - waveStart.current;
+    const easing = 1 - Math.exp(-Math.min(now - waveLastFrame.current, 64) / 100);
+    waveLastFrame.current = now;
     const tgt = waveTarget.current;
     const last = w.shades.length - 1;
     const cols = grid.cols;
@@ -451,7 +450,7 @@ export default function Navbar() {
         const d = Math.abs(col - tmid) / (thalf + FALLOFF);
         if (d < 1) target = 0.5 + 0.5 * Math.cos(Math.PI * d);
       }
-      level[col] += (target - level[col]) * 0.15;
+      level[col] += (target - level[col]) * easing;
       if (level[col] > maxLevel) maxLevel = level[col];
     }
 
@@ -475,45 +474,24 @@ export default function Navbar() {
       canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    const surface = (col: number) => {
-      const hf = level[col];
-      return sandTop * (1 - hf) - peakLift * hf + wobbleAt(w, col, t);
-    };
+    if (wavePaint.current?.grid !== grid) {
+      wavePaint.current = { grid, colors: new Int8Array(ROWS * cols).fill(-2) };
+    }
+    const colors = wavePaint.current.colors;
 
     for (let col = 0; col < cols; col++) {
-      const s = surface(col);
+      const height = level[col];
+      const s = sandTop * (1 - height) - peakLift * height + waveOffset(col, t, w.amp, w.freq, w.speed);
       for (let row = 0; row < ROWS; row++) {
         const i = row * cols + col;
         const depth = row - ROWS - s;
-        if (depth > 0) setCell(g, i, w.shades[Math.min(last, Math.floor(depth))]);
-        else setCell(g, i, grid.normal[i]);
-      }
-    }
-
-    if (ctx) {
-      for (let col = 0; col < cols; col++) {
-        const s = surface(col);
-        let prev = Math.max(0, Math.ceil(s));
-        for (let k = 0; k <= last; k++) {
-          const raw = k === last ? prows : Math.ceil(s + k + 1);
-          const next = Math.min(prows, Math.max(prev, raw));
-          if (next > prev) {
-            ctx.fillStyle = w.shades[k];
-            ctx.fillRect(col, prev, 1, next - prev);
-          }
-          prev = next;
-        }
-        if (s > 0.5) {
-          const foam =
-            Math.sin(col * w.freq * 0.9 - t * w.speed * 2.4) +
-            Math.sin(col * w.freq * 2.3 + t * w.speed * 1.1);
-          const fy = Math.round(s);
-          if (foam > 1.15 && fy >= 0 && fy < prows) {
-            ctx.fillStyle = w.shades[0];
-            ctx.fillRect(col, fy, 1, 1);
-          }
+        const color = depth > 0 ? Math.min(last, Math.floor(depth)) : -1;
+        if (colors[i] !== color) {
+          colors[i] = color;
+          setCell(g, i, color < 0 ? grid.normal[i] : w.shades[color]);
         }
       }
+      if (ctx) paintWaterColumn(ctx, col, prows, s, w.shades, s > 0.5 && noise(col * 0.8, t * 0.0004, 97) > 0.62);
     }
 
     if (tgt || maxLevel > 0.01) {

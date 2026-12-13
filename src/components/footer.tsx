@@ -12,7 +12,7 @@ import {
   makeTexture,
   surfaceTexture,
 } from "./navbar";
-import { type Pool, POOLS, WAVE_SHADES, seamTexture } from "../lib/pixel-texture";
+import { type Pool, POOLS, WAVE_SHADES, noise, paintWaterColumn, seamTexture, waveOffset } from "../lib/pixel-texture";
 import { ButtonLink } from "./ui/button";
 import { buttonStyle } from "../lib/button-style";
 import "./footer.css";
@@ -78,7 +78,6 @@ export default function Footer() {
     if (!body || !canvas || !ctx) return;
     let raf = 0;
     const t0 = performance.now();
-    const last = WAVE_SHADES.length - 1;
     const draw = (now: number) => {
       const t = now - t0;
       const rect = body.getBoundingClientRect();
@@ -91,28 +90,9 @@ export default function Footer() {
       ctx.clearRect(0, 0, cols, rows);
       const sandTop = rows * 0.05;
       for (let col = 0; col < cols; col++) {
-        const wob =
-          W_AMP * Math.sin(col * W_FREQ + t * W_SPEED) +
-          0.5 * W_AMP * Math.sin(col * W_FREQ * 2 - t * W_SPEED * 1.7);
-        const s = sandTop + wob;
-        let prev = Math.max(0, Math.ceil(s));
-        for (let k = 0; k <= last; k++) {
-          const raw = k === last ? rows : Math.ceil(s + k + 1);
-          const next = Math.min(rows, Math.max(prev, raw));
-          if (next > prev) {
-            ctx.fillStyle = WAVE_SHADES[k];
-            ctx.fillRect(col, prev, 1, next - prev);
-          }
-          prev = next;
-        }
-        const foam =
-          Math.sin(col * W_FREQ * 0.9 - t * W_SPEED * 2.4) +
-          Math.sin(col * W_FREQ * 2.3 + t * W_SPEED * 1.1);
-        const fy = Math.round(s);
-        if (foam > 1.15 && fy >= 0 && fy < rows) {
-          ctx.fillStyle = WAVE_SHADES[0];
-          ctx.fillRect(col, fy, 1, 1);
-        }
+        const s = sandTop + waveOffset(col, t, W_AMP, W_FREQ, W_SPEED);
+        const foam = noise(col * 0.8, t * 0.0004, 97) > 0.62;
+        paintWaterColumn(ctx, col, rows, s, WAVE_SHADES, foam);
       }
       raf = requestAnimationFrame(draw);
     };
