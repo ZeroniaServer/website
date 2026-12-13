@@ -92,10 +92,11 @@ export function seamTexture(
   width: number,
   choiceSeed: number,
   colorSeed: number,
+  scale = 1,
 ): string {
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = 1;
+  canvas.width = width * scale;
+  canvas.height = scale;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
   for (let x = 0; x < width; x++) {
@@ -103,20 +104,20 @@ export function seamTexture(
       noise(x, 0, choiceSeed) < 0.5
         ? pick(a, noise(x, 0, colorSeed))
         : pick(b, noise(x, 0, colorSeed));
-    ctx.fillRect(x, 0, 1, 1);
+    ctx.fillRect(x * scale, 0, scale, scale);
   }
   return `url(${canvas.toDataURL()})`;
 }
 
-export function fieldTexture(pool: Pool, size: number, seed: number): string {
+export function fieldTexture(pool: Pool, size: number, seed: number, scale = 1): string {
   const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
+  canvas.width = canvas.height = size * scale;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       ctx.fillStyle = pick(pool, noise(x, y, seed));
-      ctx.fillRect(x, y, 1, 1);
+      ctx.fillRect(x * scale, y * scale, scale, scale);
     }
   }
   return `url(${canvas.toDataURL()})`;

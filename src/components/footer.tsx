@@ -65,7 +65,7 @@ const iconUrl = (name: string) => findAsset(ICONS, name);
 function texStyle(pool: Pool) {
   return {
     backgroundColor: pool[0].color,
-    backgroundImage: makeTexture(pool),
+    backgroundImage: makeTexture(pool, CELL),
     backgroundSize: `${TEX * CELL}px ${TEX * CELL}px`,
   };
 }
@@ -139,7 +139,7 @@ export default function Footer() {
         className="footer__top"
         style={{
           height: `${ROWS * CELL}px`,
-          backgroundImage: surfaceTexture(VARIANT_NAME),
+          backgroundImage: surfaceTexture(VARIANT_NAME, CELL),
           backgroundSize: `${TEX * CELL}px ${ROWS * CELL}px`,
         }}
       >
@@ -169,7 +169,7 @@ export default function Footer() {
         aria-hidden="true"
         style={{
           height: `${CELL}px`,
-          backgroundImage: seamTexture(...(SEAM[VARIANT_NAME] ?? SEAM.grass), TEX, 51, 53),
+          backgroundImage: seamTexture(...(SEAM[VARIANT_NAME] ?? SEAM.grass), TEX, 51, 53, CELL),
           backgroundSize: `${TEX * CELL}px ${CELL}px`,
         }}
       />

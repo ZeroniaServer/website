@@ -197,22 +197,22 @@ const LOGOS = import.meta.glob("../assets/logo/*.png", {
 const resolveLogo = (name: string) => findAsset(LOGOS, name);
 
 export const TEX = 32; // texture tile size, in cells
-export function makeTexture(pool: Pool): string {
-  return fieldTexture(pool, TEX, 5);
+export function makeTexture(pool: Pool, scale = 1): string {
+  return fieldTexture(pool, TEX, 5, scale);
 }
 
 // idle surface as a ROWS-tall texture, used for the footer's top strip
-export function surfaceTexture(name: string): string {
+export function surfaceTexture(name: string, scale = 1): string {
   const v = VARIANTS[name] ?? VARIANTS.grass;
   const canvas = document.createElement("canvas");
-  canvas.width = TEX;
-  canvas.height = ROWS;
+  canvas.width = TEX * scale;
+  canvas.height = ROWS * scale;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
   for (let row = 0; row < ROWS; row++)
     for (let x = 0; x < TEX; x++) {
       ctx.fillStyle = v.surface(row, noise(x, row, 11), noise(x, row, 23));
-      ctx.fillRect(x, row, 1, 1);
+      ctx.fillRect(x * scale, row * scale, scale, scale);
     }
   return `url(${canvas.toDataURL()})`;
 }

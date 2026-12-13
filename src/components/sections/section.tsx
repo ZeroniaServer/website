@@ -9,7 +9,7 @@ const FIELD = 48;
 export function fieldStyle(pool: Pool) {
   return {
     backgroundColor: pool[0].color,
-    backgroundImage: fieldTexture(pool, FIELD, 7),
+    backgroundImage: fieldTexture(pool, FIELD, 7, CELL),
     backgroundSize: `${FIELD * CELL}px ${FIELD * CELL}px`,
   };
 }
@@ -53,7 +53,7 @@ export function Seam({ above, below }: { above: Pool; below: Pool }) {
   const style = useMemo(
     () => ({
       height: `${CELL}px`,
-      backgroundImage: seamTexture(above, below, FIELD, 61, 63),
+      backgroundImage: seamTexture(above, below, FIELD, 61, 63, CELL),
       backgroundSize: `${FIELD * CELL}px ${CELL}px`,
     }),
     [above, below],
