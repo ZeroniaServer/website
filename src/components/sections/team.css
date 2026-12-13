@@ -12,12 +12,18 @@
 }
 
 .team__card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background: rgba(0, 0, 0, 0.22);
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
+  background: var(--panel-surface);
+}
+
+.team__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--frame-width) solid var(--panel-border);
+  pointer-events: none;
 }
 
 .team__card-head {
@@ -28,7 +34,8 @@
   gap: 0.5rem;
   width: 100%;
   padding: 0.6rem 0.8rem;
-  background: rgba(0, 0, 0, 0.3);
+  background: transparent;
+  border-bottom: var(--frame-width) solid var(--panel-border);
   cursor: default;
 }
 
@@ -91,9 +98,6 @@
   height: 2rem;
   flex-shrink: 0;
   image-rendering: pixelated;
-  box-shadow:
-    inset 2px 2px 0 var(--bevel-light),
-    inset -2px -2px 0 var(--bevel-dark);
 }
 
 .team__name {

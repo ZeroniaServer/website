@@ -11,6 +11,8 @@
   --color-muted: #b8b8c0;
   --font-body: "Minecraft", monospace;
   --surface-overlay: rgba(0, 0, 0, 0.35);
+  --panel-surface: rgba(0, 0, 0, 0.33);
+  --panel-border: rgba(255, 255, 255, 0.12);
   --input-inset: inset -2px -2px 0 rgba(255, 255, 255, 0.1);
   --text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
 

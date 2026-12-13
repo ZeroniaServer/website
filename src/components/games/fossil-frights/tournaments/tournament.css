@@ -1,5 +1,5 @@
 .tournament {
-  --tournament-glass: rgba(0, 0, 0, 0.33);
+  --tournament-glass: var(--panel-surface);
   --tournament-grid-width: 1290px;
 
   min-height: 80vh;
@@ -27,7 +27,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  border: var(--frame-width) solid rgba(255, 255, 255, 0.12);
+  border: var(--frame-width) solid var(--panel-border);
   content: "";
   pointer-events: none;
 }
