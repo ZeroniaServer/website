@@ -7,11 +7,6 @@
 .gallery__item {
   margin: 0;
   background: var(--surface-overlay);
-  transition: scale 50ms ease-in;
-  box-shadow: 3px 3px .5rem #000000;
-}
-.gallery__item:hover {
-  scale: 102%;
 }
 
 .gallery__media {
@@ -30,6 +25,24 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: filter 0.15s ease;
+}
+
+.gallery__media:hover img,
+.gallery__media:hover canvas {
+  filter: brightness(1.2);
+}
+
+.gallery__media:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__media img,
+  .gallery__media canvas {
+    transition: none;
+  }
 }
 
 .gallery__caption {
@@ -37,6 +50,13 @@
   font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--color-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gallery__item:hover .gallery__caption,
+.gallery__item:has(.gallery__media:focus-visible) .gallery__caption {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
 }
 
 .gallery__modal-panel > img,
