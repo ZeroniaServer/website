@@ -101,12 +101,6 @@
   justify-self: end;
 }
 
-.versions__dl--available {
-  --btn-bg: var(--color-green-dark);
-  --btn-bg-hover: var(--color-green);
-  --btn-bg-active: var(--color-green-dark);
-}
-
 .versions__dl--archived {
   --btn-bg: var(--color-gray-dark);
   --btn-bg-hover: var(--color-gray);

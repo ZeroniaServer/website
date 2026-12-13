@@ -19,12 +19,6 @@
   object-fit: contain;
 }
 
-.seasonal__download {
-  --btn-bg: var(--color-green-dark);
-  --btn-bg-hover: var(--color-green);
-  --btn-bg-active: var(--color-green-dark);
-}
-
 @media (max-width: 40rem) {
   .seasonal__download {
     display: none;

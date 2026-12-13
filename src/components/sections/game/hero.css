@@ -86,12 +86,6 @@ video.hero__bg {
   gap: 0.6rem;
 }
 
-.hero__download {
-  --btn-bg: var(--color-green-dark);
-  --btn-bg-hover: var(--color-green);
-  --btn-bg-active: var(--color-green-dark);
-}
-
 .hero__download-icon {
   width: 0.8rem;
   image-rendering: pixelated;

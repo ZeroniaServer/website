@@ -1,6 +1,7 @@
 :root {
   --color-green: #3fb950;
   --color-green-dark: #2a8a38;
+  --color-green-shadow: #1d6127;
   --color-red: #e5484d;
   --color-red-dark: #b53338;
 
@@ -92,8 +93,9 @@ input[type="checkbox"]:focus-visible {
   outline-offset: 2px;
 }
 
-/* --- Default site button: gray Minecraft-style pixel bevel --- */
+/* --- Default site button --- */
 .mc-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -102,31 +104,47 @@ input[type="checkbox"]:focus-visible {
   letter-spacing: 0.02em;
   color: var(--color-text);
   background: var(--btn-bg, var(--color-gray));
-  border: none;
+  border: 2px solid var(--color-bg);
   border-radius: var(--radius);
-  padding: 0.5rem 0.9rem;
+  padding: 0.6875rem 0.8125rem;
   cursor: pointer;
   text-decoration: none;
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
+  box-shadow: inset 0 -6px 0 var(--btn-bg-active, var(--color-gray-dark));
   transition: background 0.1s ease;
+}
+
+.mc-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 6px;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.1);
+  pointer-events: none;
 }
 
 .mc-button:hover {
   background: var(--btn-bg-hover, var(--color-gray-hover));
 }
+.mc-button:hover::before {
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.2);
+}
 .mc-button:active {
-  background: var(--btn-bg-active, var(--color-gray-dark));
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-dark),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-light);
+  border-color: var(--color-text);
 }
 
 .mc-button--disabled {
   opacity: 0.5;
   cursor: default;
   pointer-events: none;
+}
+
+.hero__download,
+.versions__dl--available,
+.seasonal__download {
+  --btn-bg: var(--color-green-dark);
+  --btn-bg-hover: var(--color-green);
+  --btn-bg-active: var(--color-green-shadow);
 }
 
 /* --- Beveled frame with square pixel corners (no border miter diagonals) --- */
