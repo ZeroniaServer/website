@@ -13,6 +13,8 @@ import {
   surfaceTexture,
 } from "./navbar";
 import { type Pool, POOLS, WAVE_SHADES, seamTexture } from "../lib/pixel-texture";
+import { ButtonLink } from "./ui/button";
+import { buttonStyle } from "./sections/frame";
 import "./footer.css";
 
 interface Social {
@@ -143,21 +145,21 @@ export default function Footer() {
       >
         <div className="footer__socials">
           {socials.map((s) => (
-            <a
+            <ButtonLink
               className="footer__social"
               key={s.name}
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.name}
-              style={{ background: s.color }}
+              style={buttonStyle(s.color)}
             >
               <img
                 src={iconUrl(s.icon)}
                 alt={s.name}
                 style={s.white ? { filter: "brightness(0) invert(1)" } : undefined}
               />
-            </a>
+            </ButtonLink>
           ))}
         </div>
       </div>

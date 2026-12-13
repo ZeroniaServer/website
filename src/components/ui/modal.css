@@ -40,21 +40,4 @@
   font-size: 1.2rem;
   line-height: 1;
   color: var(--color-text);
-  background: var(--color-gray);
-  border: none;
-  cursor: pointer;
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
-}
-
-.modal__close:hover {
-  background: var(--color-gray-hover);
-}
-
-.modal__close--news:active {
-  background: var(--color-gray-dark);
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-dark),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-light);
 }

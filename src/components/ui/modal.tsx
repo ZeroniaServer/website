@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useEscape } from "../../lib/use-escape";
+import { Button } from "./button";
 import "./modal.css";
 
 interface ModalProps {
@@ -32,14 +33,14 @@ export function ModalPanel({
       aria-labelledby={labelledBy}
       onClick={(event) => event.stopPropagation()}
     >
-      <button
+      <Button
         type="button"
         className={`modal__close modal__close--${variant}`}
         aria-label={closeLabel}
         onClick={onClose}
       >
         ×
-      </button>
+      </Button>
       {children}
     </div>
   );

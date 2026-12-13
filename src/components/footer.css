@@ -36,26 +36,6 @@
   padding: 0.6rem;
   border-radius: var(--radius);
   cursor: pointer;
-  /* pixel bevel with per-social background colours */
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
-  transition: box-shadow 0.1s ease;
-}
-
-/* hover darkens the button, press inverts the bevel and darkens it further */
-.footer__social:hover {
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark),
-    inset 0 0 0 100px rgba(0, 0, 0, 0.16);
-}
-
-.footer__social:active {
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-dark),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-light),
-    inset 0 0 0 100px rgba(0, 0, 0, 0.28);
 }
 
 .footer__social img {
