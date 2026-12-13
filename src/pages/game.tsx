@@ -6,6 +6,7 @@ import { SECTIONS } from "../components/sections/game/registry";
 import Missing from "../components/sections/game/missing";
 import { getGame } from "../lib/games";
 import CustomMarkdown, { markdownToText } from "../components/custom-markdown";
+import "../components/ui/game-page.css";
 import "./game.css";
 
 const NAMES: Record<string, string> = {};

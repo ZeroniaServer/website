@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./app.css";
+import "./components/ui/controls.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import HomePage from "./pages/home";

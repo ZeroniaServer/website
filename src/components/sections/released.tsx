@@ -1,3 +1,5 @@
+import { findAsset } from "../../lib/assets";
+import { activationHandlers } from "../../lib/activation";
 import { useEffect, useRef, useState } from "react";
 import { type Pool } from "../navbar";
 import { goToPage } from "../../lib/router";
@@ -29,8 +31,7 @@ const ASSETS = import.meta.glob("../../assets/released/*", {
   query: "?url",
   import: "default",
 }) as Record<string, string>;
-const assetUrl = (name: string) =>
-  Object.entries(ASSETS).find(([p]) => p.endsWith(`/${name}`))?.[1] ?? "";
+const assetUrl = (name: string) => findAsset(ASSETS, name);
 
 export default function Released() {
   const games = releasedData.games as unknown as Game[];
@@ -61,14 +62,7 @@ export default function Released() {
             style={frameStyle(game.color)}
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
-            onClick={(event) => {
-              if ((event.target as HTMLElement).closest("a")) return;
-              goToPage(game.route);
-            }}
-            onKeyDown={(event) => {
-              if ((event.target as HTMLElement).closest("a") || event.key !== "Enter") return;
-              goToPage(game.route);
-            }}
+            {...activationHandlers(() => goToPage(game.route), "link")}
           >
             <div className="released__media">
               {game.media.type === "video" ? (

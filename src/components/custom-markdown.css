@@ -1,5 +1,5 @@
 .custom-markdown {
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--color-text);
@@ -107,14 +107,14 @@
 
 .custom-markdown :not(pre) > code {
   padding: 0.1em 0.3em;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--surface-overlay);
 }
 
 .custom-markdown pre {
   overflow-x: auto;
   margin: 0 0 1rem;
   padding: 0.8rem;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--surface-overlay);
   white-space: pre;
 }
 

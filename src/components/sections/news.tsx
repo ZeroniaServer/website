@@ -1,6 +1,9 @@
+import { findAsset } from "../../lib/assets";
+import { activationHandlers } from "../../lib/activation";
 import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
-import { useEscape } from "../../lib/use-escape";
+import Modal from "../ui/modal";
+import { Button, ButtonLink } from "../ui/button";
+import { youtubeId } from "../../lib/youtube";
 import { type Pool } from "../navbar";
 import CustomMarkdown, { markdownToText } from "../custom-markdown";
 import newsData from "../../data/news/news.json";
@@ -45,9 +48,7 @@ const isPublished = (item: NewsItem, now: number) => {
   const schedule = item.date.trim();
   if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/.test(schedule)) return false;
 
-  const releaseAt = schedule.includes("T")
-    ? schedule.padEnd(19, ":00")
-    : `${schedule}T00:00:00`;
+  const releaseAt = schedule.includes("T") ? schedule.padEnd(19, ":00") : `${schedule}T00:00:00`;
   return easternDateTime(now) >= releaseAt;
 };
 
@@ -56,11 +57,7 @@ const IMAGES = import.meta.glob("../../assets/news/*", {
   query: "?url",
   import: "default",
 }) as Record<string, string>;
-const imageUrl = (name: string) =>
-  Object.entries(IMAGES).find(([p]) => p.endsWith(`/${name}`))?.[1] ?? "";
-
-const youtubeId = (url?: string) =>
-  url?.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1];
+const imageUrl = (name: string) => findAsset(IMAGES, name);
 
 const mediaUrl = (item: NewsItem) =>
   youtubeId(item.youtube)
@@ -81,7 +78,9 @@ function youtubeFrame(item: NewsItem) {
 
 function NewsMedia({ item, featured = false }: { item: NewsItem; featured?: boolean }) {
   if (featured && youtubeId(item.youtube)) {
-    return <div className="news__featured-media news__featured-media--video">{youtubeFrame(item)}</div>;
+    return (
+      <div className="news__featured-media news__featured-media--video">{youtubeFrame(item)}</div>
+    );
   }
   return (
     <button
@@ -108,9 +107,9 @@ function NewsDescription({ item }: { item: NewsItem }) {
         <CustomMarkdown text={item.description} resolveAsset={imageUrl} inline />
       </p>
       {item.button && (
-        <a className="mc-button news__button" href={item.button.href}>
+        <ButtonLink className="news__button" href={item.button.href}>
           <CustomMarkdown text={item.button.label} resolveAsset={imageUrl} inline />
-        </a>
+        </ButtonLink>
       )}
     </>
   );
@@ -137,8 +136,6 @@ export default function News() {
     return () => window.clearInterval(interval);
   }, []);
 
-  useEscape(!!active, () => setActive(null));
-
   if (!featured) return null;
 
   const shown = rest.slice(0, visible);
@@ -160,7 +157,9 @@ export default function News() {
         )}
         <div className="news__featured-meta">
           <h3 className="news__title">
-            <span><CustomMarkdown text={featured.title} resolveAsset={imageUrl} inline /></span>
+            <span>
+              <CustomMarkdown text={featured.title} resolveAsset={imageUrl} inline />
+            </span>
             <span className="news__date">{formatDate(featured.date)}</span>
           </h3>
           <NewsDescription item={featured} />
@@ -177,16 +176,7 @@ export default function News() {
                   className="news__card"
                   role="button"
                   tabIndex={0}
-                  onClick={(event) => {
-                    if ((event.target as HTMLElement).closest("a")) return;
-                    setActive(item);
-                  }}
-                  onKeyDown={(event) => {
-                    if ((event.target as HTMLElement).closest("a")) return;
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    event.preventDefault();
-                    setActive(item);
-                  }}
+                  {...activationHandlers(() => setActive(item))}
                 >
                   <img src={mediaUrl(item)} alt={markdownToText(item.title)} />
                   <span className="news__card-title">
@@ -195,12 +185,9 @@ export default function News() {
                 </div>
                 {isLast && hasMore && (
                   <div className="news__more-overlay">
-                    <button
-                      className="mc-button news__more"
-                      onClick={() => setVisible((v) => v + STEP)}
-                    >
+                    <Button className="news__more" onClick={() => setVisible((v) => v + STEP)}>
                       View more
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -209,31 +196,30 @@ export default function News() {
         </div>
       )}
 
-      {active &&
-        createPortal(
-          <div className="news__modal" onClick={() => setActive(null)}>
-            <div className="news__modal-panel" onClick={(e) => e.stopPropagation()}>
-              <button
-                className="news__modal-close"
-                onClick={() => setActive(null)}
-                aria-label="Close"
-              >
-                ×
-              </button>
-              {youtubeId(active.youtube) ? (
-                <div className="news__modal-video">{youtubeFrame(active)}</div>
-              ) : (
-                <img src={mediaUrl(active)} alt={markdownToText(active.title)} />
-              )}
-              <h3 className="news__title">
-                <span><CustomMarkdown text={active.title} resolveAsset={imageUrl} inline /></span>
-                <span className="news__date">{formatDate(active.date)}</span>
-              </h3>
-              <NewsDescription item={active} />
-            </div>
-          </div>,
-          document.body,
+      <Modal
+        open={!!active}
+        variant="news"
+        label={active ? markdownToText(active.title) : undefined}
+        panelClassName="news__modal-panel"
+        onClose={() => setActive(null)}
+      >
+        {active && (
+          <>
+            {youtubeId(active.youtube) ? (
+              <div className="news__modal-video">{youtubeFrame(active)}</div>
+            ) : (
+              <img src={mediaUrl(active)} alt={markdownToText(active.title)} />
+            )}
+            <h3 className="news__title">
+              <span>
+                <CustomMarkdown text={active.title} resolveAsset={imageUrl} inline />
+              </span>
+              <span className="news__date">{formatDate(active.date)}</span>
+            </h3>
+            <NewsDescription item={active} />
+          </>
         )}
+      </Modal>
     </Section>
   );
 }

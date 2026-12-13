@@ -1,0 +1,74 @@
+.ui-filter {
+  position: relative;
+}
+
+.ui-search,
+.ui-filter__toggle {
+  box-sizing: border-box;
+  height: 2.2rem;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-gray-dark);
+  border-radius: var(--radius);
+}
+
+.ui-search {
+  padding-left: 2rem;
+  background-image: url("../../assets/sprites/search.png");
+  background-repeat: no-repeat;
+  background-position: left 0.6rem center;
+  background-size: 0.85rem;
+  image-rendering: pixelated;
+  outline: none;
+}
+
+.ui-filter__toggle {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding-right: 1.8rem;
+  background-image: url("../../assets/sprites/arrow_down.png");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 0.55rem;
+  cursor: pointer;
+}
+
+.versions__filter-toggle {
+  outline: none;
+}
+
+.ui-filter__menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 100%;
+  padding: 0.5rem 0.7rem;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-gray-dark);
+  border-radius: var(--radius);
+}
+
+.faq__filter-menu {
+  color: var(--color-text);
+}
+
+.ui-filter__option {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ui-filter__option input {
+  cursor: pointer;
+}

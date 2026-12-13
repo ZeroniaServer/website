@@ -1,21 +1,18 @@
+import { findAsset } from "../lib/assets";
 import { useEffect, useRef } from "react";
 import navData from "../data/navbar/navbar.json";
 import footerData from "../data/footer/footer.json";
 import {
   type DropdownSection,
   type NavButton,
-  type Pool,
-  POOLS,
   ROWS,
   TEX,
   VARIANT_NAME,
-  WAVE_SHADES,
   follow,
   makeTexture,
-  noise,
-  pick,
   surfaceTexture,
 } from "./navbar";
+import { type Pool, POOLS, WAVE_SHADES, seamTexture } from "../lib/pixel-texture";
 import "./footer.css";
 
 interface Social {
@@ -34,7 +31,7 @@ const socials = footerData.socials as Social[];
 const BODY_POOL: Record<string, Pool> = {
   grass: POOLS.stone,
   snow: POOLS.ice,
-  sand: POOLS.sand, // sand bed; water is drawn over it
+  sand: POOLS.sand, // sand bed with water drawn over it
   jungle: POOLS.nightMud,
   purple: POOLS.purple_dark,
 };
@@ -50,21 +47,6 @@ const IS_WATER = VARIANT_NAME === "sand";
 const DARK_TEXT = VARIANT_NAME === "snow";
 const CELL = 8; // px per texture pixel, matching the navbar grid
 
-// 1-row mixed strip used as the seam between the surface and the underground.
-function seamTexture([a, b]: [Pool, Pool]): string {
-  const canvas = document.createElement("canvas");
-  canvas.width = TEX;
-  canvas.height = 1;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
-  for (let x = 0; x < TEX; x++) {
-    ctx.fillStyle =
-      noise(x, 0, 51) < 0.5 ? pick(a, noise(x, 0, 53)) : pick(b, noise(x, 0, 53));
-    ctx.fillRect(x, 0, 1, 1);
-  }
-  return `url(${canvas.toDataURL()})`;
-}
-
 // Water in the sand body, matching the navbar tide (fills up to ~95%).
 const W_AMP = 0.9;
 const W_FREQ = 0.22;
@@ -76,8 +58,7 @@ const ICONS = import.meta.glob("../assets/socials/*.png", {
   query: "?url",
   import: "default",
 }) as Record<string, string>;
-const iconUrl = (name: string) =>
-  Object.entries(ICONS).find(([p]) => p.endsWith(`/${name}`))?.[1] ?? "";
+const iconUrl = (name: string) => findAsset(ICONS, name);
 
 function texStyle(pool: Pool) {
   return {
@@ -186,7 +167,7 @@ export default function Footer() {
         aria-hidden="true"
         style={{
           height: `${CELL}px`,
-          backgroundImage: seamTexture(SEAM[VARIANT_NAME] ?? SEAM.grass),
+          backgroundImage: seamTexture(...(SEAM[VARIANT_NAME] ?? SEAM.grass), TEX, 51, 53),
           backgroundSize: `${TEX * CELL}px ${CELL}px`,
         }}
       />

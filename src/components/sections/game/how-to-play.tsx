@@ -13,7 +13,7 @@ interface Category {
 const idFor = (name: string, i: number) =>
   `htp-${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`;
 
-// choose most colour icon colour for bar colour
+// choose the dominant icon colour for the bar
 function dominantColor(img: HTMLImageElement): string | null {
   const size = Math.min(img.naturalWidth || 16, 64);
   if (!size) return null;
@@ -75,7 +75,7 @@ export default function HowToPlay({
     return () => observer.disconnect();
   }, [categories.length]);
 
-  //  keep the rail vertically centered in the viewport
+  // keep the rail vertically centered in the viewport
   useEffect(() => {
     let raf = 0;
     const update = () => {

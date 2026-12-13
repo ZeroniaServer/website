@@ -62,12 +62,12 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #fff;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
 }
 
 .team__count {
   margin-right: auto;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.8rem;
   color: var(--color-muted);
 }
@@ -99,18 +99,18 @@
 .team__name {
   flex: 1;
   min-width: 0;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: var(--text-shadow);
 }
 
 .team__note {
   flex-shrink: 0;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   color: var(--color-muted);
 }

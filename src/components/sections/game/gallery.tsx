@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { createPortal } from "react-dom";
 import { gameAsset } from "../../../lib/games";
-import { useEscape } from "../../../lib/use-escape";
+import Modal from "../../ui/modal";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import { frameStyle } from "../frame";
 import McmetaImg from "../../mcmeta-img";
@@ -12,16 +11,8 @@ interface GalleryImage {
   caption?: string;
 }
 
-export default function Gallery({
-  slug,
-  images = [],
-}: {
-  slug: string;
-  images?: GalleryImage[];
-}) {
+export default function Gallery({ slug, images = [] }: { slug: string; images?: GalleryImage[] }) {
   const [active, setActive] = useState<GalleryImage | null>(null);
-
-  useEscape(!!active, () => setActive(null));
 
   if (images.length === 0) return null;
   return (
@@ -35,7 +26,9 @@ export default function Gallery({
               onClick={() => url && setActive(img)}
               aria-label={img.caption ? `Open ${markdownToText(img.caption)}` : "Open image"}
             >
-              {url && <McmetaImg src={url} alt={markdownToText(img.caption || "")} loading="lazy" />}
+              {url && (
+                <McmetaImg src={url} alt={markdownToText(img.caption || "")} loading="lazy" />
+              )}
             </button>
             {img.caption && (
               <figcaption className="gallery__caption">
@@ -45,30 +38,27 @@ export default function Gallery({
           </figure>
         );
       })}
-      {active &&
-        createPortal(
-          <div className="gallery__modal" onClick={() => setActive(null)}>
-            <div className="gallery__modal-panel" onClick={(e) => e.stopPropagation()}>
-              <button
-                className="gallery__modal-close"
-                onClick={() => setActive(null)}
-                aria-label="Close"
-              >
-                ×
-              </button>
-              <McmetaImg
-                src={gameAsset(slug, active.src)}
-                alt={markdownToText(active.caption || "")}
-              />
-              {active.caption && (
-                <p className="gallery__modal-caption">
-                  <CustomMarkdown text={active.caption} slug={slug} inline />
-                </p>
-              )}
-            </div>
-          </div>,
-          document.body,
+      <Modal
+        open={!!active}
+        variant="wide"
+        label="Image gallery"
+        panelClassName="gallery__modal-panel"
+        onClose={() => setActive(null)}
+      >
+        {active && (
+          <>
+            <McmetaImg
+              src={gameAsset(slug, active.src)}
+              alt={markdownToText(active.caption || "")}
+            />
+            {active.caption && (
+              <p className="gallery__modal-caption">
+                <CustomMarkdown text={active.caption} slug={slug} inline />
+              </p>
+            )}
+          </>
         )}
+      </Modal>
     </div>
   );
 }

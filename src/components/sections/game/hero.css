@@ -65,7 +65,7 @@ video.hero__bg {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.5rem;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   line-height: 1;
   color: var(--color-muted);
@@ -74,7 +74,7 @@ video.hero__bg {
 
 .hero__desc {
   margin: 0;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
@@ -193,7 +193,7 @@ video.hero__bg {
   max-width: 16rem;
   padding: 0.45rem 0.65rem;
   background: var(--color-surface);
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.8rem;
   line-height: 1.4;
   color: var(--color-muted);
@@ -212,7 +212,7 @@ video.hero__bg {
 
 .hero__credits-link {
   align-self: flex-start;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--color-green);
 }

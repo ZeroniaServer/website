@@ -1,5 +1,5 @@
 .ff-run-breakdown {
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
 }
 
 .ff-run-breakdown__view-toggle {
@@ -370,7 +370,7 @@
   background: #4a4a50;
   border: 2px solid #85858b;
   box-shadow: 2px 2px 0 #1b1b1f;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
 }
 
 .ff-run-breakdown__history summary::-webkit-details-marker {
@@ -797,7 +797,7 @@
 .ff-run-breakdown__empty {
   margin: 0;
   color: #cfcfd2;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
 }
 
 .game__section--ff-run-breakdown:has(.ff-run-breakdown__empty) .section__title {

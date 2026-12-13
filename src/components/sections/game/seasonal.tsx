@@ -1,3 +1,4 @@
+import { Button } from "../../ui/button";
 import { gameAsset } from "../../../lib/games";
 import CustomMarkdown from "../../custom-markdown";
 import McmetaImg from "../../mcmeta-img";
@@ -31,9 +32,9 @@ export default function Seasonal({ slug, versionsId, onVersionSearch, updates = 
           <img className="seasonal__logo" src={gameAsset(slug, update.logo)} alt={update.name} />
           <CustomMarkdown className="htp__intro" text={update.description} slug={slug} />
           {update.downloadSearch && versionsId && (
-            <button className="mc-button seasonal__download" onClick={() => update.downloadSearch && showVersions(update.downloadSearch)}>
+            <Button className="seasonal__download" onClick={() => update.downloadSearch && showVersions(update.downloadSearch)}>
               Download {update.name}
-            </button>
+            </Button>
           )}
           <div className="htp__body">
             {update.categories.map((category) => (

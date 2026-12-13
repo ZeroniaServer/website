@@ -1,7 +1,9 @@
+import { activationHandlers } from "../../lib/activation";
 import { useState } from "react";
 import { type Pool } from "../navbar";
 import teamData from "../../data/team/team.json";
 import CustomMarkdown from "../custom-markdown";
+import PlayerHead from "../ui/player-head";
 import Section from "./section";
 import arrowUrl from "../../assets/sprites/arrow_down.png";
 import "./team.css";
@@ -22,9 +24,6 @@ export const background = teamData.background as Pool;
 // stay open by default, on mobile everything else starts collapsed
 const OPEN_BY_DEFAULT = new Set(["Founders", "Developers"]);
 
-const headUrl = (name: string) =>
-  `https://minotar.net/helm/${encodeURIComponent(name)}/96`;
-
 function Card({ group }: { group: Group }) {
   const [open, setOpen] = useState(OPEN_BY_DEFAULT.has(group.role));
 
@@ -34,16 +33,7 @@ function Card({ group }: { group: Group }) {
         className="team__card-head"
         role="button"
         tabIndex={0}
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest("a")) return;
-          setOpen((o) => !o);
-        }}
-        onKeyDown={(event) => {
-          if ((event.target as HTMLElement).closest("a")) return;
-          if (event.key !== "Enter" && event.key !== " ") return;
-          event.preventDefault();
-          setOpen((o) => !o);
-        }}
+        {...activationHandlers(() => setOpen((o) => !o))}
         aria-expanded={open}
       >
         <span className="team__role">
@@ -60,9 +50,10 @@ function Card({ group }: { group: Group }) {
         <div className="team__card-body">
           {group.members.map((member, i) => (
             <div className="team__member" key={`${member.name}-${i}`}>
-              <img
+              <PlayerHead
                 className="team__avatar"
-                src={headUrl(member.name)}
+                name={member.name}
+                resolution={96}
                 alt={member.name}
                 loading="lazy"
                 width={32}

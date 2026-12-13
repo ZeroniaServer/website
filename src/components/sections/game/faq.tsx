@@ -1,5 +1,10 @@
+import { activationHandlers } from "../../../lib/activation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CustomMarkdown from "../../custom-markdown";
+import FilterMenu from "../../ui/filter-menu";
+import Checkbox from "../../ui/checkbox";
+import SearchInput from "../../ui/search-input";
+import Pagination from "../../ui/pagination";
 import { frameStyle } from "../frame";
 import { gameAssetIfExists } from "../../../lib/games";
 import { toSmallCaps } from "../../../lib/text";
@@ -87,8 +92,6 @@ export default function Faq({
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [hiddenTags, setHiddenTags] = useState<Set<string>>(new Set());
-  const [filterOpen, setFilterOpen] = useState(false);
-  const filterRef = useRef<HTMLDivElement>(null);
 
   const tagOptions = useMemo(() => {
     const found = new Map<string, string>();
@@ -103,15 +106,6 @@ export default function Faq({
     }
     return [...found.values()].sort((a, b) => tagLabel(a).localeCompare(tagLabel(b)));
   }, [faqs]);
-
-  useEffect(() => {
-    if (!filterOpen) return;
-    const close = (event: MouseEvent) => {
-      if (!filterRef.current?.contains(event.target as Node)) setFilterOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [filterOpen]);
 
   const items = useMemo(() => {
     const q = query.toLowerCase();
@@ -176,33 +170,16 @@ export default function Faq({
         )}
         <div className="faq__controls">
           {tagOptions.length > 0 && (
-            <div className="faq__filter" ref={filterRef}>
-              <button
-                className="faq__filter-toggle"
-                onClick={() => setFilterOpen((isOpen) => !isOpen)}
-                aria-expanded={filterOpen}
-              >
-                {hiddenTags.size === 0 ? "All tags" : `${tagOptions.length - hiddenTags.size}/${tagOptions.length} tags`}
-              </button>
-              {filterOpen && (
-                <div className="faq__filter-menu">
-                  {tagOptions.map((tag) => (
-                    <label key={tag.toLowerCase()} className="faq__filter-option">
-                      <input
-                        type="checkbox"
-                        checked={!hiddenTags.has(tag.toLowerCase())}
-                        onChange={() => toggleTag(tag)}
-                      />
-                      {toSmallCaps(tagLabel(tag))}
-                    </label>
-                  ))}
-                </div>
-              )}
-            </div>
+            <FilterMenu classPrefix="faq" label={hiddenTags.size === 0 ? "All tags" : `${tagOptions.length - hiddenTags.size}/${tagOptions.length} tags`}>
+              {tagOptions.map((tag) => (
+                <Checkbox key={tag.toLowerCase()} className="ui-filter__option faq__filter-option" checked={!hiddenTags.has(tag.toLowerCase())} onChange={() => toggleTag(tag)}>
+                  {toSmallCaps(tagLabel(tag))}
+                </Checkbox>
+              ))}
+            </FilterMenu>
           )}
-          <input
+          <SearchInput
             className="faq__search"
-            type="search"
             placeholder="Search questions"
             value={query}
             onChange={(e) => {
@@ -220,16 +197,7 @@ export default function Faq({
               role="button"
               tabIndex={0}
               aria-expanded={!!open[f.question]}
-              onClick={(event) => {
-                if ((event.target as HTMLElement).closest("a")) return;
-                setOpen((o) => ({ ...o, [f.question]: !o[f.question] }));
-              }}
-              onKeyDown={(event) => {
-                if ((event.target as HTMLElement).closest("a")) return;
-                if (event.key !== "Enter" && event.key !== " ") return;
-                event.preventDefault();
-                setOpen((o) => ({ ...o, [f.question]: !o[f.question] }));
-              }}
+              {...activationHandlers(() => setOpen((o) => ({ ...o, [f.question]: !o[f.question] })))}
             >
               <span className="faq__question-text">
                 <CustomMarkdown text={f.question} slug={slug} inline />
@@ -242,23 +210,7 @@ export default function Faq({
         ))}
         {visible.length === 0 && <p className="faq__empty">No matching questions</p>}
       </div>
-      {pages > 1 && (
-        <div className="faq__pager">
-          <button className="mc-button" disabled={current === 0} onClick={() => setPage(current - 1)}>
-            Prev
-          </button>
-          <span>
-            {current + 1} / {pages}
-          </span>
-          <button
-            className="mc-button"
-            disabled={current >= pages - 1}
-            onClick={() => setPage(current + 1)}
-          >
-            Next
-          </button>
-        </div>
-      )}
+      <Pagination className="faq__pager" page={current} pages={pages} onChange={setPage} />
     </div>
   );
 }

@@ -1,8 +1,13 @@
+.versions__controls .versions__search {
+  flex: 1;
+  min-width: 10rem;
+}
+
 .versions {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
 }
 
 .versions__controls {
@@ -11,83 +16,14 @@
   gap: 0.6rem;
 }
 
-.versions__controls .versions__search,
-.versions__filter-toggle {
-  box-sizing: border-box;
-  height: 2.2rem;
-  padding: 0.45rem 0.7rem;
-  font-family: "Minecraft", monospace;
-  font-size: 0.9rem;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-gray-dark);
-  border-radius: var(--radius);
-  outline: none;
-}
-
-.versions__filter {
-  position: relative;
-}
-
-.versions__filter-toggle {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
-  padding-right: 1.8rem;
-  background-image: url("../../../assets/sprites/arrow_down.png");
-  background-repeat: no-repeat;
-  background-position: right 0.6rem center;
-  background-size: 0.55rem;
-  cursor: pointer;
-}
-
 .versions__archive-option {
   align-self: center;
   min-height: 2.2rem;
   padding: 0 0.2rem;
 }
 
-.versions__filter-menu {
-  position: absolute;
-  top: calc(100% + 0.3rem);
-  right: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 100%;
-  padding: 0.5rem 0.7rem;
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-gray-dark);
-  border-radius: var(--radius);
-}
-
-.versions__filter-option {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.versions__filter-option input {
-  cursor: pointer;
-}
-
-.versions__controls .versions__search {
-  flex: 1;
-  min-width: 10rem;
-  padding-left: 2rem;
-  background-image: url("../../../assets/sprites/search.png");
-  background-repeat: no-repeat;
-  background-position: left 0.6rem center;
-  background-size: 0.85rem;
-  image-rendering: pixelated;
-}
-
 .versions__table {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--surface-overlay);
 }
 
 .versions__sort {
@@ -134,7 +70,7 @@
 
 .versions__head {
   padding: 0;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   text-align: left;
   color: var(--color-muted);
@@ -184,7 +120,7 @@
 
 .versions__empty {
   margin: 0;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   color: var(--color-muted);
 }
 
@@ -231,19 +167,10 @@
 }
 
 .versions__release-panel {
-  position: relative;
-  width: min(46rem, 100%);
-  max-height: 90vh;
-  overflow: auto;
-  padding: 1rem;
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--color-text);
-  background: var(--color-surface);
-  box-shadow:
-    inset var(--bevel-size) var(--bevel-size) 0 var(--bevel-light),
-    inset calc(-1 * var(--bevel-size)) calc(-1 * var(--bevel-size)) 0 var(--bevel-dark);
 }
 
 .versions__release-panel > a {
@@ -259,7 +186,7 @@
 }
 
 .versions__release-link {
-  font-family: "Minecraft", monospace;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--color-text);
   text-decoration: underline;

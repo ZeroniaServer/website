@@ -2,9 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Zeronia creates free Minecraft maps for friends, communities, and Realms." />
+    <meta
+      name="description"
+      content="Zeronia creates free Minecraft maps for friends, communities, and Realms."
+    />
     <meta property="og:title" content="Zeronia | Minecraft Minigames &amp; Maps" />
-    <meta property="og:description" content="Zeronia creates free Minecraft maps for friends, communities, and Realms." />
+    <meta
+      property="og:description"
+      content="Zeronia creates free Minecraft maps for friends, communities, and Realms."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zeronia.org/" />
     <meta property="og:site_name" content="Zeronia" />
@@ -13,17 +19,23 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Zeronia | Minecraft Minigames &amp; Maps" />
-    <meta name="twitter:description" content="Zeronia creates free Minecraft maps for friends, communities, and Realms." />
+    <meta
+      name="twitter:description"
+      content="Zeronia creates free Minecraft maps for friends, communities, and Realms."
+    />
     <meta name="twitter:image" content="https://zeronia.org/og/zeronia.png" />
     <title>Zeronia</title>
     <script>
       // Send the requested path back to the app.
       var l = window.location;
       l.replace(
-        l.protocol + "//" + l.host + "/?/" +
-        l.pathname.slice(1).replace(/&/g, "~and~") +
-        (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
-        l.hash
+        l.protocol +
+          "//" +
+          l.host +
+          "/?/" +
+          l.pathname.slice(1).replace(/&/g, "~and~") +
+          (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+          l.hash,
       );
     </script>
   </head>
