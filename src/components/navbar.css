@@ -215,6 +215,7 @@
 .navbar__menu-item {
   justify-content: flex-start;
   white-space: nowrap;
+  --button-content-offset: 3px;
 }
 
 @media (max-width: 40rem) {

@@ -35,7 +35,8 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  padding: 0;
+  --button-padding-y: 2px;
+  --button-padding-x: 0px;
   font-family: var(--font-body);
   font-size: 1.2rem;
   line-height: 1;

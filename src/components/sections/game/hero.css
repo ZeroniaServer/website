@@ -95,7 +95,8 @@ video.hero__bg {
   --btn-bg: #30323a;
   --btn-bg-hover: #41444e;
   --btn-bg-active: #25272d;
-  padding: 0.4rem 0.8rem;
+  --button-padding-y: 0.4rem;
+  --button-padding-x: 0.8rem;
 }
 
 .hero__server-logo {
