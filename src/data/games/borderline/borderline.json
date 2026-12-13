@@ -10,7 +10,7 @@
         "type": "image",
         "src": "hero/media.jpg"
       },
-      "description": "Placeholder",
+      "description": "In Borderline, all players must try and stay alive on a grid that always forces you to move.",
       "version": "1.17.1-1.21.11",
       "download": {
         "color": ""
