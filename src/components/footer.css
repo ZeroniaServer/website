@@ -46,6 +46,11 @@
   image-rendering: pixelated; /* `white: true` socials get a recolour filter inline */
 }
 
+.footer__social .mc-button__content {
+  width: 100%;
+  height: 100%;
+}
+
 .footer__body {
   position: relative;
   background-repeat: repeat;

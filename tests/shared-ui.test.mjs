@@ -22,12 +22,12 @@ test("pagination exposes the current page and disables boundary buttons", () => 
   const first = renderToStaticMarkup(
     React.createElement(Pagination, { page: 0, pages: 3, onChange() {}, className: "pager" }),
   );
-  assert.match(first, /disabled=""[^>]*>Prev/);
+  assert.match(first, /disabled=""[^>]*>[^]*?Prev<\/span><\/button>/);
   assert.match(first, /1 \/ 3/);
   const last = renderToStaticMarkup(
     React.createElement(Pagination, { page: 2, pages: 3, onChange() {}, className: "pager" }),
   );
-  assert.match(last, /disabled=""[^>]*>Next/);
+  assert.match(last, /disabled=""[^>]*>[^]*?Next<\/span><\/button>/);
   assert.equal(
     renderToStaticMarkup(
       React.createElement(Pagination, { page: 0, pages: 1, onChange() {}, className: "pager" }),

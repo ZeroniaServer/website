@@ -103,7 +103,8 @@ input[type="checkbox"]:focus-visible {
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   color: var(--color-text);
-  background: var(--btn-bg, var(--color-gray));
+  background: var(--btn-bg-active, var(--color-gray-dark));
+  background-clip: padding-box;
   border: 2px solid var(--color-bg);
   border-radius: var(--radius);
   padding: calc(var(--button-padding-y, 0.6875rem) - var(--button-content-offset, 2px))
@@ -111,28 +112,76 @@ input[type="checkbox"]:focus-visible {
     calc(var(--button-padding-y, 0.6875rem) + var(--button-content-offset, 2px));
   cursor: pointer;
   text-decoration: none;
-  box-shadow: inset 0 -6px 0 var(--btn-bg-active, var(--color-gray-dark));
-  transition: background 0.1s ease;
 }
 
 .mc-button::before {
   content: "";
   position: absolute;
   inset: 0 0 6px;
+  background: var(--btn-bg, var(--color-gray));
   box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2),
     inset -2px -2px 0 rgba(255, 255, 255, 0.1);
   pointer-events: none;
+  transition: top 0.1s ease, bottom 0.1s ease, background 0.1s ease;
 }
 
-.mc-button:hover {
-  background: var(--btn-bg-hover, var(--color-gray-hover));
+.mc-button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid transparent;
+  pointer-events: none;
+  transition: top 0.1s ease, border-color 0.1s ease;
 }
-.mc-button:hover::before {
+
+.mc-button__content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  transition: transform 0.1s ease;
+}
+.mc-button:not(:disabled):not(.mc-button--disabled):hover::before {
+  background: var(--btn-bg-hover, var(--color-gray-hover));
   box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35),
     inset -2px -2px 0 rgba(255, 255, 255, 0.2);
 }
-.mc-button:active {
+.mc-button:not(:disabled):not(.mc-button--disabled):active {
+  border-color: transparent;
+}
+.mc-button:not(:disabled):not(.mc-button--disabled):active::after {
   border-color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .mc-button:not(:disabled):not(.mc-button--disabled):hover::before {
+      top: -2px;
+      bottom: 8px;
+    }
+    .mc-button:not(:disabled):not(.mc-button--disabled):hover .mc-button__content {
+      transform: translateY(-2px);
+    }
+  }
+
+  .mc-button:not(:disabled):not(.mc-button--disabled):active::before {
+    top: 2px;
+    bottom: 3px;
+  }
+  .mc-button:not(:disabled):not(.mc-button--disabled):active::after {
+    top: 0;
+  }
+  .mc-button:not(:disabled):not(.mc-button--disabled):active .mc-button__content {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-button::before,
+  .mc-button::after,
+  .mc-button__content {
+    transition: none;
+  }
 }
 
 .mc-button--disabled {
