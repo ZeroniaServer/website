@@ -4,6 +4,7 @@ import {
   type ReactNode,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { gameAsset } from "../../../lib/games";
@@ -46,8 +47,13 @@ const savedRuns = (): HistoryEntry[] => {
 const pointStyle = (ticks: number, duration: number, bounds?: { left: number; right: number }) =>
   ({
     "--at": `${(ticks / duration) * 100}%`,
+    "--reveal-delay": `${Math.max(0, Math.min(1, ticks / duration)) * 750}ms`,
     ...(bounds ? { "--hit-left": `${bounds.left}%`, "--hit-right": `${bounds.right}%` } : {}),
   }) as CSSProperties;
+const rangeReveal = (start: number, end: number, duration: number) => ({
+  "--reveal-delay": `${Math.max(0, start / duration) * 1000}ms`,
+  "--reveal-duration": `${Math.max(1, ((end - start) / duration) * 1000)}ms`,
+}) as CSSProperties;
 type Tip = { event: RunEvent; icon?: string; secondaryIcon?: string; detail?: string };
 const MOBILE_CHART_HEIGHT_REM = 78;
 const MOBILE_LABEL_HEIGHT_REM = 1.34;
@@ -191,6 +197,8 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
   const [verticalView, setVerticalView] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0, width: 0 });
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const breakdownRef = useRef<HTMLDivElement>(null);
   const orderedHistory = useMemo(
     () => [...history].sort((a, b) => b.cachedAt - a.cachedAt),
     [history],
@@ -210,6 +218,19 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
     () => (activeToken ? parseRun(activeToken) : null),
     [activeToken],
   );
+
+  useEffect(() => {
+    const element = breakdownRef.current;
+    if (!run || !element || revealed) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.05 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [run, revealed]);
 
   useEffect(() => {
     if (!token) return;
@@ -359,7 +380,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
   return (
     <>
       <h2 className="section__title">{sectionTitle}</h2>
-      <div className={`ff-run-breakdown${verticalView ? " ff-run-breakdown--vertical" : ""}`}>
+      <div ref={breakdownRef} className={`ff-run-breakdown${verticalView ? " ff-run-breakdown--vertical" : ""}${revealed ? " is-revealing" : ""}`}>
         <div className="ff-run-breakdown__heading">
           <div className="ff-run-breakdown__identity">
             <PlayerAvatar
@@ -399,6 +420,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
         </div>
         <div className="ff-run-breakdown__scroll">
           <div
+            key={`chart-${activeToken}-${verticalView}`}
             className="ff-run-breakdown__chart"
             onMouseMove={(event) => {
               const rect = event.currentTarget.getBoundingClientRect();
@@ -427,6 +449,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                   style={{
                     left: `${(day.ticks / duration) * 100}%`,
                     width: `${((end - day.ticks) / duration) * 100}%`,
+                    ...rangeReveal(day.ticks, end, duration),
                   }}
                 />
               );
@@ -475,6 +498,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                   style={{
                     left: `${(start.ticks / duration) * 100}%`,
                     width: `${((end.ticks - start.ticks) / duration) * 100}%`,
+                    ...rangeReveal(start.ticks, end.ticks, duration),
                     ...(isFrightmas
                       ? ({
                           "--hallucination-color": color,
@@ -579,7 +603,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
               </div>
             )}
           </div>
-          <div className="ff-run-breakdown__times">
+          <div key={`times-${activeToken}-${verticalView}`} className="ff-run-breakdown__times">
             {labels.map((event) => (
               <span
                 key={`${event.name}-${event.ticks}`}
@@ -595,6 +619,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
           </div>
         </div>
         <div
+          key={`vertical-chart-${activeToken}-${verticalView}`}
           className="ff-run-breakdown__mobile-chart"
           onMouseMove={(event) => {
             const rect = event.currentTarget.getBoundingClientRect();
@@ -618,6 +643,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                 style={{
                   top: `${(day.ticks / duration) * 100}%`,
                   height: `${((end - day.ticks) / duration) * 100}%`,
+                  ...rangeReveal(day.ticks, end, duration),
                 }}
               />
             );
@@ -648,6 +674,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                   style={{
                     top: `${(start.ticks / duration) * 100}%`,
                     height: `${((end.ticks - start.ticks) / duration) * 100}%`,
+                    ...rangeReveal(start.ticks, end.ticks, duration),
                     ...(isFrightmas
                       ? ({
                           "--hallucination-color": color,
@@ -680,7 +707,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                 onMouseEnter={() => setTip(mobileEventTip(event))}
                 onMouseLeave={() => setTip(null)}
                 className="ff-run-breakdown__mobile-coin"
-                style={{ top: `${(event.ticks / duration) * 100}%` }}
+                style={{ top: `${(event.ticks / duration) * 100}%`, ...pointStyle(event.ticks, duration) }}
                 aria-hidden="true"
               >
                 <McmetaImg src={coinIcon(event.id, run)} alt="" />
@@ -706,8 +733,8 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                 .join(" ")}
               style={
                 event.kind === "result"
-                  ? { bottom: 0 }
-                  : { top: `${Math.min(99.5, (event.ticks / duration) * 100)}%` }
+                  ? { bottom: 0, ...pointStyle(event.ticks, duration) }
+                  : { top: `${Math.min(99.5, (event.ticks / duration) * 100)}%`, ...pointStyle(event.ticks, duration) }
               }
             />
           ))}
@@ -723,6 +750,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
                       {
                         top: `${Math.min(99.5, (event.ticks / duration) * 100)}%`,
                         "--label-shift": `${mobileLabelLayout.offsets.get(event) ?? 0}rem`,
+                        ...pointStyle(event.ticks, duration),
                       } as CSSProperties
                     }
                   >
@@ -764,6 +792,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
         </div>
         {run.result && (
           <div
+            key={`vertical-result-${activeToken}-${verticalView}`}
             className={`ff-run-breakdown__mobile-result${run.result.name === "Victory" ? " is-victory" : ""}`}
           >
             {run.result.name === "Victory" ? (
@@ -781,7 +810,7 @@ export default function FfRunBreakdown({ title = "Run Breakdown" }: { title?: st
         <Checkbox
           className="ff-run-breakdown__view-toggle"
           checked={verticalView}
-          onChange={(event) => setVerticalView(event.target.checked)}
+          onChange={(event) => { setTip(null); setVerticalView(event.target.checked); }}
         >
           {" "}
           <span>View Vertically</span>
