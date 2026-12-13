@@ -6,6 +6,14 @@
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
 }
 
+.custom-markdown__format {
+  font-synthesis: weight style;
+}
+
+strong.custom-markdown__format {
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
 .custom-markdown p {
   margin: 0 0 1rem;
   white-space: pre-line;
@@ -76,12 +84,31 @@
 
 .custom-markdown ul,
 .custom-markdown ol {
-  margin: 0 0 1rem;
-  padding-left: 1.5em;
+  margin: 0 0 1rem 1.5em;
+  padding-left: 1.2em;
+  list-style: none;
+}
+
+.custom-markdown ol {
+  counter-reset: markdown-list;
 }
 
 .custom-markdown li {
-  padding-left: 0.2em;
+  position: relative;
+}
+
+.custom-markdown li::before {
+  position: absolute;
+  left: -1.2em;
+}
+
+.custom-markdown ul > li::before {
+  content: "▪";
+}
+
+.custom-markdown ol > li::before {
+  counter-increment: markdown-list;
+  content: counter(markdown-list) ".";
 }
 
 .custom-markdown li + li {
@@ -90,7 +117,7 @@
 
 .custom-markdown blockquote {
   margin: 0 0 1rem 1.5em;
-  padding-left: 0.8em;
+  padding-left: calc(1.2em - 3px);
   border-left: 3px solid var(--color-gray);
   opacity: 0.75;
 }
@@ -102,6 +129,7 @@
 .custom-markdown code,
 .custom-markdown pre {
   font-family: monospace;
+  font-size: 1em;
   text-shadow: none;
 }
 

@@ -12,6 +12,10 @@ A paragraph with **bold**, *italic*, ++underlined++, and ~~crossed-out~~ text. H
 
 ---
 
+Player head: [head: Evtema3]
+
+Icon: [icon: icons/dinocoin.png]
+
 > This is a quote.
 
 - First item
@@ -36,7 +40,7 @@ export default function MarkdownPreview() {
           <textarea aria-label="Markdown source" value={text} onChange={(event) => setText(event.target.value)} spellCheck={false} />
         </div>
         <section aria-label="Markdown preview">
-          <CustomMarkdown text={text} />
+          <CustomMarkdown text={text} slug="fossil-frights" />
         </section>
       </div>
       </Section>

@@ -141,7 +141,7 @@ function tokenNode(
   const Tag = FORMAT_MARKERS[marker];
   if (Tag)
     return (
-      <Tag key={key}>
+      <Tag key={key} className="custom-markdown__format">
         {parseInline(
           token.slice(marker.length, -marker.length),
           slug,
@@ -254,7 +254,7 @@ function renderBlocks(text: string, slug?: string, resolveAsset?: AssetResolver)
       }
       const List = ordered ? "ol" : "ul";
       blocks.push(
-        <List key={`list-${i}`} style={{ marginLeft: `${indent / 2}em` }}>
+        <List key={`list-${i}`} style={indent ? { marginLeft: `${1.5 + indent / 2}em` } : undefined}>
           {items}
         </List>,
       );
