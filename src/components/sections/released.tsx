@@ -11,6 +11,7 @@ interface Media {
   type: "image" | "video";
   src: string;
   thumbnail?: string;
+  position?: string;
 }
 
 interface Game {
@@ -69,6 +70,7 @@ export default function Released() {
                   }}
                   src={assetUrl(game.media.src)}
                   poster={game.media.thumbnail ? assetUrl(game.media.thumbnail) : undefined}
+                  style={game.media.position ? { objectPosition: `center ${game.media.position}` } : undefined}
                   muted
                   playsInline
                   preload="metadata"

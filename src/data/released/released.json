@@ -8,8 +8,10 @@
       "logo": "rocket-riders-logo.png",
       "color": "#e8732c",
       "media": {
-        "type": "image",
-        "src": "rocket_riders.jpg"
+        "type": "video",
+        "src": "rocket-riders.webm",
+        "position": "70%",
+        "thumbnail": "rocket_riders.jpg"
       }
     },
     {
@@ -19,8 +21,9 @@
       "logo": "snowy_skirmish_2_logo.png",
       "color": "#7ec8f0",
       "media": {
-        "type": "image",
-        "src": "snowy_skirmish_2.jpg"
+        "type": "video",
+        "src": "snowy-skirmish-2.webm",
+        "thumbnail": "snowy_skirmish_2.jpg"
       }
     },
     {
@@ -30,8 +33,9 @@
       "logo": "crafty-cannoneers-logo.png",
       "color": "#1a1a1a",
       "media": {
-        "type": "image",
-        "src": "crafty_cannoneers.jpg"
+        "type": "video",
+        "src": "crafty-cannoneers.webm",
+        "thumbnail": "crafty_cannoneers.jpg"
       }
     },
     {
@@ -41,8 +45,10 @@
       "logo": "the-purple-logo.png",
       "color": "#9b4dff",
       "media": {
-        "type": "image",
-        "src": "the_purple.jpg"
+        "type": "video",
+        "src": "the-purple.webm",
+        "position": "30%",
+        "thumbnail": "the_purple.jpg"
       }
     },
     {
@@ -54,6 +60,7 @@
       "media": {
         "type": "video",
         "src": "fossil-frights.webm",
+        "position": "85%",
         "thumbnail": "fossil-frights.jpg"
       }
     },
