@@ -7,15 +7,15 @@ import {
   useRef,
   useState,
 } from "react";
-import unknown from "../../../assets/games/fossil-frights/tournament/unknown.png";
-import versus from "../../../assets/games/fossil-frights/tournament/versus.png";
-import trophy from "../../../assets/games/fossil-frights/tournament/trophy.png";
-import arrow from "../../../assets/sprites/arrow_down.png";
-import { gameAsset, type TournamentData } from "../../../lib/games";
-import { DEEPSLATE, fieldStyle } from "../../../components/sections/section";
-import PlayerHead from "../../../components/ui/player-head";
-import "../../../components/sections/game/hero.css";
-import "../../../components/sections/game/faq.css";
+import unknown from "../../../../assets/games/fossil-frights/tournament/unknown.png";
+import versus from "../../../../assets/games/fossil-frights/tournament/versus.png";
+import trophy from "../../../../assets/games/fossil-frights/tournament/trophy.png";
+import arrow from "../../../../assets/sprites/arrow_down.png";
+import { gameAsset, type TournamentData } from "../../../../lib/games";
+import { DEEPSLATE, fieldStyle } from "../../../sections/section";
+import PlayerHead from "../../../ui/player-head";
+import "../../../sections/game/hero.css";
+import "../../../sections/game/faq.css";
 import "./tournament.css";
 
 type Side = { team: number | null; score: number | null };
