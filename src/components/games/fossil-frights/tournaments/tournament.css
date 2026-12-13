@@ -378,7 +378,6 @@
   gap: 0.5rem;
 }
 
-.tournament__filter-toggle,
 .tournament__filter-clear {
   display: flex;
   align-items: center;
@@ -389,7 +388,6 @@
   cursor: pointer;
 }
 
-.tournament__filter-toggle:focus-visible,
 .tournament__filter-clear:focus-visible,
 .tournament__filter-option:focus-visible {
   outline: 2px solid var(--color-text);
@@ -407,12 +405,6 @@
   image-rendering: pixelated;
 }
 
-.tournament__filter-arrow {
-  width: 0.7rem;
-  height: auto;
-  image-rendering: pixelated;
-}
-
 .tournament__filter-clear img {
   display: block;
   width: 0.8rem;
@@ -426,9 +418,16 @@
   margin-top: 0.25rem;
 }
 
-.tournament__filter-menu {
+.ui-filter > .tournament-team__filter-menu {
   right: auto;
-  left: 0;
+  left: calc(-2px - 0.35rem - 0.3rem);
+  width: max-content;
+  max-height: min(50vh, 24rem);
+  overflow-y: auto;
+}
+
+.tournament-team__filter-toggle .ui-filter__arrow {
+  width: 0.7rem;
 }
 
 .tournament__filter-option {

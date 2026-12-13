@@ -6,12 +6,12 @@ import { createServer } from "vite";
 
 let server;
 let Pagination;
-let FilterMenu;
+let DropdownMenu;
 let youtubeId;
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: "custom" });
   Pagination = (await server.ssrLoadModule("/src/components/ui/pagination.tsx")).default;
-  FilterMenu = (await server.ssrLoadModule("/src/components/ui/filter-menu.tsx")).default;
+  DropdownMenu = (await server.ssrLoadModule("/src/components/ui/dropdown-menu.tsx")).default;
   youtubeId = (await server.ssrLoadModule("/src/lib/youtube.ts")).youtubeId;
 });
 after(async () => {
@@ -38,7 +38,7 @@ test("pagination exposes the current page and disables boundary buttons", () => 
 
 test("filter menu starts closed and exposes its label", () => {
   const markup = renderToStaticMarkup(
-    React.createElement(FilterMenu, { classPrefix: "faq", label: "All tags" }, "Options"),
+    React.createElement(DropdownMenu, { classPrefix: "faq", label: "All tags" }, "Options"),
   );
   assert.match(markup, /aria-expanded="false"/);
   assert.match(markup, /All tags/);

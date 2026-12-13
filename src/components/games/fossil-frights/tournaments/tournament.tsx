@@ -10,10 +10,10 @@ import {
 import unknown from "../../../../assets/games/fossil-frights/tournament/unknown.png";
 import versus from "../../../../assets/games/fossil-frights/tournament/versus.png";
 import trophy from "../../../../assets/games/fossil-frights/tournament/trophy.png";
-import arrow from "../../../../assets/sprites/arrow_down.png";
 import { gameAsset, type TournamentData } from "../../../../lib/games";
 import { DEEPSLATE, fieldStyle } from "../../../sections/section";
 import PlayerHead from "../../../ui/player-head";
+import DropdownMenu from "../../../ui/dropdown-menu";
 import "../../../sections/game/hero.css";
 import "../../../sections/game/faq.css";
 import "./tournament.css";
@@ -60,24 +60,6 @@ function TeamFilter({
 }) {
   const data = useContext(TournamentContext);
   const [open, setOpen] = useState(false);
-  const filterRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (event: PointerEvent) => {
-      if (!filterRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", escape);
-      onPreview(null);
-    };
-  }, [open, onPreview]);
 
   const completed =
     selected === null
@@ -107,22 +89,41 @@ function TeamFilter({
     );
 
   return (
-    <div className="tournament__filter" ref={filterRef}>
+    <div className="tournament__filter">
       <div className="tournament__filter-controls">
-        <button
-          type="button"
-          className="tournament__filter-toggle"
-          aria-expanded={open}
-          aria-label={
+        <DropdownMenu
+          classPrefix="tournament-team"
+          trigger="plain"
+          showArrow={saved === null}
+          open={open}
+          onOpenChange={(value) => { setOpen(value); if (!value) onPreview(null); }}
+          onMenuMouseLeave={() => onPreview(null)}
+          label={<span className="tournament__filter-heads">{images(selected)}</span>}
+          ariaLabel={
             selected === null
               ? "Select a team"
               : `Selected team: ${team(data, selected)?.join(" and ")}`
           }
-          onClick={() => setOpen(!open)}
         >
-          <span className="tournament__filter-heads">{images(selected)}</span>
-          {saved === null && <img className="tournament__filter-arrow" src={arrow} alt="" />}
-        </button>
+          {data.teams.map((players, i) => (
+            <button
+              type="button"
+              className="tournament__filter-option"
+              key={i}
+              onMouseEnter={() => onPreview(i + 1)}
+              onFocus={() => onPreview(i + 1)}
+              onBlur={() => onPreview(null)}
+              onClick={() => {
+                onSelect(i + 1);
+                onPreview(null);
+                setOpen(false);
+              }}
+              aria-label={players.join(" and ")}
+            >
+              <span className="tournament__filter-heads">{images(i + 1)}</span>
+            </button>
+          ))}
+        </DropdownMenu>
         {saved !== null && (
           <button
             type="button"
@@ -150,31 +151,6 @@ function TeamFilter({
           </>
         )}
       </div>
-      {open && (
-        <div
-          className="ui-filter__menu tournament__filter-menu"
-          onMouseLeave={() => onPreview(null)}
-        >
-          {data.teams.map((players, i) => (
-            <button
-              type="button"
-              className="tournament__filter-option"
-              key={i}
-              onMouseEnter={() => onPreview(i + 1)}
-              onFocus={() => onPreview(i + 1)}
-              onBlur={() => onPreview(null)}
-              onClick={() => {
-                onSelect(i + 1);
-                onPreview(null);
-                setOpen(false);
-              }}
-              aria-label={players.join(" and ")}
-            >
-              <span className="tournament__filter-heads">{images(i + 1)}</span>
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

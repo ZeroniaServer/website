@@ -1,7 +1,7 @@
 import { activationHandlers } from "../../../lib/activation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CustomMarkdown from "../../custom-markdown";
-import FilterMenu from "../../ui/filter-menu";
+import DropdownMenu from "../../ui/dropdown-menu";
 import Checkbox from "../../ui/checkbox";
 import SearchInput from "../../ui/search-input";
 import Pagination from "../../ui/pagination";
@@ -170,13 +170,13 @@ export default function Faq({
         )}
         <div className="faq__controls">
           {tagOptions.length > 0 && (
-            <FilterMenu classPrefix="faq" label={hiddenTags.size === 0 ? "All tags" : `${tagOptions.length - hiddenTags.size}/${tagOptions.length} tags`}>
+            <DropdownMenu classPrefix="faq" label={hiddenTags.size === 0 ? "All tags" : `${tagOptions.length - hiddenTags.size}/${tagOptions.length} tags`}>
               {tagOptions.map((tag) => (
                 <Checkbox key={tag.toLowerCase()} className="ui-filter__option faq__filter-option" checked={!hiddenTags.has(tag.toLowerCase())} onChange={() => toggleTag(tag)}>
                   {toSmallCaps(tagLabel(tag))}
                 </Checkbox>
               ))}
-            </FilterMenu>
+            </DropdownMenu>
           )}
           <SearchInput
             className="faq__search"

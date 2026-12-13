@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import JSZip from "jszip";
 import CustomMarkdown from "../../custom-markdown";
-import FilterMenu from "../../ui/filter-menu";
+import DropdownMenu from "../../ui/dropdown-menu";
 import Checkbox from "../../ui/checkbox";
 import { Button, ButtonLink, DisabledButton } from "../../ui/button";
 import SearchInput from "../../ui/search-input";
@@ -339,7 +339,7 @@ export default function Versions({
               setPage(0);
             }}
           />
-          <FilterMenu
+          <DropdownMenu
             classPrefix="versions"
             label={
               hiddenTypes.size === 0
@@ -357,7 +357,7 @@ export default function Versions({
                 {typeLabel(t)}
               </Checkbox>
             ))}
-          </FilterMenu>
+          </DropdownMenu>
           {archivedCount > 0 && (
             <Checkbox
               className="ui-filter__option versions__filter-option versions__archive-option"
