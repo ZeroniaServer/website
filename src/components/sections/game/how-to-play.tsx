@@ -52,7 +52,6 @@ export default function HowToPlay({
 }) {
   const [active, setActive] = useState(0);
   const [dominant, setDominant] = useState<Record<number, string>>({});
-  const layoutRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -75,35 +74,14 @@ export default function HowToPlay({
     return () => observer.disconnect();
   }, [categories.length]);
 
-  // keep the rail vertically centered in the viewport
   useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const layout = layoutRef.current;
-      const rail = railRef.current;
-      if (!layout || !rail) return;
-      if (window.matchMedia("(max-width: 40rem)").matches) {
-        rail.style.transform = "";
-        return;
-      }
-      const layoutRect = layout.getBoundingClientRect();
-      const railHeight = rail.offsetHeight;
-      const raw = window.innerHeight / 2 - railHeight / 2 - layoutRect.top;
-      const clamped = Math.max(0, Math.min(raw, layoutRect.height - railHeight));
-      rail.style.transform = `translateY(${clamped}px)`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
+    const rail = railRef.current;
+    if (!rail) return;
+    const update = () => rail.style.setProperty("--htp-rail-height", `${rail.offsetHeight}px`);
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    const observer = new ResizeObserver(update);
+    observer.observe(rail);
+    return () => observer.disconnect();
   }, [categories.length]);
 
   useEffect(() => () => window.clearTimeout(suppressTimer.current), []);
@@ -168,7 +146,7 @@ export default function HowToPlay({
   return (
     <div className="htp">
       {intro && <CustomMarkdown className="htp__intro" text={intro} slug={slug} />}
-      <div className="htp__layout" ref={layoutRef}>
+      <div className="htp__layout">
         <nav className="htp__rail" aria-label="How to play categories" ref={railRef}>
           <div className="htp__rail-scrollbar" aria-hidden="true">
             <div

@@ -15,12 +15,11 @@
 }
 
 .htp__rail {
-  position: relative;
+  position: sticky;
+  top: max(0px, calc((100vh - var(--htp-rail-height, 0px)) / 2));
   display: flex;
   align-items: stretch;
   gap: 0.6rem;
-  will-change: transform;
-  transition: transform 0.22s ease-out;
 }
 
 .htp__rail-icons {
