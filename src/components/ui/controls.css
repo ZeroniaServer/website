@@ -10,17 +10,24 @@
   font-size: 0.9rem;
   color: var(--color-text);
   background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-gray-dark);
+  border: 2px solid var(--color-bg);
   border-radius: var(--radius);
-}
-
-.ui-search {
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.1);
   padding-left: 2rem;
   background-image: url("../../assets/sprites/search.png");
   background-repeat: no-repeat;
   background-position: left 0.6rem center;
   background-size: 0.85rem;
   image-rendering: pixelated;
+}
+
+.ui-search::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.ui-search:focus {
+  border-color: var(--color-text);
   outline: none;
 }
 
