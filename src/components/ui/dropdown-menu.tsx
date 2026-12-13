@@ -17,6 +17,7 @@ interface DropdownMenuProps {
 export default function DropdownMenu({ classPrefix, label, children, open: controlledOpen, onOpenChange, ariaLabel, onMenuMouseLeave, trigger = "button", showArrow = true }: DropdownMenuProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
+  const Trigger = trigger === "plain" ? "button" : Button;
   const setOpen = (value: boolean) => {
     if (controlledOpen === undefined) setInternalOpen(value);
     onOpenChange?.(value);
@@ -44,17 +45,10 @@ export default function DropdownMenu({ classPrefix, label, children, open: contr
 
   return (
     <div className={`ui-filter ${classPrefix}__filter`} ref={ref}>
-      {trigger === "plain" ? (
-        <button type="button" className={`ui-filter__plain-toggle ${classPrefix}__filter-toggle`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={ariaLabel}>
-          {label}
-          {showArrow && <img className="ui-filter__arrow" src={arrowUrl} alt="" />}
-        </button>
-      ) : (
-        <Button type="button" className={`ui-filter__toggle ${classPrefix}__filter-toggle`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={ariaLabel}>
-          {label}
-          {showArrow && <img className="ui-filter__arrow" src={arrowUrl} alt="" />}
-        </Button>
-      )}
+      <Trigger type="button" className={`${trigger === "plain" ? "ui-filter__plain-toggle" : "ui-filter__toggle"} ${classPrefix}__filter-toggle`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={ariaLabel}>
+        {label}
+        {showArrow && <img className="ui-filter__arrow" src={arrowUrl} alt="" />}
+      </Trigger>
       {open && <div className={`ui-filter__menu ${classPrefix}__filter-menu`} onMouseLeave={onMenuMouseLeave}>{children}</div>}
     </div>
   );
