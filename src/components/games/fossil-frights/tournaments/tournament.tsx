@@ -13,6 +13,7 @@ import trophy from "../../../../assets/games/fossil-frights/tournament/trophy.pn
 import { gameAsset, type TournamentData } from "../../../../lib/games";
 import { DEEPSLATE, fieldStyle } from "../../../sections/section";
 import PlayerHead from "../../../ui/player-head";
+import PlayerCredit from "../../../ui/player-credit";
 import DropdownMenu from "../../../ui/dropdown-menu";
 import "../../../sections/game/hero.css";
 import "../../../sections/game/faq.css";
@@ -31,12 +32,7 @@ function Heads({ id }: { id: number | null }) {
     <span className="tournament__heads">
       {(players ?? [null, null]).map((name, i) =>
         name ? (
-          <span key={i} className="hero__credit tournament__player" tabIndex={0}>
-            <PlayerHead name={name} resolution={64} alt={name} />
-            <span className="hero__credit-tip pixel-frame">
-              <strong>{name}</strong>
-            </span>
-          </span>
+          <PlayerCredit key={i} name={name} className="tournament__player" />
         ) : (
           <img className="tournament__unknown" key={i} src={unknown} alt="Unknown player" />
         ),
@@ -382,8 +378,8 @@ export default function Tournament({ data, slug }: { data: TournamentData; slug:
 
   return (
     <TournamentContext.Provider value={data}>
-      <main className="tournament" style={background}>
-        <div className="tournament__inner">
+      <main className="standalone-page tournament" style={background}>
+        <div className="standalone-page__inner">
           <header className="tournament__header">
             <h1>
               <img src={gameAsset(slug, data.logo)} alt={data.title} />

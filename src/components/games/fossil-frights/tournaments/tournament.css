@@ -1,15 +1,6 @@
 .tournament {
   --tournament-glass: var(--panel-surface);
   --tournament-grid-width: 1290px;
-
-  min-height: 80vh;
-  padding: calc(var(--nav-h, 64px) + 4rem) 1.5rem 5rem;
-  image-rendering: pixelated;
-}
-
-.tournament__inner {
-  max-width: 1400px;
-  margin: 0 auto;
 }
 
 .tournament__header {

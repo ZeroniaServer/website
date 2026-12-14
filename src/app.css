@@ -211,3 +211,14 @@ input[type="checkbox"]:focus {
   position: relative;
   border: var(--frame-border);
 }
+
+.standalone-page {
+  min-height: 80vh;
+  padding: calc(var(--nav-h, 64px) + 4rem) 1.5rem 5rem;
+  image-rendering: pixelated;
+}
+
+.standalone-page__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}

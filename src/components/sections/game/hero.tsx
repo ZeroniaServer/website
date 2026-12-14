@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { gameAsset } from "../../../lib/games";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
 import McmetaImg from "../../ui/mcmeta-img";
-import PlayerHead from "../../ui/player-head";
+import PlayerCredit from "../../ui/player-credit";
 import { Button, ButtonLink, DisabledButton } from "../../ui/button";
 import { buttonStyle } from "../../../lib/button-style";
 import arrowUrl from "../../../assets/sprites/arrow_down.png";
@@ -68,13 +68,9 @@ export default function Hero({
   const hasCredits = primaryCredits.length > 0 || secondaryCredits.length > 0 || translatorCredits.length > 0;
 
   const renderCredit = (c: Credit) => (
-    <li key={c.player} className="hero__credit" tabIndex={0}>
-      <PlayerHead name={c.player} resolution={96} alt={c.player} loading="lazy" width={40} height={40} />
-      <span className="hero__credit-tip pixel-frame">
-        <strong>{c.player}</strong>
-        <CustomMarkdown text={c.roles.join(", ")} slug={slug} inline />
-      </span>
-    </li>
+    <PlayerCredit key={c.player} name={c.player} resolution={96} as="li">
+      <CustomMarkdown text={c.roles.join(", ")} slug={slug} inline />
+    </PlayerCredit>
   );
 
   const replay = () => {
