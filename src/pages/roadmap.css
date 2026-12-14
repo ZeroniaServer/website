@@ -30,6 +30,7 @@
 .roadmap__details,
 .roadmap__unscheduled {
   padding: 1.25rem;
+  border-color: var(--panel-border);
   background: var(--panel-surface);
 }
 
