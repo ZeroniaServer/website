@@ -70,8 +70,9 @@
       "description": "All players must try and stay alive on a grid that always forces you to move.",
       "color": "#e0673a",
       "media": {
-        "type": "image",
-        "src": "borderline.jpg"
+        "type": "video",
+        "src": "borderline.webm",
+        "thumbnail": "borderline.jpg"
       }
     }
   ]
