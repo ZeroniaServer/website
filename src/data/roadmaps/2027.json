@@ -1,0 +1,150 @@
+{
+  "title": "Zeronia 2027 Roadmap",
+  "year": 2027,
+  "projects": [
+    {
+      "name": "Rocket Riders 1.4",
+      "color": "#ffe43b",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "items": [
+        "Modification room overhaul"
+      ],
+      "team": [
+        "Evtema3",
+        "dork_orc",
+        "Polysquarazoid"
+      ]
+    },
+    {
+      "name": "CraftyCannoneers 1.2",
+      "color": "#53c9e9",
+      "start": "2027-06-01",
+      "end": "2027-08-31",
+      "items": [
+        "Team chest overhaul",
+        "New models (cannons, balls, etc)",
+        "New Mechanics",
+        "Gold shark easter egg",
+        "Kraken :)"
+      ],
+      "team": [
+        "Evtema3",
+        "Polysquarazoid",
+        "Sir_Sucho"
+      ]
+    },
+    {
+      "name": "SnowSkirmish2: Avalanche 1.1",
+      "color": "#ef4c4c",
+      "start": "2027-11-01",
+      "end": "2027-11-30",
+      "items": [
+        "New powerups",
+        "Various Fixes"
+      ],
+      "team": [
+        "Evtema3"
+      ]
+    },
+    {
+      "name": "Borderbox",
+      "color": "#303030",
+      "start": "2027-05-01",
+      "end": "2027-05-31",
+      "items": [
+        "Borderline rewrite",
+        "Now with a fake worldborder!",
+        "Original Soundtrack"
+      ],
+      "team": [
+        "Evtema3",
+        "dork_orc"
+      ]
+    },
+    {
+      "name": "FossilFrights 1.1",
+      "color": "#ffa800",
+      "start": "2027-01-01",
+      "end": "2027-03-15",
+      "items": [
+        "Heists balancing",
+        "Leaderboard Rewrite",
+        "Best of Frightmas",
+        "Blueprints",
+        "More Frights! (Kraken, Mirrors, etc)"
+      ],
+      "team": [
+        "Polysquarazoid",
+        "RiverTiger76",
+        "dork_orc",
+        "Hydrintegral",
+        "Sir_Sucho",
+        "Stuffy"
+      ],
+      "link": "https://github.com/orgs/ZeroniaServer/projects/1/views/1",
+      "group": "fossil-frights"
+    },
+    {
+      "name": "FossilFools 2027",
+      "color": "#ffa800",
+      "start": "2027-03-18",
+      "end": "2027-03-31",
+      "items": [
+        "Prophunt",
+        "Other stuff"
+      ],
+      "team": [
+        "Polysquarazoid",
+        "RiverTiger76",
+        "Hydrintegral",
+        "dork_orc"
+      ],
+      "link": "https://github.com/orgs/ZeroniaServer/projects/1/views/1",
+      "group": "fossil-frights"
+    },
+    {
+      "name": "Frightoween 2027",
+      "color": "#ffa800",
+      "start": "2027-09-01",
+      "end": "2027-10-31",
+      "items": [
+        "Themed Soundtrack",
+        "Sift Mechanic",
+        "Themed Museum Update",
+        "New Tasks?",
+        "New Loot?"
+      ],
+      "team": [
+        "Polysquarazoid",
+        "RiverTiger76",
+        "Sir_Sucho",
+        "Evtema3"
+      ],
+      "link": "https://github.com/orgs/ZeroniaServer/projects/1/views/1",
+      "group": "fossil-frights"
+    },
+    {
+      "name": "Planetary Pirates",
+      "color": "#a035f4",
+      "items": [
+        "Revive Old Planets",
+        "Build New Planets",
+        "Design Gameplay"
+      ],
+      "team": [
+        "YZEROgame"
+      ]
+    },
+    {
+      "name": "Howl and Hoard",
+      "color": "#4246cb",
+      "items": [
+        "Info coming soon"
+      ],
+      "team": [
+        "Nightlibra"
+      ]
+    }
+  ]
+}
