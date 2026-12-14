@@ -105,6 +105,7 @@
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   text-align: left;
+  text-decoration: none;
   color: var(--color-text);
   background: transparent;
   border: none;
