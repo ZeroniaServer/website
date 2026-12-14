@@ -18,6 +18,7 @@ function runPathSuffix(): string {
 function normalizePath(): void {
   const canonical = currentSlug();
   const segments = window.location.pathname.toLowerCase().split("/").filter(Boolean);
+  if (segments[0] === "roadmap" && segments.length === 2) return;
   const tournament = segments.length === 3 && segments[1] === "tournaments" && getTournament(canonical, segments[2]);
   const path = tournament ? `/${canonical}/tournaments/${segments[2]}` : canonical ? `/${canonical}${runPathSuffix()}` : "/";
   if (window.location.pathname !== path)
