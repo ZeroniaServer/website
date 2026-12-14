@@ -361,6 +361,10 @@ export default function Tournament({ data, slug }: { data: TournamentData; slug:
     })),
   );
   const champions = team(data, data.victory);
+  const games = [...data.games].sort((a, b) => {
+    const complete = (sides: Side[]) => sides.length === 2 && sides.every((side) => Number.isInteger(side.score));
+    return Number(complete(b.teams)) - Number(complete(a.teams));
+  });
 
   useLayoutEffect(() => {
     const positions = previousPositions.current;
@@ -401,7 +405,7 @@ export default function Tournament({ data, slug }: { data: TournamentData; slug:
             aria-label="Tournament games"
             className={`tournament__grid${selected !== null ? " tournament__grid--filtered" : ""}`}
           >
-            {data.games.map((game) => (
+            {games.map((game) => (
               <Match
                 key={game.game}
                 sides={game.teams}
