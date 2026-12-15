@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import Seo from "./seo";
 import NotFound from "./404";
 import navData from "../data/navbar/navbar.json";
@@ -9,8 +9,11 @@ import MarkdownPreview from "../pages/markdown-preview";
 import Roadmap, { getRoadmap } from "../pages/roadmap";
 import Tournament from "./games/fossil-frights/tournaments/tournament";
 
-const pages = new Map<string, { component: ComponentType; title: string }>([
+const Packager = lazy(() => import("../pages/packager"));
+
+const pages = new Map<string, { component: ComponentType; title: string; description?: string }>([
   ["markdown-preview", { component: MarkdownPreview, title: "Markdown Preview | Zeronia" }],
+  ["packager", { component: Packager, title: "Packager | Zeronia", description: "Prepare Minecraft worlds and resource packs for distribution with the Zeronia Packager." }],
 ]);
 
 const listedSlugs = new Set(
@@ -27,7 +30,7 @@ export default function PageRouter({ slug }: { slug: string }) {
     !page && !tournament && !roadmap && Boolean(slug) && !getGame(slug) && !listedSlugs.has(slug);
   const Page = page?.component;
   const metadata = page
-    ? { title: page.title, path: `/${slug}` }
+    ? { title: page.title, path: `/${slug}`, description: page.description }
     : roadmap
       ? { title: `${roadmap.title} | Zeronia`, path: window.location.pathname }
       : tournament
@@ -38,7 +41,7 @@ export default function PageRouter({ slug }: { slug: string }) {
     <>
       <Seo slug={slug} notFound={isUnknown} page={metadata} />
       {Page ? (
-        <Page />
+        <Suspense fallback={<main className="standalone-page"><p role="status">Loading...</p></main>}><Page /></Suspense>
       ) : roadmap ? (
         <Roadmap data={roadmap} />
       ) : tournament ? (

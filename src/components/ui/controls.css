@@ -2,6 +2,16 @@
   position: relative;
 }
 
+input.ui-checkbox__delete:checked {
+  background-color: var(--color-red);
+  background-image: url("../../assets/sprites/trash.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0.5rem;
+  image-rendering: pixelated;
+}
+
+.ui-input,
 .ui-search {
   box-sizing: border-box;
   height: 2.2rem;
@@ -13,6 +23,9 @@
   border: 2px solid var(--color-bg);
   border-radius: var(--radius);
   box-shadow: var(--input-inset);
+}
+
+.ui-search {
   padding-left: 2rem;
   background-image: url("../../assets/sprites/search.png");
   background-repeat: no-repeat;
@@ -21,11 +34,13 @@
   image-rendering: pixelated;
 }
 
+.ui-input::placeholder,
 .ui-search::placeholder {
   color: var(--color-muted);
   opacity: 1;
 }
 
+.ui-input:focus,
 .ui-search:focus {
   border-color: var(--color-text);
   outline: none;

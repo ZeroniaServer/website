@@ -34,7 +34,7 @@ export default function Seo({
 }: {
   slug: string;
   notFound?: boolean;
-  page?: { title: string; path: string };
+  page?: { title: string; path: string; description?: string };
 }) {
   const game = slug ? getGame(slug) : undefined;
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Seo({
     const version = typeof hero?.version === "string" ? hero.version : "";
     const title =
       page?.title ?? (game ? `${name} | Zeronia` : "Zeronia | Minecraft Minigames & Maps");
-    const description = DEFAULT_DESCRIPTION;
+    const description = page?.description ?? DEFAULT_DESCRIPTION;
     const url = `${SITE}${page?.path ?? (game ? `/${slug}` : "/")}`;
     document.title = title;
     setMeta("description", description);
@@ -90,6 +90,6 @@ export default function Seo({
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
-  }, [game, notFound, slug, page?.title, page?.path]);
+  }, [game, notFound, slug, page?.title, page?.path, page?.description]);
   return null;
 }

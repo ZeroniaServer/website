@@ -1,0 +1,86 @@
+import { cleanWorld, openWorld } from "./cleaner/world";
+import { addResourcePack, openResourcePack } from "./cleaner/resourcepacks";
+import type { ResourcePack, Result, Selection, World } from "./cleaner/types";
+import type { CleanupSettings } from "./cleaner/rules";
+
+type Request =
+  | { id: number; type: "world"; file: File }
+  | {
+      id: number;
+      type: "clean";
+      selection: Selection;
+      settings: CleanupSettings;
+    }
+  | { id: number; type: "resource"; file: File }
+  | {
+      id: number;
+      type: "finish";
+      folders?: Set<string>;
+      settings: CleanupSettings;
+    };
+
+let world: World | undefined;
+let resource: ResourcePack | undefined;
+let result: Result | undefined;
+const post = (message: unknown) => self.postMessage(message);
+
+self.addEventListener("message", async (event: MessageEvent<Request>) => {
+  const request = event.data;
+  const progress = (message: string) =>
+    post({ id: request.id, progress: message });
+  try {
+    let value: unknown;
+    if (request.type === "world") {
+      result = undefined;
+      resource = undefined;
+      world = await openWorld(request.file);
+      value = {
+        dimensions: world.dimensions,
+        datapacks: world.datapacks,
+        storage: world.storage,
+        changes: world.entries.flatMap(([path, entry]) => {
+          const normalized = path.replace(/\\/g, "/");
+          if (world!.root && !normalized.startsWith(world!.root)) return [];
+          const relative = normalized.slice(world!.root.length);
+          return relative
+            ? [{ path: relative, directory: entry.dir, removed: false }]
+            : [];
+        }),
+      };
+    } else if (request.type === "clean") {
+      if (!world) throw new Error("Select a world first.");
+      result = await cleanWorld(
+        world,
+        request.selection,
+        request.settings,
+        progress,
+      );
+      value = result.changes;
+    } else if (request.type === "resource") {
+      resource = await openResourcePack(request.file);
+      value = resource.folders;
+    } else {
+      if (!result) throw new Error("The world is not ready.");
+      if (request.folders && resource)
+        await addResourcePack(
+          result,
+          resource,
+          request.folders,
+          request.settings,
+          progress,
+        );
+      progress("Preparing download...");
+      const blob = await result.zip.generateAsync({
+        type: "blob",
+        compression: "DEFLATE",
+      });
+      value = { blob, changes: result.changes };
+    }
+    post({ id: request.id, value });
+  } catch (error) {
+    post({
+      id: request.id,
+      error: error instanceof Error ? error.message : "Processing failed.",
+    });
+  }
+});

@@ -1,0 +1,30 @@
+import type JSZip from "jszip";
+import type { ArchiveEntries } from "./discovery";
+
+export interface World {
+  entries: ArchiveEntries;
+  root: string;
+  dimensions: string[];
+  datapacks: string[];
+  storage: string[];
+}
+export interface ResourcePack {
+  entries: ArchiveEntries;
+  root: string;
+  folders: string[];
+}
+export interface Selection {
+  dimensions: Set<string>;
+  datapacks: Set<string>;
+  storage: Set<string>;
+}
+export interface Change {
+  path: string;
+  removed: boolean;
+  directory?: boolean;
+}
+export interface Result {
+  zip: JSZip;
+  changes: Change[];
+}
+export type Progress = (message: string) => void;

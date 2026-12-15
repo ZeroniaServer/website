@@ -1,0 +1,314 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  defaultCleanupSettings,
+  type CleanupSettings,
+} from "./cleaner/rules";
+import type { Change, Selection } from "./cleaner/types";
+
+type Step =
+  | "upload"
+  | "dimensions"
+  | "datapacks"
+  | "storage"
+  | "resource"
+  | "folders"
+  | "download";
+type Inventory = {
+  dimensions: string[];
+  datapacks: string[];
+  storage: string[];
+  changes: Change[];
+};
+export const keys = {
+  dimensions: "atlas-cleaner-selected-dimensions",
+  datapacks: "atlas-cleaner-selected-datapacks",
+  storage: "atlas-cleaner-selected-command-storage",
+  folders: "atlas-cleaner-selected-resource-folders",
+  settings: "atlas-cleaner-cleanup-settings",
+};
+function readItems(key: string): Set<string> {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) ?? "null");
+    return new Set(
+      Array.isArray(value)
+        ? value.filter((item) => typeof item === "string")
+        : [],
+    );
+  } catch {
+    return new Set();
+  }
+}
+export function save(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* Storage is optional. */
+  }
+}
+function readSettings(): CleanupSettings {
+  try {
+    const saved = JSON.parse(localStorage.getItem(keys.settings) ?? "null");
+    return Object.fromEntries(
+      Object.entries(defaultCleanupSettings).map(([key, fallback]) => [
+        key,
+        saved && key in saved ? Boolean(saved[key]) : fallback,
+      ]),
+    ) as unknown as CleanupSettings;
+  } catch {
+    return { ...defaultCleanupSettings };
+  }
+}
+export function safeName(name: string, fallback: string): string {
+  const value = name.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g, "-") || fallback;
+  return /\.zip$/i.test(value) ? value : `${value}.zip`;
+}
+
+export function usePackager() {
+  const [step, setStep] = useState<Step>("upload");
+  const [inventory, setInventory] = useState<Inventory>({
+    dimensions: [],
+    datapacks: [],
+    storage: [],
+    changes: [],
+  });
+  const [dimensions, setDimensions] = useState(() =>
+    readItems(keys.dimensions),
+  );
+  const [datapacks, setDatapacks] = useState(() => readItems(keys.datapacks));
+  const [storage, setStorage] = useState(() => readItems(keys.storage));
+  const [folders, setFolders] = useState(() => readItems(keys.folders));
+  const [resourceFolders, setResourceFolders] = useState<string[]>([]);
+  const [settings, setSettings] = useState(readSettings);
+  const [runSettings, setRunSettings] = useState(settings);
+  const [changes, setChanges] = useState<Change[]>([]);
+  const [blob, setBlob] = useState<Blob>();
+  const [filename, setFilename] = useState("Filename.zip");
+  const [fallbackName, setFallbackName] = useState("Filename.zip");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [panelOpen, setPanelOpen] = useState(false);
+  const worker = useRef<Worker>();
+  const counter = useRef(0);
+  const pending = useRef(
+    new Map<
+      number,
+      { resolve: (value: unknown) => void; reject: (error: Error) => void }
+    >(),
+  );
+  const fileInput = useRef<HTMLInputElement>(null);
+  const resourceInput = useRef<HTMLInputElement>(null);
+  const filenameBeforeEdit = useRef(filename);
+
+  useEffect(() => {
+    const instance = new Worker(
+      new URL("./worker.ts", import.meta.url),
+      {
+        type: "module",
+      },
+    );
+    worker.current = instance;
+    instance.onmessage = ({ data }) => {
+      if (data.progress) {
+        setBusy(data.progress);
+        return;
+      }
+      const task = pending.current.get(data.id);
+      if (!task) return;
+      pending.current.delete(data.id);
+      if (data.error) task.reject(new Error(data.error));
+      else task.resolve(data.value);
+    };
+    instance.onerror = () => {
+      instance.terminate();
+      worker.current = undefined;
+      for (const task of pending.current.values())
+        task.reject(new Error("The processing worker stopped unexpectedly."));
+      pending.current.clear();
+    };
+    const tasks = pending.current;
+    return () => {
+      instance.terminate();
+      for (const task of tasks.values()) task.reject(new Error("Page closed."));
+      tasks.clear();
+    };
+  }, []);
+
+  function request<T>(message: Record<string, unknown>): Promise<T> {
+    return new Promise((resolve, reject) => {
+      if (!worker.current) {
+        reject(new Error("The packager is not ready yet."));
+        return;
+      }
+      const id = ++counter.current;
+      pending.current.set(id, {
+        resolve: (value) => resolve(value as T),
+        reject,
+      });
+      worker.current.postMessage({ ...message, id });
+    });
+  }
+  async function run<T>(
+    label: string,
+    action: () => Promise<T>,
+  ): Promise<T | undefined> {
+    setError("");
+    setBusy(label);
+    try {
+      return await action();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Processing failed.");
+      return undefined;
+    } finally {
+      setBusy("");
+    }
+  }
+  async function upload(file?: File) {
+    if (!file || busy) return;
+    const found = await run("Loading world...", () =>
+      request<Inventory>({ type: "world", file }),
+    );
+    if (!found) return;
+    const name = `${file.name.replace(/\.zip$/i, "")}-cleaned.zip`;
+    setFallbackName(name);
+    setFilename(name);
+    setBlob(undefined);
+    setChanges(found.changes);
+    setInventory(found);
+    setPanelOpen(false);
+    if (found.dimensions.length > 1) setStep("dimensions");
+    else if (found.datapacks.length > 1) setStep("datapacks");
+    else if (found.storage.length) setStep("storage");
+    else await process(found, new Set(), new Set(), new Set());
+  }
+  async function process(
+    found: Inventory,
+    selectedDimensions: Set<string>,
+    selectedDatapacks: Set<string>,
+    selectedStorage: Set<string>,
+  ) {
+    const selection: Selection = {
+      dimensions: selectedDimensions,
+      datapacks: selectedDatapacks,
+      storage: selectedStorage,
+    };
+    const snapshot = { ...settings };
+    setRunSettings(snapshot);
+    const result = await run("Analyzing world...", () =>
+      request<Change[]>({ type: "clean", selection, settings: snapshot }),
+    );
+    if (result) {
+      setChanges(result);
+      setStep("resource");
+    } else if (found.datapacks.length > 1) setStep("datapacks");
+    else if (found.storage.length) setStep("storage");
+    else if (found.dimensions.length > 1) setStep("dimensions");
+    else setStep("upload");
+  }
+  async function advanceDimensions() {
+    const chosen = new Set(
+      inventory.dimensions.filter((item) => dimensions.has(item)),
+    );
+    save(keys.dimensions, [...chosen]);
+    if (inventory.datapacks.length > 1) setStep("datapacks");
+    else if (inventory.storage.length) setStep("storage");
+    else await process(inventory, chosen, new Set(), new Set());
+  }
+  async function advanceDatapacks() {
+    const chosen = new Set(
+      inventory.datapacks.filter((item) => datapacks.has(item)),
+    );
+    save(keys.datapacks, [...chosen]);
+    const dims =
+      inventory.dimensions.length > 1
+        ? new Set(inventory.dimensions.filter((item) => dimensions.has(item)))
+        : new Set<string>();
+    if (inventory.storage.length) setStep("storage");
+    else await process(inventory, dims, chosen, new Set());
+  }
+  async function advanceStorage() {
+    const chosen = new Set(
+      inventory.storage.filter((item) => storage.has(item)),
+    );
+    save(keys.storage, [...chosen]);
+    await process(
+      inventory,
+      inventory.dimensions.length > 1
+        ? new Set(inventory.dimensions.filter((item) => dimensions.has(item)))
+        : new Set(),
+      inventory.datapacks.length > 1
+        ? new Set(inventory.datapacks.filter((item) => datapacks.has(item)))
+        : new Set(),
+      chosen,
+    );
+  }
+  async function resourceUpload(file?: File) {
+    if (!file || busy) return;
+    const found = await run("Loading resource pack...", () =>
+      request<string[]>({ type: "resource", file }),
+    );
+    if (!found) return;
+    setResourceFolders(found);
+    if (found.some((item) => item !== "assets")) setStep("folders");
+    else await finish(new Set());
+  }
+  async function finish(selectedFolders?: Set<string>) {
+    const output = await run("Preparing download...", () =>
+      request<{ blob: Blob; changes: Change[] }>({
+        type: "finish",
+        folders: selectedFolders,
+        settings: runSettings,
+      }),
+    );
+    if (output) {
+      setBlob(output.blob);
+      setChanges(output.changes);
+      setStep("download");
+    } else setStep("resource");
+  }
+  function download() {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = safeName(filename, fallbackName);
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return {
+    step,
+    setStep,
+    inventory,
+    dimensions,
+    setDimensions,
+    datapacks,
+    setDatapacks,
+    storage,
+    setStorage,
+    folders,
+    setFolders,
+    resourceFolders,
+    settings,
+    setSettings,
+    changes,
+    setChanges,
+    blob,
+    setBlob,
+    filename,
+    setFilename,
+    fallbackName,
+    busy,
+    error,
+    panelOpen,
+    setPanelOpen,
+    fileInput,
+    resourceInput,
+    filenameBeforeEdit,
+    upload,
+    advanceDimensions,
+    advanceDatapacks,
+    advanceStorage,
+    resourceUpload,
+    finish,
+    download,
+  };
+}

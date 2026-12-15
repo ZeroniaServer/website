@@ -200,7 +200,8 @@ input[type="checkbox"]:focus {
 
 .hero__download,
 .versions__dl--available,
-.seasonal__download {
+.seasonal__download,
+.mc-button--green {
   --btn-bg: var(--color-green-dark);
   --btn-bg-hover: var(--color-green);
   --btn-bg-active: var(--color-green-shadow);

@@ -173,6 +173,9 @@ export default function Footer() {
             <a className="footer__link" href="/roadmap/2027">
               Roadmap
             </a>
+            <a className="footer__link" href="/packager">
+              Packager
+            </a>
           </div>
 
           {dropdown.map((section, i) => (

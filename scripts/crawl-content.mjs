@@ -9,7 +9,7 @@ export function crawlContent(navbar) {
       .find((group) => group.header === "Released")
       ?.items.map((item) => item.route.replace(/^\//, "")) ?? [],
   );
-  const urls = ["", ...slugs];
+  const urls = ["", "packager", ...slugs];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((slug) => `  <url><loc>https://zeronia.org/${slug}</loc></url>`).join("\n")}
