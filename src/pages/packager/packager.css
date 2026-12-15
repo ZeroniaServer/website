@@ -113,7 +113,7 @@
 .packager__selection h2 {
   margin: 0 0 0.75rem;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: 0.96rem;
 }
 
 .packager__selection-list {
@@ -165,7 +165,7 @@
 .packager__panel-heading h2 {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: 0.96rem;
 }
 
 .packager__expander {
@@ -176,8 +176,7 @@
   border: 0;
   color: var(--color-muted);
   background: transparent;
-  font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.96rem;
   text-decoration: underline;
   cursor: pointer;
 }

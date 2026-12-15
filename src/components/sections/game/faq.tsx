@@ -6,7 +6,6 @@ import Checkbox from "../../ui/checkbox";
 import SearchInput from "../../ui/search-input";
 import Pagination from "../../ui/pagination";
 import { gameAssetIfExists } from "../../../lib/games";
-import { toSmallCaps } from "../../../lib/text";
 import pinnedIcon from "../../../assets/sprites/pinned.png";
 import "./faq.css";
 
@@ -44,7 +43,7 @@ function FaqTags({ slug, faq }: { slug: string; faq: FaqEntry }) {
         return (
           <span className="faq__tag" key={normalized.toLowerCase()} title={label}>
             {icon && <img className="faq__tag-icon" src={icon} alt="" />}
-            <span className="faq__tag-label">{toSmallCaps(label)}</span>
+            <span className="faq__tag-label small-caps">{label}</span>
           </span>
         );
       })}
@@ -157,7 +156,7 @@ export default function Faq({
             <DropdownMenu classPrefix="faq" label={hiddenTags.size === 0 ? "All tags" : `${tagOptions.length - hiddenTags.size}/${tagOptions.length} tags`}>
               {tagOptions.map((tag) => (
                 <Checkbox key={tag.toLowerCase()} className="ui-filter__option faq__filter-option" checked={!hiddenTags.has(tag.toLowerCase())} onChange={() => toggleTag(tag)}>
-                  {toSmallCaps(tagLabel(tag))}
+                  <span className="small-caps">{tagLabel(tag)}</span>
                 </Checkbox>
               ))}
             </DropdownMenu>

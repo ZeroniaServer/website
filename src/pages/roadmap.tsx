@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import logo from "../assets/logo/logo.png";
-import { toSmallCaps } from "../lib/text";
 import { DEEPSLATE, fieldStyle } from "../components/sections/section";
 import PlayerCredit from "../components/ui/player-credit";
 import CustomMarkdown from "../components/custom-markdown";
@@ -137,8 +136,8 @@ export default function Roadmap({ data }: { data: RoadmapData }) {
           <div className="roadmap__chart">
             <div className="roadmap__months">
               {months.map((month, index) => (
-                <span key={month} className={index === currentMonth ? "roadmap__current-month" : undefined}>
-                  {toSmallCaps(month)}
+                <span key={month} className={`small-caps${index === currentMonth ? " roadmap__current-month" : ""}`}>
+                  {month}
                 </span>
               ))}
             </div>

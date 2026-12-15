@@ -5,7 +5,6 @@ import Checkbox from "../../components/ui/checkbox";
 import SelectionStep from "./components/form";
 import ChangeTree from "./components/changes-tree";
 import { keys, safeName, save, usePackager } from "./workflow";
-import { toSmallCaps } from "../../lib/text";
 import arrowUrl from "../../assets/sprites/arrow_down.png";
 import loadingUrl from "../../assets/sprites/loading.svg";
 import "./packager.css";
@@ -265,16 +264,16 @@ export default function Packager() {
             )}
             <div className="packager__panel">
               <div className="packager__panel-heading">
-                <h2 aria-label={panelLabel}>{toSmallCaps(panelLabel)}</h2>
+                <h2 className="small-caps">{panelLabel}</h2>
                 <button
                   type="button"
-                  className="packager__expander"
+                  className="packager__expander small-caps"
                   aria-expanded={panelOpen}
                   aria-controls="packager-panel"
                   aria-label={expanderLabel}
                   onClick={() => setPanelOpen(!panelOpen)}
                 >
-                  {toSmallCaps(expanderLabel)}
+                  {expanderLabel}
                   <img
                     className="packager__expander-arrow"
                     src={arrowUrl}
@@ -307,7 +306,7 @@ export default function Packager() {
                         can also be selected for removal, and resource packs are
                         cleaned and packaged automatically.
                       </p>
-                      <h3 aria-label="Settings">{toSmallCaps("Settings")}</h3>
+                      <h3 className="small-caps">Settings</h3>
                       <div className="packager__settings">
                         {(
                           [

@@ -137,13 +137,13 @@ function TeamFilter({
       </div>
       <div className="tournament__filter-stats">
         {selected === null ? (
-          <span>ɴᴏ ᴛᴇᴀᴍ ꜱᴇʟᴇᴄᴛᴇᴅ</span>
+          <span className="small-caps">No team selected</span>
         ) : (
           <>
-            <span>
-              {wins}/{completed.length} ᴠɪᴄᴛᴏʀɪᴇꜱ
+            <span className="small-caps">
+              {wins}/{completed.length} victories
             </span>
-            <span>${stolen.toLocaleString("en-US")} ꜱᴛᴏʟᴇɴ</span>
+            <span className="small-caps">${stolen.toLocaleString("en-US")} stolen</span>
           </>
         )}
       </div>
@@ -172,14 +172,14 @@ function Countdown() {
       className="tournament__countdown"
       aria-label={`${beforeStart ? "Starts" : "Ends"} in ${days} days and ${hours % 24} hours`}
     >
-      <span className="tournament__countdown-label">{beforeStart ? "ꜱᴛᴀʀᴛꜱ ɪɴ" : "ᴇɴᴅꜱ ɪɴ"}…</span>
+      <span className="tournament__countdown-label small-caps">{beforeStart ? "Starts in" : "Ends in"}…</span>
       <div className="tournament__countdown-group">
         <span className="tournament__countdown-digits">
           <span>
             <span>{days}</span>
           </span>
         </span>
-        <span>ᴅᴀʏꜱ</span>
+        <span className="small-caps">days</span>
       </div>
       <div className="tournament__countdown-group">
         <span className="tournament__countdown-digits">
@@ -189,7 +189,7 @@ function Countdown() {
             </span>
           ))}
         </span>
-        <span>ʜᴏᴜʀꜱ</span>
+        <span className="small-caps">hours</span>
       </div>
     </div>
   );
@@ -282,25 +282,25 @@ function Match({
             <span className="tournament__result">
               {complete ? (
                 side.score === -1 ? (
-                  <span>ꜰᴏʀꜰᴇɪᴛ</span>
+                  <span className="small-caps">forfeit</span>
                 ) : (
                   <>
-                    <span>
+                    <span className="small-caps">
                       {side.score === other.score
-                        ? "ᴛɪᴇ"
+                        ? "tie"
                         : state === "winner"
-                          ? "ᴠɪᴄᴛᴏʀʏ"
-                          : "ᴅᴇꜰᴇᴀᴛ"}
+                          ? "victory"
+                          : "defeat"}
                     </span>
                     <br />
                     <span className="tournament__score">${side.score}</span>
                   </>
                 )
               ) : (
-                <span>
-                  ᴀᴡᴀɪᴛɪɴɢ
+                <span className="small-caps">
+                  awaiting
                   <br />
-                  ʀᴇꜱᴜʟᴛꜱ
+                  results
                 </span>
               )}
             </span>

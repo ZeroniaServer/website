@@ -1,6 +1,5 @@
 import Checkbox from "../../../components/ui/checkbox";
 import { Button } from "../../../components/ui/button";
-import { toSmallCaps } from "../../../lib/text";
 
 export default function SelectionStep({
   title,
@@ -21,7 +20,7 @@ export default function SelectionStep({
 }) {
   return (
     <div className="packager__selection">
-      <h2 aria-label={title}>{toSmallCaps(title)}</h2>
+      <h2 className="small-caps">{title}</h2>
       <div className="packager__selection-list">
         {items.map((item) =>
           item === fixed ? (

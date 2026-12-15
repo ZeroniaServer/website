@@ -54,6 +54,20 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Minecraft Small Caps";
+  src: url("./assets/font/minecraft-smallcaps.otf") format("opentype");
+  size-adjust: 50%;
+  font-display: swap;
+}
+
+.small-caps {
+  font-family: "Minecraft Small Caps", var(--font-body);
+  font-weight: normal;
+  font-size: inherit;
+  text-transform: uppercase;
+}
+
 * {
   box-sizing: border-box;
 }
