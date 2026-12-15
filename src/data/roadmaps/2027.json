@@ -17,7 +17,7 @@
       ]
     },
     {
-      "name": "CraftyCannoneers 1.2",
+      "name": "Crafty Cannoneers 1.2",
       "color": "#53c9e9",
       "start": "2027-06-01",
       "end": "2027-08-31",
@@ -35,10 +35,10 @@
       ]
     },
     {
-      "name": "SnowSkirmish2: Avalanche 1.1",
+      "name": "Snowy Skirmish 2: Avalanche 1.1",
       "color": "#ef4c4c",
-      "start": "2027-11-01",
-      "end": "2027-11-30",
+      "start": "2027-10-15",
+      "end": "2027-12-15",
       "items": [
         "New powerups",
         "Various Fixes"
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "FossilFrights 1.1",
+      "name": "Fossil Frights 1.1",
       "color": "#ffa800",
       "start": "2027-01-01",
       "end": "2027-03-15",
@@ -86,7 +86,7 @@
       "group": "fossil-frights"
     },
     {
-      "name": "FossilFools 2027",
+      "name": "Fossil Fools 2027",
       "color": "#ffa800",
       "start": "2027-03-18",
       "end": "2027-03-31",
