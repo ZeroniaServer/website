@@ -8,8 +8,10 @@
       "start": "2027-01-01",
       "end": "2027-01-31",
       "items": [
-        "Modification room overhaul"
+        "Modification room overhaul",
+        "Classic mode"
       ],
+      "link": "https://trello.com/b/fTkN1T49/rocket-riders",
       "team": [
         "Evtema3",
         "dork_orc",
@@ -28,6 +30,7 @@
         "Gold shark easter egg",
         "Kraken :)"
       ],
+      "link": "https://trello.com/b/wGPHwTvh/crafty-cannoneers",
       "team": [
         "Evtema3",
         "Polysquarazoid",
@@ -41,8 +44,9 @@
       "end": "2027-12-15",
       "items": [
         "New powerups",
-        "Various Fixes"
+        "Various fixes"
       ],
+      "link": "https://trello.com/b/6F2xNTTg/snowy-skirmish-avalanche",
       "team": [
         "Evtema3"
       ]
@@ -55,7 +59,7 @@
       "items": [
         "Borderline rewrite",
         "Now with a fake worldborder!",
-        "Original Soundtrack"
+        "Original soundtrack"
       ],
       "team": [
         "Evtema3",
@@ -69,10 +73,10 @@
       "end": "2027-03-15",
       "items": [
         "Heists balancing",
-        "Leaderboard Rewrite",
+        "Leaderboard rewrite",
         "Best of Frightmas",
         "Blueprints",
-        "More Frights! (Kraken, Mirrors, etc)"
+        "More frights! (Kraken, mirrors, etc.)"
       ],
       "team": [
         "Polysquarazoid",
@@ -91,7 +95,7 @@
       "start": "2027-03-18",
       "end": "2027-03-31",
       "items": [
-        "Prophunt",
+        "Prop Hunt mode",
         "Other stuff"
       ],
       "team": [
@@ -109,11 +113,11 @@
       "start": "2027-09-01",
       "end": "2027-10-31",
       "items": [
-        "Themed Soundtrack",
-        "Sift Mechanic",
-        "Themed Museum Update",
-        "New Tasks?",
-        "New Loot?"
+        "Themed soundtrack",
+        "Sift mechanic",
+        "Themed museum update",
+        "New tasks?",
+        "New loot?"
       ],
       "team": [
         "Polysquarazoid",
@@ -128,10 +132,11 @@
       "name": "Planetary Pirates",
       "color": "#a035f4",
       "items": [
-        "Revive Old Planets",
-        "Build New Planets",
-        "Design Gameplay"
+        "Revive old planets",
+        "Build new planets",
+        "Design gameplay"
       ],
+      "link": "https://trello.com/b/o1lVuI9D/planetary-pirates",
       "team": [
         "YZEROgame"
       ]
@@ -143,7 +148,7 @@
         "Info coming soon"
       ],
       "team": [
-        "Nightlibra"
+        "nightlibra"
       ]
     }
   ]
