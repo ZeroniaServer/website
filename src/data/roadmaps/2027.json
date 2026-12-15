@@ -21,8 +21,8 @@
     {
       "name": "Crafty Cannoneers 1.2",
       "color": "#53c9e9",
-      "start": "2027-06-01",
-      "end": "2027-08-31",
+      "start": "2027-04-15",
+      "end": "2027-07-15",
       "items": [
         "Team chest overhaul",
         "New models (cannons, balls, etc)",
@@ -54,8 +54,8 @@
     {
       "name": "Borderbox",
       "color": "#303030",
-      "start": "2027-05-01",
-      "end": "2027-05-31",
+      "start": "2027-07-16",
+      "end": "2027-08-14",
       "items": [
         "Borderline rewrite",
         "Now with a fake worldborder!",
@@ -110,8 +110,8 @@
     {
       "name": "Frightoween 2027",
       "color": "#ffa800",
-      "start": "2027-09-01",
-      "end": "2027-10-31",
+      "start": "2027-08-01",
+      "end": "2027-09-30",
       "items": [
         "Themed soundtrack",
         "Sift mechanic",
