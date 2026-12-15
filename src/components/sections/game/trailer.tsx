@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { youtubeId } from "../../../lib/youtube";
 import CustomMarkdown, { markdownToText } from "../../custom-markdown";
+import playIcon from "../../../assets/sprites/play.svg";
 import "./trailer.css";
 
 interface TrailerVideo {
@@ -96,9 +97,7 @@ export default function Trailer({
                 {!isActive && (
                   <span className="trailer__thumb-play" aria-hidden="true">
                     <span className="trailer__thumb-play-circle">
-                      <svg viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
+                      <img className="trailer__play-icon" src={playIcon} alt="" />
                     </span>
                   </span>
                 )}

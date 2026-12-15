@@ -187,10 +187,18 @@
   cursor: pointer;
 }
 
-.packager__expander-arrow,
 .packager__tree-arrow {
   width: 0.55rem;
   height: auto;
+  image-rendering: pixelated;
+}
+
+.packager__expander-arrow {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  background-color: currentColor;
+  mask: url("../../assets/sprites/arrow_down.png") center / contain no-repeat;
   image-rendering: pixelated;
 }
 

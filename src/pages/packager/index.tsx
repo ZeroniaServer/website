@@ -5,8 +5,8 @@ import Checkbox from "../../components/ui/checkbox";
 import SelectionStep from "./components/form";
 import ChangeTree from "./components/changes-tree";
 import { keys, safeName, save, usePackager } from "./workflow";
-import arrowUrl from "../../assets/sprites/arrow_down.png";
 import loadingUrl from "../../assets/sprites/loading.svg";
+import uploadUrl from "../../assets/sprites/upload.png";
 import "./packager.css";
 
 export default function Packager() {
@@ -99,16 +99,13 @@ export default function Packager() {
                 <>
                   {step === "upload" && (
                     <>
-                      <svg
+                      <img
                         className="packager__upload-icon"
-                        width="19"
+                        width="21"
                         height="21"
-                        viewBox="0 0 19 21"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M10.5.5h-2v2h-2v2h-2v2h2v-2h2v12h2v-12h2v2h2v-2h-2v-2h-2zM4.5 8.5h-4v12h18v-12h-4v2h2v8h-14v-8h2z" />
-                      </svg>
+                        src={uploadUrl}
+                        alt=""
+                      />
                       <Button
                         type="button"
                         className="mc-button--green"
@@ -155,16 +152,13 @@ export default function Packager() {
                   )}
                   {step === "resource" && (
                     <>
-                      <svg
+                      <img
                         className="packager__upload-icon"
-                        width="19"
+                        width="21"
                         height="21"
-                        viewBox="0 0 19 21"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M10.5.5h-2v2h-2v2h-2v2h2v-2h2v12h2v-12h2v2h2v-2h-2v-2h-2zM4.5 8.5h-4v12h18v-12h-4v2h2v8h-14v-8h2z" />
-                      </svg>
+                        src={uploadUrl}
+                        alt=""
+                      />
                       <div className="packager__actions">
                         <Button
                           type="button"
@@ -274,11 +268,7 @@ export default function Packager() {
                   onClick={() => setPanelOpen(!panelOpen)}
                 >
                   {expanderLabel}
-                  <img
-                    className="packager__expander-arrow"
-                    src={arrowUrl}
-                    alt=""
-                  />
+                  <span className="packager__expander-arrow" aria-hidden="true" />
                 </button>
               </div>
               <div
