@@ -104,6 +104,7 @@ export async function cleanWorld(
     root,
     selected.dimensions,
   )) {
+    if (!zip.file(path)) continue;
     if (content === null) {
       zip.remove(path);
       changes.push({ path, removed: true });

@@ -63,7 +63,7 @@ export default function Packager() {
       >
         <div className="packager__workspace">
           <header className="packager__banner">
-            <h1>Packager 26.1–26.3</h1>
+            <h1>Packager 26.1–26.4</h1>
             <div className="packager__banner-line" aria-hidden="true" />
           </header>
           <div className="packager__case">
@@ -284,7 +284,7 @@ export default function Packager() {
                       <p>
                         What does this site do?
                         <br />
-                        It prepares Minecraft 26.1–26.3 world ZIPs by pruning
+                        It prepares Minecraft 26.1–26.4 world ZIPs by pruning
                         fully empty chunks and removing 0kb region files, player
                         data,
                         <code> level.dat_old</code>, <code>session.lock</code>,

@@ -6,7 +6,14 @@ import {
   getChunkCoordinates,
 } from "./region";
 
-export const supportedWorldVersions = new Set(["26.1", "26.2", "26.3"]);
+export const supportedWorldVersions = new Set([
+  "26.1",
+  "26.1.1",
+  "26.1.2",
+  "26.2",
+  "26.3",
+  "26.4",
+]);
 const airBlockStates = new Set([
   "minecraft:air",
   "minecraft:cave_air",
@@ -57,7 +64,7 @@ function getBlockStateName(state) {
   return state.Name ?? state.id ?? state[""] ?? null;
 }
 
-function isEmptyChunk(chunk, coordinates) {
+function isEmptyChunk(chunk, coordinates, worldVersion) {
   if (!chunk) return false;
   if (chunk.xPos !== coordinates.x || chunk.zPos !== coordinates.z)
     return false;
@@ -67,7 +74,13 @@ function isEmptyChunk(chunk, coordinates) {
     chunk.UpgradeData !== undefined
   )
     return false;
-  if (Object.keys(chunk).some((key) => !knownChunkFields.has(key)))
+  if (
+    Object.keys(chunk).some(
+      (key) =>
+        !knownChunkFields.has(key) &&
+        !(key === "status" && worldVersion === "26.4" && typeof chunk.status === "string"),
+    )
+  )
     return false;
   if (
     !Array.isArray(chunk.sections) ||
@@ -185,7 +198,7 @@ export async function pruneEmptyChunks(
           const chunk = createNbtReader(
             await decompressNbt(record.payload, record.compression),
           );
-          if (isEmptyChunk(chunk, coordinates))
+          if (isEmptyChunk(chunk, coordinates, worldVersion))
             removedIndexes.add(record.index);
         } catch {
           continue;

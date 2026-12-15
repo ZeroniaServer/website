@@ -4,6 +4,8 @@ import { normalizePath, isZippedDatapackPath } from "./discovery";
 import { readRegionFile } from "./region";
 import { decompressNbt } from "./nbt-reader";
 
+const biomeCounts = [64, 4096];
+
 function biomeDefinition(path) {
   const match =
     /(?:^|\/)data\/([a-z0-9_.-]+)\/worldgen\/biome\/([a-z0-9_./-]+)\.json$/.exec(
@@ -22,7 +24,10 @@ export async function findRemovedBiomes(
   const retained = new Set();
   const worldEntries = new Map(
     entries
-      .filter(([, entry]) => !entry.dir)
+      .filter(
+        ([path, entry]) =>
+          !entry.dir && normalizePath(path).startsWith(worldRoot),
+      )
       .map(([path, entry]) => [
         normalizePath(path).slice(worldRoot.length),
         entry,
@@ -67,10 +72,15 @@ function replaceBiomePalette(biomes, replacements) {
   if (!names.some((name) => replacements.has(name))) return false;
 
   const unique = [];
+  const indices = new Map();
   const mapping = names.map((name) => {
     const replacement = replacements.has(name) ? "minecraft:the_void" : name;
-    let index = unique.indexOf(replacement);
-    if (index < 0) index = unique.push(replacement) - 1;
+    let index = indices.get(replacement);
+    if (index === undefined) {
+      index = unique.length;
+      unique.push(replacement);
+      indices.set(replacement, index);
+    }
     return index;
   });
 
@@ -80,15 +90,17 @@ function replaceBiomePalette(biomes, replacements) {
       throw new Error("Missing biome palette data");
     const oldBits = Math.max(1, Math.ceil(Math.log2(names.length)));
     const oldPerLong = Math.floor(64 / oldBits);
-    if (data.length !== Math.ceil(64 / oldPerLong))
-      throw new Error("Invalid biome palette data");
+    const biomeCount = biomeCounts.find(
+      (count) => data.length === Math.ceil(count / oldPerLong),
+    );
+    if (!biomeCount) throw new Error("Invalid biome palette data");
 
     const newBits = Math.max(1, Math.ceil(Math.log2(unique.length)));
     const newPerLong = Math.floor(64 / newBits);
-    const packed = Array(Math.ceil(64 / newPerLong)).fill(0n);
+    const packed = Array(Math.ceil(biomeCount / newPerLong)).fill(0n);
     const mask = (1n << BigInt(oldBits)) - 1n;
 
-    for (let i = 0; i < 64; i += 1) {
+    for (let i = 0; i < biomeCount; i += 1) {
       const value = BigInt.asUintN(
         64,
         data.get(Math.floor(i / oldPerLong)).toBigInt(),
