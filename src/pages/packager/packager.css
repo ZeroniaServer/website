@@ -289,7 +289,7 @@
 .packager__download {
   display: grid;
   gap: 0.5rem;
-  width: fit-content;
+  width: 20rem;
   max-width: 100%;
 }
 
@@ -308,6 +308,8 @@
 }
 
 .packager__filename {
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
 }
 

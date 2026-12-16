@@ -241,17 +241,15 @@ export default function Packager() {
                         <input
                           className="ui-input packager__filename"
                           aria-label="Download filename"
-                          size={Math.max(12, Math.min(filename.length, 36))}
-                          value={filename}
-                          onFocus={() => {
-                            filenameBeforeEdit.current = filename;
+                          defaultValue={filename}
+                          onFocus={(event) => {
+                            filenameBeforeEdit.current = event.currentTarget.value;
                           }}
-                          onChange={(event) => setFilename(event.target.value)}
-                          onBlur={(event) =>
-                            setFilename(
-                              safeName(event.currentTarget.value, fallbackName),
-                            )
-                          }
+                          onBlur={(event) => {
+                            const name = safeName(event.currentTarget.value, fallbackName);
+                            event.currentTarget.value = name;
+                            setFilename(name);
+                          }}
                           onKeyDown={(event) => {
                             if (event.key === "Enter")
                               event.currentTarget.blur();
