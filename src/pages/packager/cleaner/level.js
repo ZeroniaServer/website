@@ -1,10 +1,19 @@
 import { NbtCompound, NbtFile, NbtList, NbtLong, NbtString } from "deepslate/nbt";
 
-export function updateLevelMetadata(content) {
+export function readLevelName(content) {
+  const level = NbtFile.read(content);
+  if (!level.root.hasCompound("Data"))
+    throw new Error("Invalid level.dat: missing Data compound.");
+  return level.root.getCompound("Data").getString("LevelName");
+}
+
+export function updateLevelMetadata(content, worldName) {
   const level = NbtFile.read(content);
   if (!level.root.hasCompound("Data"))
     throw new Error("Invalid level.dat: missing Data compound.");
   const data = level.root.getCompound("Data");
+  if (worldName.trim())
+    data.set("LevelName", new NbtString(worldName));
   data.set("LastPlayed", new NbtLong(4102444800000n));
   const datapacks = data.hasCompound("DataPacks")
     ? data.getCompound("DataPacks")

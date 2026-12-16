@@ -4,6 +4,7 @@ import { Button } from "../../components/ui/button";
 import Checkbox from "../../components/ui/checkbox";
 import SelectionStep from "./components/form";
 import ChangeTree from "./components/changes-tree";
+import WorldName from "./components/world-name";
 import { keys, safeName, save, usePackager } from "./workflow";
 import uploadUrl from "../../assets/sprites/upload.png";
 import "./packager.css";
@@ -22,6 +23,8 @@ function formatSize(bytes: number): string {
 export default function Packager() {
   const {
     step,
+    worldName,
+    advanceName,
     inventory,
     dimensions,
     setDimensions,
@@ -142,6 +145,12 @@ export default function Packager() {
                         Select Your World
                       </Button>
                     </>
+                  )}
+                  {step === "name" && (
+                    <WorldName
+                      value={worldName}
+                      onNext={(value) => void advanceName(value)}
+                    />
                   )}
                   {step === "dimensions" && (
                     <SelectionStep

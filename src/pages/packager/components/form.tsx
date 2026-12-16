@@ -1,5 +1,22 @@
 import Checkbox from "../../../components/ui/checkbox";
 import { Button } from "../../../components/ui/button";
+import type { ReactNode } from "react";
+
+export function FormStep({ title, children, onNext }: {
+  title: string;
+  children: ReactNode;
+  onNext: () => void;
+}) {
+  return (
+    <div className="packager__selection">
+      <h2 className="small-caps">{title}</h2>
+      {children}
+      <Button type="button" className="mc-button--green" onClick={onNext}>
+        Next
+      </Button>
+    </div>
+  );
+}
 
 export default function SelectionStep({
   title,
@@ -19,8 +36,7 @@ export default function SelectionStep({
   fixed?: string;
 }) {
   return (
-    <div className="packager__selection">
-      <h2 className="small-caps">{title}</h2>
+    <FormStep title={title} onNext={onNext}>
       <div className="packager__selection-list">
         {items.map((item) =>
           item === fixed ? (
@@ -53,9 +69,6 @@ export default function SelectionStep({
           ),
         )}
       </div>
-      <Button type="button" className="mc-button--green" onClick={onNext}>
-        Next
-      </Button>
-    </div>
+    </FormStep>
   );
 }

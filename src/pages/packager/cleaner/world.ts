@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { updateLevelMetadata } from "./level";
+import { readLevelName, updateLevelMetadata } from "./level";
 import {
   findArchiveRoot,
   findDatapacks,
@@ -21,9 +21,12 @@ export async function openWorld(file: File): Promise<World> {
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   const entries = Object.entries(zip.files);
   const root = findArchiveRoot(entries, "level.dat");
+  const levelEntry = entries.find(([path, entry]) => !entry.dir && normalizePath(path) === `${root}level.dat`);
+  if (!levelEntry) throw new Error("World is missing level.dat.");
   return {
     entries,
     root,
+    levelName: readLevelName(await levelEntry[1].async("uint8array")),
     dimensions: findDimensions(entries, root),
     datapacks: findDatapacks(entries, root),
     storage: findStorage(entries, root),
@@ -39,6 +42,7 @@ export async function cleanWorld(
   selected: Selection,
   settings: CleanupSettings,
   progress: Progress,
+  worldName: string,
 ): Promise<Result> {
   const { entries, root, datapacks } = world;
   progress("Analyzing datapacks...", 0);
@@ -80,7 +84,7 @@ export async function cleanWorld(
     }
     let content = await entry.async("uint8array");
     if (worldPath === "level.dat") {
-      content = updateLevelMetadata(content);
+      content = updateLevelMetadata(content, worldName);
     }
     if (content.length === 0 && shouldDeleteEmptyFile(worldPath, settings)) {
       changes.push({ path: worldPath, removed: true });

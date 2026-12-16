@@ -316,3 +316,154 @@
     transition: none;
   }
 }
+
+.packager__name-editor {
+  position: relative;
+}
+
+.packager__name-input,
+.packager__name-display {
+  width: 100%;
+  font: 0.9rem var(--font-body);
+  white-space: pre;
+}
+
+.packager__name-input {
+  position: relative;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--color-text);
+  background: transparent;
+}
+
+.packager__name-input::selection {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: rgba(100, 150, 255, 0.35);
+}
+
+.packager__name-display {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(0.7rem + 2px);
+  overflow: hidden;
+  background: var(--color-surface);
+  pointer-events: none;
+}
+
+.packager__name-toolbar {
+  display: grid;
+  --name-control-size: min(1.9rem, 10% - 0.225rem);
+  gap: 0.25rem;
+  margin: 0.6rem 0 0.75rem;
+}
+
+.packager__name-toolbar-row {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.packager__name-color,
+.packager__name-effect {
+  flex: 0 0 var(--name-control-size);
+  width: var(--name-control-size);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid var(--color-bg);
+  cursor: pointer;
+}
+
+.packager__name-recents {
+  position: relative;
+  flex: 0 0 var(--name-control-size);
+  min-width: 0;
+}
+
+.packager__name-recents-button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.packager__name-recents-button img {
+  width: 0.75rem;
+  height: 0.75rem;
+  image-rendering: pixelated;
+}
+
+.packager__name-recents-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  max-height: 12rem;
+  overflow: auto;
+  border: var(--frame-border);
+  background: var(--color-surface);
+  box-shadow: var(--input-inset);
+}
+
+.packager__name-recents-menu button,
+.packager__name-recents-empty {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  overflow: hidden;
+  border: 0;
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.packager__name-recents-menu button {
+  cursor: pointer;
+}
+
+.packager__name-recents-menu button:hover,
+.packager__name-recents-menu button:focus-visible {
+  background: color-mix(in srgb, var(--color-surface) 80%, var(--color-gray));
+}
+
+.packager__name-recents-empty {
+  color: var(--color-muted);
+}
+
+.packager__name-effect {
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+}
+
+.packager__name-color:not(:disabled):hover {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25));
+  border-color: var(--color-text);
+}
+
+.packager__name-effect:not(:disabled):hover {
+  background: color-mix(in srgb, var(--color-surface) 80%, var(--color-gray));
+  border-color: var(--color-text);
+}
+
+.packager__name-color:not(:disabled):active,
+.packager__name-effect:not(:disabled):active {
+  box-shadow: var(--input-inset);
+  filter: brightness(0.8);
+}
+
+.packager__name-effect--bold { font-weight: bold; }
+.packager__name-effect--italic { font-style: italic; }
+.packager__name-effect--underline { text-decoration: underline; }
+.packager__name-color:disabled,
+.packager__name-effect:disabled { opacity: 0.5; cursor: default; }
+.packager__name-color:focus-visible,
+.packager__name-effect:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }

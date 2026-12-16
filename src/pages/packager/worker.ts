@@ -10,6 +10,7 @@ type Request =
       type: "clean";
       selection: Selection;
       settings: CleanupSettings;
+      worldName: string;
     }
   | { id: number; type: "resource"; file: File }
   | {
@@ -43,6 +44,7 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
       world = await openWorld(request.file);
       value = {
         dimensions: world.dimensions,
+        levelName: world.levelName,
         datapacks: world.datapacks,
         storage: world.storage,
         changes: world.entries.flatMap(([path, entry]) => {
@@ -61,6 +63,7 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
         request.selection,
         request.settings,
         progress,
+        request.worldName,
       );
       value = result.changes;
     } else if (request.type === "resource") {

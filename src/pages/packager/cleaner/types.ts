@@ -4,6 +4,7 @@ import type { ArchiveEntries } from "./discovery";
 export interface World {
   entries: ArchiveEntries;
   root: string;
+  levelName: string;
   dimensions: string[];
   datapacks: string[];
   storage: string[];

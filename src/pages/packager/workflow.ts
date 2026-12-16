@@ -7,6 +7,7 @@ import type { Change, Selection } from "./cleaner/types";
 
 type Step =
   | "upload"
+  | "name"
   | "dimensions"
   | "datapacks"
   | "storage"
@@ -14,6 +15,7 @@ type Step =
   | "folders"
   | "download";
 type Inventory = {
+  levelName: string;
   dimensions: string[];
   datapacks: string[];
   storage: string[];
@@ -25,7 +27,28 @@ export const keys = {
   storage: "atlas-cleaner-selected-command-storage",
   folders: "atlas-cleaner-selected-resource-folders",
   settings: "atlas-cleaner-cleanup-settings",
+  worldName: "atlas-cleaner-world-name",
+  recentWorldNames: "atlas-cleaner-recent-world-names",
 };
+export function readRecentWorldNames(): string[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(keys.recentWorldNames) ?? "null");
+    if (Array.isArray(saved))
+      return saved.filter((name): name is string => typeof name === "string" && !!name.trim()).slice(0, 10);
+    const previous = readWorldName();
+    return previous.trim() ? [previous.replace(/&([0-9a-fk-or])/gi, "§$1")] : [];
+  } catch {
+    return [];
+  }
+}
+function readWorldName(): string {
+  try {
+    const value = JSON.parse(localStorage.getItem(keys.worldName) ?? '""');
+    return typeof value === "string" ? value : "";
+  } catch {
+    return "";
+  }
+}
 function readItems(key: string): Set<string> {
   try {
     const value = JSON.parse(localStorage.getItem(key) ?? "null");
@@ -65,7 +88,9 @@ export function safeName(name: string, fallback: string): string {
 
 export function usePackager() {
   const [step, setStep] = useState<Step>("upload");
+  const [worldName, setWorldName] = useState("");
   const [inventory, setInventory] = useState<Inventory>({
+    levelName: "",
     dimensions: [],
     datapacks: [],
     storage: [],
@@ -183,17 +208,27 @@ export function usePackager() {
     setBlob(undefined);
     setChanges(found.changes);
     setInventory(found);
+    setWorldName(found.levelName);
     setPanelOpen(false);
-    if (found.dimensions.length > 1) setStep("dimensions");
-    else if (found.datapacks.length > 1) setStep("datapacks");
-    else if (found.storage.length) setStep("storage");
-    else await process(found, new Set(), new Set(), new Set());
+    setStep("name");
+  }
+  async function advanceName(name: string) {
+    setWorldName(name);
+    if (name.trim()) {
+      const recent = readRecentWorldNames().filter((item) => item !== name);
+      save(keys.recentWorldNames, [name, ...recent].slice(0, 10));
+    }
+    if (inventory.dimensions.length > 1) setStep("dimensions");
+    else if (inventory.datapacks.length > 1) setStep("datapacks");
+    else if (inventory.storage.length) setStep("storage");
+    else await process(inventory, new Set(), new Set(), new Set(), name);
   }
   async function process(
     found: Inventory,
     selectedDimensions: Set<string>,
     selectedDatapacks: Set<string>,
     selectedStorage: Set<string>,
+    name = worldName,
   ) {
     const selection: Selection = {
       dimensions: selectedDimensions,
@@ -203,7 +238,7 @@ export function usePackager() {
     const snapshot = { ...settings };
     setRunSettings(snapshot);
     const result = await run("Analyzing world...", () =>
-      request<Change[]>({ type: "clean", selection, settings: snapshot }),
+      request<Change[]>({ type: "clean", selection, settings: snapshot, worldName: name }),
     );
     if (result) {
       setChanges(result);
@@ -287,6 +322,9 @@ export function usePackager() {
   }
   return {
     step,
+    worldName,
+    setWorldName,
+    advanceName,
     setStep,
     inventory,
     dimensions,
