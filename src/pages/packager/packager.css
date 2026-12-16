@@ -169,7 +169,6 @@
 
 .packager__panel-heading {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 1rem;
 }
@@ -189,7 +188,6 @@
   color: var(--color-muted);
   background: transparent;
   font-size: 0.96rem;
-  text-decoration: underline;
   cursor: pointer;
 }
 

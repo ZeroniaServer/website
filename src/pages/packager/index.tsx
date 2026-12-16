@@ -67,13 +67,6 @@ export default function Packager() {
   const [dragging, setDragging] = useState(false);
   const hasChanges = step !== "upload" || changes.length > 0;
   const panelLabel = hasChanges ? "Changes" : "Information";
-  const expanderLabel = hasChanges
-    ? panelOpen
-      ? "Collapse"
-      : "Expand"
-    : panelOpen
-      ? "Read less"
-      : "Read more";
   return (
     <main className="packager">
       <Section
@@ -318,18 +311,18 @@ export default function Packager() {
             )}
             <div className="packager__panel">
               <div className="packager__panel-heading">
-                <h2 className="small-caps">{panelLabel}</h2>
-                <button
-                  type="button"
-                  className="packager__expander small-caps"
-                  aria-expanded={panelOpen}
-                  aria-controls="packager-panel"
-                  aria-label={expanderLabel}
-                  onClick={() => setPanelOpen(!panelOpen)}
-                >
-                  {expanderLabel}
-                  <span className="packager__expander-arrow" aria-hidden="true" />
-                </button>
+                <h2>
+                  <button
+                    type="button"
+                    className="packager__expander small-caps"
+                    aria-expanded={panelOpen}
+                    aria-controls="packager-panel"
+                    onClick={() => setPanelOpen(!panelOpen)}
+                  >
+                    <span className="packager__expander-arrow" aria-hidden="true" />
+                    {panelLabel}
+                  </button>
+                </h2>
               </div>
               <div
                 id="packager-panel"
