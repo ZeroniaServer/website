@@ -18,11 +18,13 @@ export interface Selection {
   dimensions: Set<string>;
   datapacks: Set<string>;
   storage: Set<string>;
+  nbtRules: Set<string>;
 }
 export interface Change {
   path: string;
   removed: boolean;
   directory?: boolean;
+  modified?: string;
 }
 export interface Result {
   zip: JSZip;

@@ -8,6 +8,7 @@ type Request =
   | {
       id: number;
       type: "clean";
+      file?: File;
       selection: Selection;
       settings: CleanupSettings;
       worldName: string;
@@ -57,6 +58,7 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
         }),
       };
     } else if (request.type === "clean") {
+      if (!world && request.file) world = await openWorld(request.file);
       if (!world) throw new Error("Select a world first.");
       result = await cleanWorld(
         world,

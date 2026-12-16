@@ -1,0 +1,10 @@
+[
+  {
+    "id": "fossil-frights-realms",
+    "label": "Fossil Frights Realms",
+    "file": "data/fossil_frights/command_storage.dat",
+    "path": "data.contents.world.settings.realms",
+    "type": "byte",
+    "value": 1
+  }
+]

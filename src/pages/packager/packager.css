@@ -151,7 +151,7 @@
   white-space: nowrap;
 }
 
-.packager__selection-list .packager__selection-row:has(input:checked) {
+.packager__selection-list .packager__selection-row.ui-checkbox--delete:has(input:checked) {
   color: var(--color-muted);
   text-decoration: line-through;
 }

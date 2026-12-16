@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import { applyNbtRules, nbtRules } from "./nbt-rules";
 import { readLevelName, updateLevelMetadata } from "./level";
 import {
   findArchiveRoot,
@@ -83,6 +84,8 @@ export async function cleanWorld(
       continue;
     }
     let content = await entry.async("uint8array");
+    const appliedRules = nbtRules.filter((rule) => rule.file === worldPath && selected.nbtRules.has(rule.id));
+    if (appliedRules.length) content = applyNbtRules(content, worldPath, selected.nbtRules);
     if (worldPath === "level.dat") {
       content = updateLevelMetadata(content, worldName);
     }
@@ -90,7 +93,7 @@ export async function cleanWorld(
       changes.push({ path: worldPath, removed: true });
       continue;
     }
-    changes.push({ path: worldPath, removed: !!packPath });
+    changes.push({ path: worldPath, removed: !!packPath, modified: appliedRules.map((rule) => rule.label).join(", ") || undefined });
     if (packPath)
       archives.get(packPath)!.file(worldPath.slice(packPath.length), content);
     else zip.file(worldPath, content);

@@ -3,6 +3,7 @@ import {
   defaultCleanupSettings,
   type CleanupSettings,
 } from "./cleaner/rules";
+import { nbtRules } from "./cleaner/nbt-rules";
 import type { Change, Selection } from "./cleaner/types";
 
 type Step =
@@ -11,6 +12,7 @@ type Step =
   | "dimensions"
   | "datapacks"
   | "storage"
+  | "nbt"
   | "resource"
   | "folders"
   | "download";
@@ -25,6 +27,7 @@ export const keys = {
   dimensions: "atlas-cleaner-selected-dimensions",
   datapacks: "atlas-cleaner-selected-datapacks",
   storage: "atlas-cleaner-selected-command-storage",
+  nbtRules: "atlas-cleaner-selected-nbt-rules",
   folders: "atlas-cleaner-selected-resource-folders",
   settings: "atlas-cleaner-cleanup-settings",
   worldName: "atlas-cleaner-world-name",
@@ -101,6 +104,7 @@ export function usePackager() {
   );
   const [datapacks, setDatapacks] = useState(() => readItems(keys.datapacks));
   const [storage, setStorage] = useState(() => readItems(keys.storage));
+  const [selectedNbtRules, setSelectedNbtRules] = useState(() => readItems(keys.nbtRules));
   const [folders, setFolders] = useState(() => readItems(keys.folders));
   const [resourceFolders, setResourceFolders] = useState<string[]>([]);
   const [settings, setSettings] = useState(readSettings);
@@ -116,6 +120,7 @@ export function usePackager() {
   const [error, setError] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
   const worker = useRef<Worker>();
+  const worldFile = useRef<File>();
   const counter = useRef(0);
   const pending = useRef(
     new Map<
@@ -199,6 +204,7 @@ export function usePackager() {
       request<Inventory>({ type: "world", file }),
     );
     if (!found) return;
+    worldFile.current = file;
     setWorldSize(file.size);
     resourceSize.current = undefined;
     setIncludedResourceSize(undefined);
@@ -234,11 +240,12 @@ export function usePackager() {
       dimensions: selectedDimensions,
       datapacks: selectedDatapacks,
       storage: selectedStorage,
+      nbtRules: new Set(nbtRules.filter((rule) => selectedNbtRules.has(rule.id) && !selectedStorage.has(rule.file)).map((rule) => rule.id)),
     };
     const snapshot = { ...settings };
     setRunSettings(snapshot);
     const result = await run("Analyzing world...", () =>
-      request<Change[]>({ type: "clean", selection, settings: snapshot, worldName: name }),
+      request<Change[]>({ type: "clean", file: worldFile.current, selection, settings: snapshot, worldName: name }),
     );
     if (result) {
       setChanges(result);
@@ -274,6 +281,10 @@ export function usePackager() {
       inventory.storage.filter((item) => storage.has(item)),
     );
     save(keys.storage, [...chosen]);
+    if (nbtRules.some((rule) => inventory.storage.includes(rule.file) && !chosen.has(rule.file))) {
+      setStep("nbt");
+      return;
+    }
     await process(
       inventory,
       inventory.dimensions.length > 1
@@ -284,6 +295,10 @@ export function usePackager() {
         : new Set(),
       chosen,
     );
+  }
+  async function advanceNbt() {
+    save(keys.nbtRules, [...selectedNbtRules]);
+    await process(inventory, new Set(inventory.dimensions.filter((item) => inventory.dimensions.length > 1 && dimensions.has(item))), new Set(inventory.datapacks.filter((item) => inventory.datapacks.length > 1 && datapacks.has(item))), new Set(inventory.storage.filter((item) => storage.has(item))));
   }
   async function resourceUpload(file?: File) {
     if (!file || busy) return;
@@ -333,6 +348,9 @@ export function usePackager() {
     setDatapacks,
     storage,
     setStorage,
+    selectedNbtRules,
+    setSelectedNbtRules,
+    advanceNbt,
     folders,
     setFolders,
     resourceFolders,

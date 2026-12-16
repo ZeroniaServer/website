@@ -1,3 +1,4 @@
+import { nbtRules } from "./cleaner/nbt-rules";
 import { useState } from "react";
 import Section, { DEEPSLATE } from "../../components/sections/section";
 import { Button } from "../../components/ui/button";
@@ -32,6 +33,9 @@ export default function Packager() {
     setDatapacks,
     storage,
     setStorage,
+    selectedNbtRules,
+    setSelectedNbtRules,
+    advanceNbt,
     folders,
     setFolders,
     resourceFolders,
@@ -186,6 +190,9 @@ export default function Packager() {
                       onNext={() => void advanceStorage()}
                       label={(path) => path.slice("data/".length)}
                     />
+                  )}
+                  {step === "nbt" && (
+                    <SelectionStep variant="default" title="NBT rules" items={nbtRules.filter((rule) => inventory.storage.includes(rule.file) && !storage.has(rule.file)).map((rule) => rule.id)} selected={selectedNbtRules} onChange={setSelectedNbtRules} onNext={() => void advanceNbt()} label={(id) => nbtRules.find((rule) => rule.id === id)?.label ?? id} />
                   )}
                   {step === "resource" && (
                     <>

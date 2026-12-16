@@ -26,6 +26,7 @@ export default function SelectionStep({
   onNext,
   label = (item) => item,
   fixed,
+  variant = "delete",
 }: {
   title: string;
   items: string[];
@@ -34,6 +35,7 @@ export default function SelectionStep({
   onNext: () => void;
   label?: (item: string) => string;
   fixed?: string;
+  variant?: "default" | "delete";
 }) {
   return (
     <FormStep title={title} onNext={onNext}>
@@ -52,7 +54,7 @@ export default function SelectionStep({
           ) : (
             <Checkbox
               key={item}
-              variant="delete"
+              variant={variant}
               className="packager__selection-row"
               checked={selected.has(item)}
               onChange={(event) => {

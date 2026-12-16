@@ -8,6 +8,7 @@ interface Node {
   removed: boolean;
   directory: boolean;
   hasRemoved: boolean;
+  modified?: string;
 }
 
 function buildTree(changes: Change[]): Node {
@@ -39,6 +40,7 @@ function buildTree(changes: Change[]): Node {
       }
       if (last) {
         node.removed = change.removed;
+        node.modified = change.modified;
         node.directory ||= !!change.directory;
       }
       current = node;
@@ -95,7 +97,7 @@ function Nodes({ node, depth = 0 }: { node: Node; depth?: number }) {
             key={child.path}
             className={child.removed ? "packager__removed" : undefined}
           >
-            {child.name}
+            {child.name}{child.modified && ` — ${child.modified}`}
           </div>
         ),
       )}
