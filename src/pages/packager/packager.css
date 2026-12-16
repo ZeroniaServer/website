@@ -292,6 +292,15 @@
   justify-content: center;
 }
 
+.packager__sizes {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.packager__size-result {
+  color: var(--color-text);
+}
+
 .packager__filename {
   max-width: 100%;
 }

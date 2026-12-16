@@ -9,6 +9,17 @@ import loadingUrl from "../../assets/sprites/loading.svg";
 import uploadUrl from "../../assets/sprites/upload.png";
 import "./packager.css";
 
+function formatSize(bytes: number): string {
+  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+  let size = bytes;
+  let unit = 0;
+  while (size >= 1024 && unit < units.length - 1) {
+    size /= 1024;
+    unit += 1;
+  }
+  return `${unit === 0 ? size : Number(size.toFixed(2))} ${units[unit]}`;
+}
+
 export default function Packager() {
   const {
     step,
@@ -25,6 +36,9 @@ export default function Packager() {
     settings,
     setSettings,
     changes,
+    blob,
+    worldSize,
+    includedResourceSize,
     filename,
     setFilename,
     fallbackName,
@@ -191,7 +205,7 @@ export default function Packager() {
                       }}
                     />
                   )}
-                  {step === "download" && (
+                  {step === "download" && blob && (
                     <>
                       <div className="packager__download">
                         <input
@@ -225,6 +239,24 @@ export default function Packager() {
                         >
                           Download
                         </Button>
+                        <p className="packager__sizes">
+                          <s aria-label={`Original world: ${formatSize(worldSize)}`}>
+                            {formatSize(worldSize)}
+                          </s>{" "}
+                          <span aria-hidden="true">→</span>{" "}
+                          <span
+                            className="packager__size-result"
+                            aria-label={`Packaged: ${formatSize(blob.size)}`}
+                          >
+                            {formatSize(blob.size)}
+                          </span>
+                          {includedResourceSize !== undefined && (
+                            <>
+                              <br />
+                              Resource pack: {formatSize(includedResourceSize)}
+                            </>
+                          )}
+                        </p>
                       </div>
                     </>
                   )}

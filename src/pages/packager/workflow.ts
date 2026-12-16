@@ -82,6 +82,8 @@ export function usePackager() {
   const [runSettings, setRunSettings] = useState(settings);
   const [changes, setChanges] = useState<Change[]>([]);
   const [blob, setBlob] = useState<Blob>();
+  const [worldSize, setWorldSize] = useState(0);
+  const [includedResourceSize, setIncludedResourceSize] = useState<number>();
   const [filename, setFilename] = useState("Filename.zip");
   const [fallbackName, setFallbackName] = useState("Filename.zip");
   const [busy, setBusy] = useState("");
@@ -98,6 +100,7 @@ export function usePackager() {
   const fileInput = useRef<HTMLInputElement>(null);
   const resourceInput = useRef<HTMLInputElement>(null);
   const filenameBeforeEdit = useRef(filename);
+  const resourceSize = useRef<number>();
 
   useEffect(() => {
     const instance = new Worker(
@@ -168,6 +171,9 @@ export function usePackager() {
       request<Inventory>({ type: "world", file }),
     );
     if (!found) return;
+    setWorldSize(file.size);
+    resourceSize.current = undefined;
+    setIncludedResourceSize(undefined);
     const name = `${file.name.replace(/\.zip$/i, "")}-cleaned.zip`;
     setFallbackName(name);
     setFilename(name);
@@ -247,6 +253,7 @@ export function usePackager() {
       request<string[]>({ type: "resource", file }),
     );
     if (!found) return;
+    resourceSize.current = file.size;
     setResourceFolders(found);
     if (found.some((item) => item !== "assets")) setStep("folders");
     else await finish(new Set());
@@ -261,6 +268,7 @@ export function usePackager() {
     );
     if (output) {
       setBlob(output.blob);
+      setIncludedResourceSize(selectedFolders ? resourceSize.current : undefined);
       setChanges(output.changes);
       setStep("download");
     } else setStep("resource");
@@ -292,6 +300,8 @@ export function usePackager() {
     changes,
     setChanges,
     blob,
+    worldSize,
+    includedResourceSize,
     setBlob,
     filename,
     setFilename,
