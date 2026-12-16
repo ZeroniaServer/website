@@ -17,6 +17,8 @@ type Request =
   | {
       id: number;
       type: "finish";
+      file?: File;
+      preparedWorld?: { selection: Selection; settings: CleanupSettings; worldName: string };
       folders?: Set<string>;
       settings: CleanupSettings;
     };
@@ -72,9 +74,17 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
       resource = await openResourcePack(request.file);
       value = resource.folders;
     } else {
-      if (!result) throw new Error("The world is not ready.");
+      if (!result && request.preparedWorld) {
+        if (!world && request.file) world = await openWorld(request.file);
+        if (world) {
+          const prepared = request.preparedWorld;
+          result = await cleanWorld(world, prepared.selection, prepared.settings, progress, prepared.worldName);
+        }
+      }
+      if (!result) throw new Error("The world is not ready. Please upload it again.");
+      let resourceSize: number | undefined;
       if (request.folders && resource)
-        await addResourcePack(
+        resourceSize = await addResourcePack(
           result,
           resource,
           request.folders,
@@ -92,7 +102,7 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
           );
         },
       );
-      value = { blob, changes: result.changes };
+      value = { blob, changes: result.changes, resourceSize };
     }
     post({ id: request.id, value });
   } catch (error) {

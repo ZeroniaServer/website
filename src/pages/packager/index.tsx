@@ -3,6 +3,7 @@ import { useState } from "react";
 import Section, { DEEPSLATE } from "../../components/sections/section";
 import { Button } from "../../components/ui/button";
 import Checkbox from "../../components/ui/checkbox";
+import ResourceSelection from "./components/resource-selection";
 import SelectionStep from "./components/form";
 import ChangeTree from "./components/changes-tree";
 import WorldName from "./components/world-name";
@@ -61,6 +62,7 @@ export default function Packager() {
     advanceDatapacks,
     advanceStorage,
     resourceUpload,
+    resourceFromGithub,
     finish,
     download,
   } = usePackager();
@@ -188,27 +190,10 @@ export default function Packager() {
                     <SelectionStep variant="default" title="NBT rules" items={nbtRules.filter((rule) => inventory.storage.includes(rule.file) && !storage.has(rule.file)).map((rule) => rule.id)} selected={selectedNbtRules} onChange={setSelectedNbtRules} onNext={() => void advanceNbt()} label={(id) => nbtRules.find((rule) => rule.id === id)?.label ?? id} />
                   )}
                   {step === "resource" && (
-                    <>
-                      <img
-                        className="packager__upload-icon"
-                        width="21"
-                        height="21"
-                        src={uploadUrl}
-                        alt=""
-                      />
-                      <div className="packager__actions">
-                        <Button
-                          type="button"
-                          className="packager__resource-button"
-                          onClick={() => resourceInput.current?.click()}
-                        >
-                          Select Resource Pack
-                        </Button>
-                        <Button type="button" onClick={() => void finish()}>
-                          Skip
-                        </Button>
-                      </div>
-                    </>
+                    <ResourceSelection
+                      onNext={(url, branch) => void resourceFromGithub(url, branch)}
+                      onSkip={() => void finish()}
+                    />
                   )}
                   {step === "folders" && (
                     <SelectionStep
@@ -267,14 +252,16 @@ export default function Packager() {
                           <span aria-hidden="true">→</span>{" "}
                           <span
                             className="packager__size-result"
-                            aria-label={`Packaged: ${formatSize(blob.size)}`}
+                            aria-label={`Packaged world: ${formatSize(blob.size - (includedResourceSize ?? 0))}`}
                           >
-                            {formatSize(blob.size)}
+                            {formatSize(blob.size - (includedResourceSize ?? 0))}
                           </span>
                           {includedResourceSize !== undefined && (
                             <>
-                              <br />
-                              Resource pack: {formatSize(includedResourceSize)}
+                              {" + "}
+                              <span aria-label={`Resource pack: ${formatSize(includedResourceSize)}`}>
+                                {formatSize(includedResourceSize)}
+                              </span>
                             </>
                           )}
                         </p>

@@ -1,3 +1,4 @@
+import { downloadGithubResource } from "./github-resource";
 import { useEffect, useRef, useState } from "react";
 import {
   defaultCleanupSettings,
@@ -121,6 +122,7 @@ export function usePackager() {
   const [panelOpen, setPanelOpen] = useState(false);
   const worker = useRef<Worker>();
   const worldFile = useRef<File>();
+  const preparedWorld = useRef<{ selection: Selection; settings: CleanupSettings; worldName: string }>();
   const counter = useRef(0);
   const pending = useRef(
     new Map<
@@ -131,7 +133,6 @@ export function usePackager() {
   const fileInput = useRef<HTMLInputElement>(null);
   const resourceInput = useRef<HTMLInputElement>(null);
   const filenameBeforeEdit = useRef(filename);
-  const resourceSize = useRef<number>();
 
   useEffect(() => {
     const instance = new Worker(
@@ -206,7 +207,6 @@ export function usePackager() {
     if (!found) return;
     worldFile.current = file;
     setWorldSize(file.size);
-    resourceSize.current = undefined;
     setIncludedResourceSize(undefined);
     const name = `${file.name.replace(/\.zip$/i, "")}-cleaned.zip`;
     setFallbackName(name);
@@ -243,6 +243,7 @@ export function usePackager() {
       nbtRules: new Set(nbtRules.filter((rule) => selectedNbtRules.has(rule.id) && !selectedStorage.has(rule.file)).map((rule) => rule.id)),
     };
     const snapshot = { ...settings };
+    preparedWorld.current = { selection, settings: snapshot, worldName: name };
     setRunSettings(snapshot);
     const result = await run("Analyzing world...", () =>
       request<Change[]>({ type: "clean", file: worldFile.current, selection, settings: snapshot, worldName: name }),
@@ -306,22 +307,30 @@ export function usePackager() {
       request<string[]>({ type: "resource", file }),
     );
     if (!found) return;
-    resourceSize.current = file.size;
     setResourceFolders(found);
     if (found.some((item) => item !== "assets")) setStep("folders");
     else await finish(new Set());
   }
+  async function resourceFromGithub(repository: string, branch: string) {
+    if (!repository || !branch || busy) return;
+    const file = await run("Downloading pack...", () =>
+      downloadGithubResource(repository, branch, setProgress),
+    );
+    if (file) await resourceUpload(file);
+  }
   async function finish(selectedFolders?: Set<string>) {
     const output = await run("Preparing download...", () =>
-      request<{ blob: Blob; changes: Change[] }>({
+      request<{ blob: Blob; changes: Change[]; resourceSize?: number }>({
         type: "finish",
+        file: worldFile.current,
+        preparedWorld: preparedWorld.current,
         folders: selectedFolders,
         settings: runSettings,
       }),
     );
     if (output) {
       setBlob(output.blob);
-      setIncludedResourceSize(selectedFolders ? resourceSize.current : undefined);
+      setIncludedResourceSize(output.resourceSize);
       setChanges(output.changes);
       setStep("download");
     } else setStep("resource");
@@ -378,6 +387,7 @@ export function usePackager() {
     advanceDatapacks,
     advanceStorage,
     resourceUpload,
+    resourceFromGithub,
     finish,
     download,
   };

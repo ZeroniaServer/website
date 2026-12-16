@@ -34,7 +34,7 @@ export async function addResourcePack(
   selectedFolders: Set<string>,
   settings: CleanupSettings,
   progress: Progress,
-): Promise<void> {
+): Promise<number> {
   progress("Cleaning resource pack...", 0);
   const archive = new JSZip();
   const changes: Result["changes"] = [];
@@ -58,14 +58,12 @@ export async function addResourcePack(
     if (resourcePath === "pack.png" && is64pxPng(content)) icon = content;
     archive.file(resourcePath, content);
   }
-  result.zip.file(
-    "resourcepacks/resources.zip",
-    await archive.generateAsync(
-      { type: "uint8array", compression: "DEFLATE" },
-      ({ percent }) =>
-        progress("Packaging resource pack...", 40 + percent * 0.3),
-    ),
+  const packagedResource = await archive.generateAsync(
+    { type: "uint8array", compression: "DEFLATE" },
+    ({ percent }) =>
+      progress("Packaging resource pack...", 40 + percent * 0.3),
   );
+  result.zip.file("resourcepacks/resources.zip", packagedResource, { compression: "STORE" });
   changes.push({
     path: "resourcepacks/resources.zip/",
     removed: false,
@@ -76,4 +74,5 @@ export async function addResourcePack(
     changes.push({ path: "icon.png", removed: false });
   }
   for (const change of changes) result.changes.push(change);
+  return packagedResource.byteLength;
 }

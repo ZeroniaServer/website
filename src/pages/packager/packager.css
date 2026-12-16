@@ -460,10 +460,61 @@
   filter: brightness(0.8);
 }
 
-.packager__name-effect--bold { font-weight: bold; }
-.packager__name-effect--italic { font-style: italic; }
-.packager__name-effect--underline { text-decoration: underline; }
+.packager__name-effect--bold {
+  font-weight: bold;
+}
+
+.packager__name-effect--italic {
+  font-style: italic;
+}
+
+.packager__name-effect--underline {
+  text-decoration: underline;
+}
+
 .packager__name-color:disabled,
-.packager__name-effect:disabled { opacity: 0.5; cursor: default; }
+.packager__name-effect:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .packager__name-color:focus-visible,
-.packager__name-effect:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.packager__name-effect:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.packager__resource-select {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 30rem);
+  margin-bottom: 0.75rem;
+}
+
+.packager__resource-select .ui-filter {
+  flex: 1;
+  min-width: 0;
+}
+
+.packager__resource-select .ui-filter__toggle {
+  width: 100%;
+}
+
+.packager__resource-select .ui-filter__menu {
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.packager__resource-select button.ui-filter__option {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+}
+
+.packager__resource-select button.ui-filter__option:hover,
+.packager__resource-select button.ui-filter__option:focus-visible {
+  background: var(--surface-overlay);
+}
