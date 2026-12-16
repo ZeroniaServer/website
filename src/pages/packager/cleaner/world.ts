@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { updateLastPlayed } from "./level";
+import { updateLevelMetadata } from "./level";
 import {
   findArchiveRoot,
   findDatapacks,
@@ -80,7 +80,7 @@ export async function cleanWorld(
     }
     let content = await entry.async("uint8array");
     if (worldPath === "level.dat") {
-      content = updateLastPlayed(content);
+      content = updateLevelMetadata(content);
     }
     if (content.length === 0 && shouldDeleteEmptyFile(worldPath, settings)) {
       changes.push({ path: worldPath, removed: true });
