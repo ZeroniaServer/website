@@ -87,6 +87,7 @@ export function usePackager() {
   const [filename, setFilename] = useState("Filename.zip");
   const [fallbackName, setFallbackName] = useState("Filename.zip");
   const [busy, setBusy] = useState("");
+  const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
   const worker = useRef<Worker>();
@@ -113,6 +114,7 @@ export function usePackager() {
     instance.onmessage = ({ data }) => {
       if (data.progress) {
         setBusy(data.progress);
+        setProgress(data.percent);
         return;
       }
       const task = pending.current.get(data.id);
@@ -156,6 +158,7 @@ export function usePackager() {
   ): Promise<T | undefined> {
     setError("");
     setBusy(label);
+    setProgress(0);
     try {
       return await action();
     } catch (reason) {
@@ -307,6 +310,7 @@ export function usePackager() {
     setFilename,
     fallbackName,
     busy,
+    progress,
     error,
     panelOpen,
     setPanelOpen,

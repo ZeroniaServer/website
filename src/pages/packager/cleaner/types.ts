@@ -27,4 +27,4 @@ export interface Result {
   zip: JSZip;
   changes: Change[];
 }
-export type Progress = (message: string) => void;
+export type Progress = (message: string, percent: number) => void;

@@ -40,7 +40,7 @@ export async function cleanWorld(
   progress: Progress,
 ): Promise<Result> {
   const { entries, root, datapacks } = world;
-  progress("Analyzing datapacks...");
+  progress("Analyzing datapacks...", 0);
   const removedBiomes = selected.datapacks.size
     ? await findRemovedBiomes(entries, root, datapacks, selected.datapacks)
     : new Set<string>();
@@ -54,8 +54,9 @@ export async function cleanWorld(
   const changes: Change[] = [];
   const selectedDimensions = [...selected.dimensions];
   const selectedDatapacks = [...selected.datapacks];
-  progress("Cleaning world...");
-  for (const [path, entry] of entries) {
+  progress("Cleaning world...", 5);
+  for (const [index, [path, entry]] of entries.entries()) {
+    progress("Cleaning world...", 5 + (index / entries.length) * 35);
     const normalized = normalizePath(path);
     if (root && !normalized.startsWith(root)) continue;
     const worldPath = normalized.slice(root.length);
@@ -86,23 +87,32 @@ export async function cleanWorld(
       archives.get(packPath)!.file(worldPath.slice(packPath.length), content);
     else zip.file(worldPath, content);
   }
-  progress("Packaging datapacks...");
-  for (const [path, archive] of archives) {
+  progress("Packaging datapacks...", 40);
+  for (const [index, [path, archive]] of [...archives].entries()) {
     const outputPath = `${path.slice(0, -1)}.zip`;
     zip.file(
       outputPath,
-      await archive.generateAsync({
-        type: "uint8array",
-        compression: "DEFLATE",
-      }),
+      await archive.generateAsync(
+        { type: "uint8array", compression: "DEFLATE" },
+        ({ percent }) =>
+          progress(
+            "Packaging datapacks...",
+            40 + ((index + percent / 100) / archives.size) * 10,
+          ),
+      ),
     );
     changes.push({ path: outputPath, removed: false });
   }
-  progress("Pruning empty chunks...");
+  progress("Pruning empty chunks...", 50);
   for (const [path, content] of await pruneEmptyChunks(
     entries,
     root,
     selected.dimensions,
+    (fraction) =>
+      progress(
+        "Pruning empty chunks...",
+        50 + fraction * (removedBiomes.size ? 35 : 50),
+      ),
   )) {
     if (!zip.file(path)) continue;
     if (content === null) {
@@ -111,16 +121,19 @@ export async function cleanWorld(
     } else zip.file(path, content);
   }
   if (removedBiomes.size) {
-    progress("Replacing biomes...");
+    progress("Replacing biomes...", 85);
     if (
       !supportedWorldVersions.has(
         (await getWorldVersion(entries, root)) ?? "",
       )
     )
       throw new Error("Unsupported world version");
-    for (const [path, entry] of Object.entries(zip.files)) {
-      if (entry.dir || !/(?:^|\/)region\/r\.-?\d+\.-?\d+\.mca$/i.test(path))
-        continue;
+    const regions = Object.entries(zip.files).filter(
+      ([path, entry]) =>
+        !entry.dir && /(?:^|\/)region\/r\.-?\d+\.-?\d+\.mca$/i.test(path),
+    );
+    for (const [index, [path, entry]] of regions.entries()) {
+      progress("Replacing biomes...", 85 + (index / regions.length) * 15);
       const updated = await replaceRegionBiomes(
         await entry.async("uint8array"),
         removedBiomes,

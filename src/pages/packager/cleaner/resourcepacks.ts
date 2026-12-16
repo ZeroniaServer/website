@@ -35,11 +35,12 @@ export async function addResourcePack(
   settings: CleanupSettings,
   progress: Progress,
 ): Promise<void> {
-  progress("Cleaning resource pack...");
+  progress("Cleaning resource pack...", 0);
   const archive = new JSZip();
   const changes: Result["changes"] = [];
   let icon: Uint8Array | undefined;
-  for (const [path, entry] of pack.entries) {
+  for (const [index, [path, entry]] of pack.entries.entries()) {
+    progress("Cleaning resource pack...", (index / pack.entries.length) * 40);
     const normalized = normalizePath(path);
     if (pack.root && !normalized.startsWith(pack.root)) continue;
     const resourcePath = normalized.slice(pack.root.length);
@@ -59,7 +60,11 @@ export async function addResourcePack(
   }
   result.zip.file(
     "resourcepacks/resources.zip",
-    await archive.generateAsync({ type: "uint8array", compression: "DEFLATE" }),
+    await archive.generateAsync(
+      { type: "uint8array", compression: "DEFLATE" },
+      ({ percent }) =>
+        progress("Packaging resource pack...", 40 + percent * 0.3),
+    ),
   );
   changes.push({
     path: "resourcepacks/resources.zip/",

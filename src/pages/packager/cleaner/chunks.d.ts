@@ -8,4 +8,5 @@ export function pruneEmptyChunks(
   entries: ArchiveEntries,
   root: string,
   selectedDimensions: Set<string>,
+  progress?: (fraction: number) => void,
 ): Promise<Map<string, Uint8Array | null>>;

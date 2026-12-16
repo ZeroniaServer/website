@@ -26,8 +26,15 @@ const post = (message: unknown) => self.postMessage(message);
 
 self.addEventListener("message", async (event: MessageEvent<Request>) => {
   const request = event.data;
-  const progress = (message: string) =>
-    post({ id: request.id, progress: message });
+  let lastMessage = "";
+  let lastPercent = -1;
+  const progress = (message: string, percent: number) => {
+    const rounded = Math.floor(percent);
+    if (message === lastMessage && rounded === lastPercent) return;
+    lastMessage = message;
+    lastPercent = rounded;
+    post({ id: request.id, progress: message, percent: rounded });
+  };
   try {
     let value: unknown;
     if (request.type === "world") {
@@ -69,11 +76,17 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
           request.settings,
           progress,
         );
-      progress("Preparing download...");
-      const blob = await result.zip.generateAsync({
-        type: "blob",
-        compression: "DEFLATE",
-      });
+      const start = request.folders && resource ? 70 : 0;
+      progress("Preparing download...", start);
+      const blob = await result.zip.generateAsync(
+        { type: "blob", compression: "DEFLATE" },
+        ({ percent }) => {
+          progress(
+            "Preparing download...",
+            start + (percent * (100 - start)) / 100,
+          );
+        },
+      );
       value = { blob, changes: result.changes };
     }
     post({ id: request.id, value });

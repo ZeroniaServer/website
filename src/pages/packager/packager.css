@@ -87,23 +87,29 @@
   --btn-bg-active: #856814;
 }
 
-.packager__drop [role="status"] {
+.packager__progress-status {
+  width: min(100%, 15rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
 }
 
-.packager__loading {
-  width: 36px;
-  height: 36px;
-  filter: brightness(0) saturate(100%) invert(58%) sepia(68%) saturate(510%)
-    hue-rotate(77deg) brightness(94%);
+.packager__progress {
+  width: 100%;
+  height: 1rem;
+  overflow: hidden;
+  border: var(--frame-border);
+  background: var(--color-bg);
 }
 
-.packager__drop--resource .packager__loading {
-  filter: brightness(0) saturate(100%) invert(69%) sepia(67%) saturate(669%)
-    hue-rotate(5deg) brightness(95%);
+.packager__progress-fill {
+  height: 100%;
+  background: var(--color-green);
+}
+
+.packager__drop--resource .packager__progress-fill {
+  background: var(--color-yellow, #c8a025);
 }
 
 .packager__upload-icon {
@@ -308,9 +314,5 @@
 @media (prefers-reduced-motion: reduce) {
   .packager__panel-content {
     transition: none;
-  }
-
-  .packager__loading {
-    visibility: hidden;
   }
 }

@@ -153,6 +153,7 @@ export async function pruneEmptyChunks(
   pendingEntries,
   pendingWorldRoot,
   selectedDimensions = new Set(),
+  progress = () => {},
 ) {
   const output = new Map();
   const worldVersion = await getWorldVersion(pendingEntries, pendingWorldRoot);
@@ -170,10 +171,13 @@ export async function pruneEmptyChunks(
     }
   }
 
-  for (const [regionPath, regionEntry] of entriesByPath) {
-    if (!/(?:^|\/)region\/r\.-?\d+\.-?\d+\.mca$/i.test(regionPath)) continue;
-    if (selectedDimensionPaths.some((path) => regionPath.startsWith(path)))
-      continue;
+  const regions = [...entriesByPath].filter(
+    ([regionPath]) =>
+      /(?:^|\/)region\/r\.-?\d+\.-?\d+\.mca$/i.test(regionPath) &&
+      !selectedDimensionPaths.some((path) => regionPath.startsWith(path)),
+  );
+  for (const [regionIndex, [regionPath, regionEntry]] of regions.entries()) {
+    progress(regionIndex / regions.length);
 
     try {
       const region = readRegionFile(await regionEntry.async("uint8array"));
@@ -186,7 +190,12 @@ export async function pruneEmptyChunks(
       if (entityEntry && !entities) continue;
 
       const removedIndexes = new Set();
+      let processed = 0;
       for (const record of region.records.values()) {
+        progress(
+          (regionIndex + processed / region.records.size) / regions.length,
+        );
+        processed += 1;
         const coordinates = getChunkCoordinates(regionPath, record.index);
         if (
           !coordinates ||

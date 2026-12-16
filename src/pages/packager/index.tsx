@@ -5,7 +5,6 @@ import Checkbox from "../../components/ui/checkbox";
 import SelectionStep from "./components/form";
 import ChangeTree from "./components/changes-tree";
 import { keys, safeName, save, usePackager } from "./workflow";
-import loadingUrl from "../../assets/sprites/loading.svg";
 import uploadUrl from "../../assets/sprites/upload.png";
 import "./packager.css";
 
@@ -43,6 +42,7 @@ export default function Packager() {
     setFilename,
     fallbackName,
     busy,
+    progress,
     error,
     panelOpen,
     setPanelOpen,
@@ -105,9 +105,23 @@ export default function Packager() {
               }}
             >
               {busy ? (
-                <div role="status" aria-live="polite">
-                  <img className="packager__loading" src={loadingUrl} alt="" />
-                  {busy}
+                <div className="packager__progress-status">
+                  <div
+                    className="packager__progress"
+                    role="progressbar"
+                    aria-label={busy}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progress}
+                  >
+                    <div
+                      className="packager__progress-fill"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                  <span role="status" aria-live="polite">
+                    {busy} <span aria-hidden="true">{progress}%</span>
+                  </span>
                 </div>
               ) : (
                 <>
