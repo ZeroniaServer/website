@@ -14,7 +14,7 @@
         "src": "hero/media.jpg"
       },
       "description": "Fossil Frights is a compressive 10-day challenge where you play as a museum security guard working 5-minute night shifts to complete various tasks around the museum.",
-      "version": "26.2-26.3",
+      "version": "26.2-26.4",
       "download": {
         "color": ""
       },
@@ -170,14 +170,38 @@
       "title": "Versions",
       "versions": [
         {
-          "version": "1.0.8+Frightmas-patch1",
+          "version": "1.0.9+Frightmas",
+          "pinned": true,
+          "mcVersions": [
+            "26.4"
+          ],
+          "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.9%2BFrightmas-26.4",
+          "files": {
+            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.9+frightmas-26.4.zip",
+            "resourcepack": "https://downloads.zeronia.org/resourcepacks/fossil-frights/fossil-frights-resourcepack-v1.0.9+frightmas-26.4.zip"
+          }
+        },
+        {
+          "version": "1.0.9",
+          "pinned": true,
+          "mcVersions": [
+            "26.4"
+          ],
+          "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.9-26.4",
+          "files": {
+            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.9-26.4.zip",
+            "resourcepack": "https://downloads.zeronia.org/resourcepacks/fossil-frights/fossil-frights-resourcepack-v1.0.9-26.4.zip"
+          }
+        },
+        {
+          "version": "1.0.8+Frightmas-patch2",
           "pinned": true,
           "mcVersions": [
             "26.3"
           ],
           "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.8%2BFrightmas-26.3",
           "files": {
-            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.8+frightmas-patch1-26.3.zip",
+            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.8+frightmas-patch2-26.3.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/fossil-frights/fossil-frights-resourcepack-v1.0.8+frightmas-26.3.zip"
           }
         },
