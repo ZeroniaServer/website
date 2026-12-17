@@ -1,3 +1,4 @@
+import { replaceDatapacks } from "./cleaner/datapacks";
 import { cleanWorld, openWorld } from "./cleaner/world";
 import { addResourcePack, openResourcePack } from "./cleaner/resourcepacks";
 import type { ResourcePack, Result, Selection, World } from "./cleaner/types";
@@ -9,16 +10,19 @@ type Request =
       id: number;
       type: "clean";
       file?: File;
+      datapackReplacement?: { file?: File };
       selection: Selection;
       settings: CleanupSettings;
       worldName: string;
     }
   | { id: number; type: "resource"; file: File }
+  | { id: number; type: "datapacks"; file?: File }
   | {
       id: number;
       type: "finish";
       file?: File;
       preparedWorld?: { selection: Selection; settings: CleanupSettings; worldName: string };
+      datapackReplacement?: { file?: File };
       folders?: Set<string>;
       settings: CleanupSettings;
     };
@@ -60,7 +64,10 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
         }),
       };
     } else if (request.type === "clean") {
-      if (!world && request.file) world = await openWorld(request.file);
+      if (!world && request.file) {
+        world = await openWorld(request.file);
+        if (request.datapackReplacement) await replaceDatapacks(world, request.datapackReplacement.file);
+      }
       if (!world) throw new Error("Select a world first.");
       result = await cleanWorld(
         world,
@@ -70,12 +77,20 @@ self.addEventListener("message", async (event: MessageEvent<Request>) => {
         request.worldName,
       );
       value = result.changes;
+    } else if (request.type === "datapacks") {
+      if (!world) throw new Error("Select a world first.");
+      await replaceDatapacks(world, request.file);
+      result = undefined;
+      value = world.datapacks;
     } else if (request.type === "resource") {
       resource = await openResourcePack(request.file);
       value = resource.folders;
     } else {
       if (!result && request.preparedWorld) {
-        if (!world && request.file) world = await openWorld(request.file);
+        if (!world && request.file) {
+          world = await openWorld(request.file);
+          if (request.datapackReplacement) await replaceDatapacks(world, request.datapackReplacement.file);
+        }
         if (world) {
           const prepared = request.preparedWorld;
           result = await cleanWorld(world, prepared.selection, prepared.settings, progress, prepared.worldName);

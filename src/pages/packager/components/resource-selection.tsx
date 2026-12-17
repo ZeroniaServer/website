@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import { Button } from "../../../components/ui/button";
 import DropdownMenu from "../../../components/ui/dropdown-menu";
-import packs from "../resource-packs.json";
+type Pack = { label: string; url: string };
 
-export default function ResourceSelection({ onNext, onSkip }: {
+export default function ResourceSelection({ onNext, onSkip, packs, title, storageKey }: {
   onNext: (url: string, branch: string) => void;
   onSkip: () => void;
+  packs: Pack[];
+  title: string;
+  storageKey: string;
 }) {
   const [url, setUrl] = useState(() => {
     try {
-      const saved = localStorage.getItem("packager-resource-repository") ?? "";
+      const saved = localStorage.getItem(storageKey) ?? "";
       return packs.find((pack) => pack.url === saved || pack.url.split("/").pop() === saved.split("/").pop())?.url ?? "";
     } catch { return ""; }
   });
@@ -68,12 +71,12 @@ export default function ResourceSelection({ onNext, onSkip }: {
     setUrl(value);
     setPackOpen(false);
     setBranchOpen(false);
-    try { localStorage.setItem("packager-resource-repository", value); } catch { /* Storage may be unavailable. */ }
+    try { localStorage.setItem(storageKey, value); } catch { /* Storage may be unavailable. */ }
   }
 
   return (
     <div className="packager__selection">
-      <h2 className="small-caps">Select Resource Pack</h2>
+      <h2 className="small-caps">{title}</h2>
       <div className="packager__resource-select">
         <DropdownMenu classPrefix="packager-resource" label={packs.find((pack) => pack.url === url)?.label ?? "Select pack"} open={packOpen} onOpenChange={setPackOpen} ariaLabel="Select pack">
           <button type="button" className="ui-filter__option" onClick={() => selectPack("")}>Select pack</button>

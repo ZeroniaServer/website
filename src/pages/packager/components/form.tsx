@@ -2,10 +2,11 @@ import Checkbox from "../../../components/ui/checkbox";
 import { Button } from "../../../components/ui/button";
 import type { ReactNode } from "react";
 
-export function FormStep({ title, children, onNext }: {
+export function FormStep({ title, children, onNext, onReupload }: {
   title: string;
   children: ReactNode;
   onNext: () => void;
+  onReupload?: () => void;
 }) {
   return (
     <div className="packager__selection">
@@ -14,6 +15,7 @@ export function FormStep({ title, children, onNext }: {
       <Button type="button" className="mc-button--green" onClick={onNext}>
         Next
       </Button>
+      {onReupload && <Button type="button" className="packager__reupload" onClick={onReupload}>Reupload</Button>}
     </div>
   );
 }
@@ -27,6 +29,7 @@ export default function SelectionStep({
   label = (item) => item,
   fixed,
   variant = "delete",
+  onReupload,
 }: {
   title: string;
   items: string[];
@@ -36,9 +39,10 @@ export default function SelectionStep({
   label?: (item: string) => string;
   fixed?: string;
   variant?: "default" | "delete";
+  onReupload?: () => void;
 }) {
   return (
-    <FormStep title={title} onNext={onNext}>
+    <FormStep title={title} onNext={onNext} onReupload={onReupload}>
       <div className="packager__selection-list">
         {items.map((item) =>
           item === fixed ? (

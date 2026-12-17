@@ -87,7 +87,16 @@ export async function cleanWorld(
     const appliedRules = nbtRules.filter((rule) => rule.file === worldPath && selected.nbtRules.has(rule.id));
     if (appliedRules.length) content = applyNbtRules(content, worldPath, selected.nbtRules);
     if (worldPath === "level.dat") {
-      content = updateLevelMetadata(content, worldName);
+      content = updateLevelMetadata(
+        content,
+        worldName,
+        world.replacedDatapacks
+          ? retained.map((pack) => {
+              const name = pack.slice("datapacks/".length).replace(/\/$/, "");
+              return isZippedDatapackPath(pack) ? name : `${name}.zip`;
+            })
+          : undefined,
+      );
     }
     if (content.length === 0 && shouldDeleteEmptyFile(worldPath, settings)) {
       changes.push({ path: worldPath, removed: true });

@@ -518,3 +518,7 @@
 .packager__resource-select button.ui-filter__option:focus-visible {
   background: var(--surface-overlay);
 }
+
+.packager__reupload {
+  margin-left: 0.5rem;
+}

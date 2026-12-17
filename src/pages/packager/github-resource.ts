@@ -6,6 +6,7 @@ export async function downloadGithubResource(
   repository: string,
   branch: string,
   onProgress: (percent: number) => void,
+  kind: "resource" | "data" = "resource",
 ): Promise<File> {
   const api = repository;
   const path = new URL(repository).pathname.replace(/^\/repos\//, "");
@@ -18,7 +19,8 @@ export async function downloadGithubResource(
   const tree = await treeResponse.json() as { truncated: boolean; tree: TreeEntry[] };
   if (tree.truncated) throw new Error("The repository contains too many files to load.");
   const files = tree.tree.filter((entry) => entry.type === "blob" && entry.mode !== "120000");
-  if (!files.some((entry) => entry.path === "pack.mcmeta")) throw new Error("This branch does not contain a resource pack at its root.");
+  if (!files.some((entry) => entry.path === "pack.mcmeta" || (kind === "data" && entry.path.endsWith("/pack.mcmeta"))))
+    throw new Error(`This branch does not contain a ${kind === "data" ? "datapack" : "resource pack"}.`);
   const zip = new JSZip();
   let next = 0;
   let completed = 0;

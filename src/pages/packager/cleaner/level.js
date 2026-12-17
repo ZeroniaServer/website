@@ -7,7 +7,7 @@ export function readLevelName(content) {
   return level.root.getCompound("Data").getString("LevelName");
 }
 
-export function updateLevelMetadata(content, worldName) {
+export function updateLevelMetadata(content, worldName, enabledPacks) {
   const level = NbtFile.read(content);
   if (!level.root.hasCompound("Data"))
     throw new Error("Invalid level.dat: missing Data compound.");
@@ -18,7 +18,11 @@ export function updateLevelMetadata(content, worldName) {
   const datapacks = data.hasCompound("DataPacks")
     ? data.getCompound("DataPacks")
     : new NbtCompound();
-  datapacks.set("Enabled", new NbtList([new NbtString("vanilla")]));
+  datapacks.set("Enabled", new NbtList([
+    new NbtString("vanilla"),
+    ...(enabledPacks ?? []).map((pack) => new NbtString(`file/${pack}`)),
+  ]));
+  if (enabledPacks) datapacks.set("Disabled", new NbtList());
   data.set("DataPacks", datapacks);
   return level.write();
 }

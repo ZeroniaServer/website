@@ -7,6 +7,7 @@ export interface World {
   levelName: string;
   dimensions: string[];
   datapacks: string[];
+  replacedDatapacks?: boolean;
   storage: string[];
 }
 export interface ResourcePack {

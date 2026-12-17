@@ -4,6 +4,8 @@ import Section, { DEEPSLATE } from "../../components/sections/section";
 import { Button } from "../../components/ui/button";
 import Checkbox from "../../components/ui/checkbox";
 import ResourceSelection from "./components/resource-selection";
+import resourcePacks from "./resource-packs.json";
+import availableDatapacks from "./datapacks.json";
 import SelectionStep from "./components/form";
 import ChangeTree from "./components/changes-tree";
 import WorldName from "./components/world-name";
@@ -61,6 +63,10 @@ export default function Packager() {
     advanceDimensions,
     advanceDatapacks,
     advanceStorage,
+    datapackUpload,
+    datapacksFromGithub,
+    reuploadDatapacks,
+    skipDatapacks,
     resourceUpload,
     resourceFromGithub,
     finish,
@@ -87,7 +93,7 @@ export default function Packager() {
               className={`packager__drop${dragging ? " packager__drop--dragging" : ""}${step === "resource" ? " packager__drop--resource" : ""}`}
               onDragOver={(event) => {
                 event.preventDefault();
-                if (!busy && (step === "upload" || step === "resource"))
+                if (!busy && (step === "upload" || step === "resource" || step === "datapack-upload"))
                   setDragging(true);
               }}
               onDragLeave={(event) => {
@@ -104,6 +110,8 @@ export default function Packager() {
                 if (step === "upload") void upload(event.dataTransfer.files[0]);
                 if (step === "resource")
                   void resourceUpload(event.dataTransfer.files[0]);
+                if (step === "datapack-upload")
+                  void datapackUpload(event.dataTransfer.files[0]);
               }}
             >
               {busy ? (
@@ -164,6 +172,15 @@ export default function Packager() {
                       }}
                     />
                   )}
+                  {step === "datapack-upload" && (
+                    <ResourceSelection
+                      title="Select Datapack"
+                      packs={availableDatapacks}
+                      storageKey="packager-datapack-repository"
+                      onNext={(url, branch) => void datapacksFromGithub(url, branch)}
+                      onSkip={() => void skipDatapacks()}
+                    />
+                  )}
                   {step === "datapacks" && (
                     <SelectionStep
                       title="Delete datapacks"
@@ -171,6 +188,7 @@ export default function Packager() {
                       selected={datapacks}
                       onChange={setDatapacks}
                       onNext={() => void advanceDatapacks()}
+                      onReupload={() => void reuploadDatapacks()}
                       label={(path) =>
                         path.slice("datapacks/".length).replace(/\/$/, "")
                       }
@@ -191,6 +209,9 @@ export default function Packager() {
                   )}
                   {step === "resource" && (
                     <ResourceSelection
+                      title="Select Resource Pack"
+                      packs={resourcePacks}
+                      storageKey="packager-resource-repository"
                       onNext={(url, branch) => void resourceFromGithub(url, branch)}
                       onSkip={() => void finish()}
                     />

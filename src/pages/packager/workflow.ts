@@ -11,6 +11,7 @@ type Step =
   | "upload"
   | "name"
   | "dimensions"
+  | "datapack-upload"
   | "datapacks"
   | "storage"
   | "nbt"
@@ -122,6 +123,7 @@ export function usePackager() {
   const [panelOpen, setPanelOpen] = useState(false);
   const worker = useRef<Worker>();
   const worldFile = useRef<File>();
+  const datapackReplacement = useRef<{ file?: File }>();
   const preparedWorld = useRef<{ selection: Selection; settings: CleanupSettings; worldName: string }>();
   const counter = useRef(0);
   const pending = useRef(
@@ -206,6 +208,7 @@ export function usePackager() {
     );
     if (!found) return;
     worldFile.current = file;
+    datapackReplacement.current = undefined;
     setWorldSize(file.size);
     setIncludedResourceSize(undefined);
     const name = `${file.name.replace(/\.zip$/i, "")}-cleaned.zip`;
@@ -225,9 +228,8 @@ export function usePackager() {
       save(keys.recentWorldNames, [name, ...recent].slice(0, 10));
     }
     if (inventory.dimensions.length > 1) setStep("dimensions");
-    else if (inventory.datapacks.length > 1) setStep("datapacks");
-    else if (inventory.storage.length) setStep("storage");
-    else await process(inventory, new Set(), new Set(), new Set(), name);
+    else if (inventory.datapacks.length) setStep("datapacks");
+    else setStep("datapack-upload");
   }
   async function process(
     found: Inventory,
@@ -246,12 +248,12 @@ export function usePackager() {
     preparedWorld.current = { selection, settings: snapshot, worldName: name };
     setRunSettings(snapshot);
     const result = await run("Analyzing world...", () =>
-      request<Change[]>({ type: "clean", file: worldFile.current, selection, settings: snapshot, worldName: name }),
+      request<Change[]>({ type: "clean", file: worldFile.current, datapackReplacement: datapackReplacement.current, selection, settings: snapshot, worldName: name }),
     );
     if (result) {
       setChanges(result);
       setStep("resource");
-    } else if (found.datapacks.length > 1) setStep("datapacks");
+    } else if (found.datapacks.length) setStep("datapacks");
     else if (found.storage.length) setStep("storage");
     else if (found.dimensions.length > 1) setStep("dimensions");
     else setStep("upload");
@@ -261,9 +263,8 @@ export function usePackager() {
       inventory.dimensions.filter((item) => dimensions.has(item)),
     );
     save(keys.dimensions, [...chosen]);
-    if (inventory.datapacks.length > 1) setStep("datapacks");
-    else if (inventory.storage.length) setStep("storage");
-    else await process(inventory, chosen, new Set(), new Set());
+    if (inventory.datapacks.length) setStep("datapacks");
+    else setStep("datapack-upload");
   }
   async function advanceDatapacks() {
     const chosen = new Set(
@@ -291,15 +292,45 @@ export function usePackager() {
       inventory.dimensions.length > 1
         ? new Set(inventory.dimensions.filter((item) => dimensions.has(item)))
         : new Set(),
-      inventory.datapacks.length > 1
-        ? new Set(inventory.datapacks.filter((item) => datapacks.has(item)))
-        : new Set(),
+      new Set(inventory.datapacks.filter((item) => datapacks.has(item))),
       chosen,
     );
   }
   async function advanceNbt() {
     save(keys.nbtRules, [...selectedNbtRules]);
-    await process(inventory, new Set(inventory.dimensions.filter((item) => inventory.dimensions.length > 1 && dimensions.has(item))), new Set(inventory.datapacks.filter((item) => inventory.datapacks.length > 1 && datapacks.has(item))), new Set(inventory.storage.filter((item) => storage.has(item))));
+    await process(inventory, new Set(inventory.dimensions.filter((item) => inventory.dimensions.length > 1 && dimensions.has(item))), new Set(inventory.datapacks.filter((item) => datapacks.has(item))), new Set(inventory.storage.filter((item) => storage.has(item))));
+  }
+  async function reuploadDatapacks() {
+    const found = await run("Removing datapacks...", () =>
+      request<string[]>({ type: "datapacks" }),
+    );
+    if (!found) return;
+    datapackReplacement.current = {};
+    setInventory((current) => ({ ...current, datapacks: found }));
+    setDatapacks(new Set());
+    setStep("datapack-upload");
+  }
+  async function datapackUpload(file?: File) {
+    if (!file || busy) return;
+    const found = await run("Loading datapacks...", () =>
+      request<string[]>({ type: "datapacks", file }),
+    );
+    if (!found) return;
+    datapackReplacement.current = { file };
+    setInventory((current) => ({ ...current, datapacks: found }));
+    setDatapacks(new Set());
+    setStep("datapacks");
+  }
+  async function datapacksFromGithub(repository: string, branch: string) {
+    if (!repository || !branch || busy) return;
+    const file = await run("Downloading pack...", () =>
+      downloadGithubResource(repository, branch, setProgress, "data"),
+    );
+    if (file) await datapackUpload(file);
+  }
+  async function skipDatapacks() {
+    if (inventory.storage.length) setStep("storage");
+    else await process(inventory, new Set(inventory.dimensions.filter((item) => inventory.dimensions.length > 1 && dimensions.has(item))), new Set(), new Set());
   }
   async function resourceUpload(file?: File) {
     if (!file || busy) return;
@@ -324,6 +355,7 @@ export function usePackager() {
         type: "finish",
         file: worldFile.current,
         preparedWorld: preparedWorld.current,
+        datapackReplacement: datapackReplacement.current,
         folders: selectedFolders,
         settings: runSettings,
       }),
@@ -386,6 +418,10 @@ export function usePackager() {
     advanceDimensions,
     advanceDatapacks,
     advanceStorage,
+    datapackUpload,
+    datapacksFromGithub,
+    reuploadDatapacks,
+    skipDatapacks,
     resourceUpload,
     resourceFromGithub,
     finish,
