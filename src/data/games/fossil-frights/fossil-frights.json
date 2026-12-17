@@ -170,14 +170,14 @@
       "title": "Versions",
       "versions": [
         {
-          "version": "1.0.9+Frightmas",
+          "version": "1.0.9+Frightmas-patch1",
           "pinned": true,
           "mcVersions": [
             "26.4"
           ],
           "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.9%2BFrightmas-26.4",
           "files": {
-            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.9+frightmas-26.4.zip",
+            "world": "https://downloads.zeronia.org/maps/fossil-frights/fossil-frights-v1.0.9+frightmas-patch1-26.4.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/fossil-frights/fossil-frights-resourcepack-v1.0.9+frightmas-26.4.zip"
           }
         },
