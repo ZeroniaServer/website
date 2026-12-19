@@ -30,7 +30,7 @@
       "Michael2_3b"
     ],
     [
-      "Evtema3",
+      "Stuffy",
       "lifeofchrome"
     ]
   ],
@@ -44,7 +44,7 @@
         },
         {
           "team": 6,
-          "score": 1100
+          "score": 1150
         }
       ]
     },
@@ -209,11 +209,11 @@
       "teams": [
         {
           "team": 6,
-          "score": 1050
+          "score": 1000
         },
         {
           "team": 3,
-          "score": 1300
+          "score": 1150
         }
       ]
     },
