@@ -222,11 +222,11 @@
       "teams": [
         {
           "team": 5,
-          "score": null
+          "score": 1000
         },
         {
           "team": 4,
-          "score": null
+          "score": 1750
         }
       ]
     }
