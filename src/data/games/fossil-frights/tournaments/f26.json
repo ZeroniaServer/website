@@ -131,11 +131,11 @@
       "teams": [
         {
           "team": 5,
-          "score": null
+          "score": 1300
         },
         {
           "team": 3,
-          "score": null
+          "score": 1050
         }
       ]
     },
