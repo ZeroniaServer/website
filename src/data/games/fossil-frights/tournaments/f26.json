@@ -53,11 +53,11 @@
       "teams": [
         {
           "team": 5,
-          "score": null
+          "score": 1800
         },
         {
           "team": 2,
-          "score": null
+          "score": 650
         }
       ]
     },
