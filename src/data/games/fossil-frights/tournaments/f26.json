@@ -144,11 +144,11 @@
       "teams": [
         {
           "team": 2,
-          "score": -1
+          "score": null
         },
         {
           "team": 6,
-          "score": 0
+          "score": null
         }
       ]
     },
