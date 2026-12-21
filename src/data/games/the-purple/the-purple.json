@@ -223,6 +223,7 @@
           "mcVersions": [
             "26.4"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.12-mc26.4",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.12.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.12.zip"
@@ -233,6 +234,7 @@
           "mcVersions": [
             "26.3"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.11-mc26.3",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.11.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.11.zip"
@@ -243,6 +245,7 @@
           "mcVersions": [
             "26.2"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.10-mc26.2",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.10.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.10.zip"
@@ -253,6 +256,7 @@
           "mcVersions": [
             "26.1"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.9-mc26.1",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.9.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.9.zip"
@@ -263,6 +267,7 @@
           "mcVersions": [
             "1.21.11"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.8-mc1.21.11",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.8.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.8.zip"
@@ -273,6 +278,7 @@
           "mcVersions": [
             "1.21.9"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.6-mc1.21.9",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.6.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.6.zip"
@@ -283,9 +289,21 @@
           "mcVersions": [
             "1.21.7"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.5-mc1.21.7",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.5.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.5.zip"
+          }
+        },
+        {
+          "version": "1.0.4b",
+          "mcVersions": [
+            "1.21.6"
+          ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.4b-mc1.21.6",
+          "files": {
+            "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.4b.zip",
+            "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.4b.zip"
           }
         },
         {
@@ -293,6 +311,7 @@
           "mcVersions": [
             "1.21.6"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.3-mc1.21.6",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.3.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.3.zip"
@@ -303,6 +322,7 @@
           "mcVersions": [
             "1.21.5"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.2-mc1.21.5",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.2.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.2.zip"
@@ -313,9 +333,21 @@
           "mcVersions": [
             "1.21.4"
           ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.1-mc1.21.4",
           "files": {
             "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.1.zip",
             "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.1.zip"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "mcVersions": [
+            "1.21.4"
+          ],
+          "changelog": "https://github.com/stuffycodes/The-Purple/releases/tag/v1.0.0-mc1.21.4",
+          "files": {
+            "world": "https://downloads.zeronia.org/maps/the-purple/the-purple-v1.0.0.zip",
+            "resourcepack": "https://downloads.zeronia.org/resourcepacks/the-purple/the-purple-resourcepack-v1.0.0.zip"
           }
         }
       ]
