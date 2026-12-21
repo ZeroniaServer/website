@@ -11,7 +11,7 @@
         "src": "hero/media.jpg"
       },
       "description": "In Borderline, all players must try and stay alive on a grid that always forces you to move.",
-      "version": "1.17.1-26.4",
+      "version": "1.17.1-26.4.1",
       "download": {
         "color": ""
       },
@@ -72,6 +72,7 @@
         {
           "version": "1.1.8",
           "mcVersions": [
+            "26.4.1",
             "26.4"
           ],
           "changelog": "https://github.com/ZeroniaServer/Borderline/releases/tag/v1.1.8",

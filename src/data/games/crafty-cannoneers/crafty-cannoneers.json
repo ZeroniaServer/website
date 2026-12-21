@@ -13,7 +13,7 @@
         "src": "hero/media.jpg"
       },
       "description": "Crafty Cannoneers is a game where 2 teams of Pirates are having a big battle, with their goal being to completely destroy the enemy team's ship as quickly as possible. They can do this by firing off a wide variety of Cannonballs using the Cannons found on their ships.",
-      "version": "1.19.2-26.4",
+      "version": "1.19.2-26.4.1",
       "download": {
         "color": ""
       },
@@ -32,7 +32,7 @@
         },
         {
           "name": "Realms",
-          "url": ""
+          "url": "https://www.minecraft.net/en-us/realms"
         },
         {
           "name": "PlanetMinecraft",
@@ -232,6 +232,7 @@
         {
           "version": "1.1.16",
           "mcVersions": [
+            "26.4.1",
             "26.4"
           ],
           "changelog": "https://github.com/ZeroniaServer/CraftyCannoneers/releases/tag/v1.1.16",

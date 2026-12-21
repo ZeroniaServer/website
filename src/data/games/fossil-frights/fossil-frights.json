@@ -14,7 +14,7 @@
         "src": "hero/media.jpg"
       },
       "description": "Fossil Frights is a compressive 10-day challenge where you play as a museum security guard working 5-minute night shifts to complete various tasks around the museum.",
-      "version": "26.2-26.4",
+      "version": "26.2-26.4.1",
       "download": {
         "color": ""
       },
@@ -173,6 +173,7 @@
           "version": "1.0.9+Frightmas-patch1",
           "pinned": true,
           "mcVersions": [
+            "26.4.1",
             "26.4"
           ],
           "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.9%2BFrightmas-26.4",
@@ -185,6 +186,7 @@
           "version": "1.0.9",
           "pinned": true,
           "mcVersions": [
+            "26.4.1",
             "26.4"
           ],
           "changelog": "https://github.com/ZeroniaServer/fossil-frights-dp/releases/tag/v1.0.9-26.4",
