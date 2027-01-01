@@ -171,6 +171,7 @@
       "versions": [
         {
           "version": "1.0.9",
+          "pinned": true,
           "mcVersions": [
             "26.4.1",
             "26.4"
@@ -183,6 +184,7 @@
         },
         {
           "version": "1.0.9+Frightmas-patch1",
+          "pinned": false,
           "mcVersions": [
             "26.4.1",
             "26.4"
@@ -207,6 +209,7 @@
         },
         {
           "version": "1.0.8+Frightmas-patch2",
+          "pinned": false,
           "mcVersions": [
             "26.3"
           ],
